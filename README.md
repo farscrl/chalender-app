@@ -1,66 +1,79 @@
-# chalender.ch frontend
+# chalender.ch Frontend
 
-This is the source code for the chalender.ch PWA.
+This is the source code for the [chalender.ch](https://chalender.ch) PWA.
 
 ## Technology Stack
 
-- Frontend: Angular
-- Server-Side Rendering: Angular Universal
-- Styling: SCSS
-- CI/CD: GitHub Actions for continuous integration and deployment
+- **Framework:** Angular with Server-Side Rendering
+- **Styling:** SCSS
+- **Package manager:** pnpm
+- **CI/CD:** GitHub Actions
 
 ## Getting Started
 
-To get started with Chalender.ch, follow these steps:
-
 ### Prerequisites
-
-Ensure you have the following installed:
 
 - Node.js (LTS version)
 - pnpm (latest version)
 
 ### Installation
 
-1. Clone the repository
+1. Clone the repository and navigate into it
+2. Install dependencies:
 
-2. Navigate to the project directory
-
-3. Install dependencies:
-
-   `pnpm install`
+   ```sh
+   pnpm install
+   ```
 
 ### Running the Application
 
-To run the application locally:
+Start the development server:
 
-1. Build and serve the application with SSR:
+```sh
+pnpm start
+```
 
-   `pnpm run dev:ssr`
+Then open `http://localhost:4200` in your browser. The app reloads automatically on source file changes.
 
-2. Open your browser and navigate to `http://localhost:4200`.
+### Building
 
-### Build
+| Command | Description |
+| --- | --- |
+| `pnpm run build:ssr:staging` | Build for staging |
+| `pnpm run build:ssr:prod` | Build for production |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Build artifacts are placed in `dist/`.
 
-## Tecnical notes
+### Running the SSR server
 
-### Back routing
+After a build, start the SSR server with:
 
-To restore the events in the events list after back routing, a router reuse strategy is defined.
-For all the routes that contain a `reuseRouteKey` parameter in the route data, the `RouteReuseStrategy` will be used. `reuseRouteKey` should be unique.
+```sh
+pnpm run serve:ssr:chalender-frontend
+```
 
-To have access to `onAttach` and `onDetach` lifecycle events, we implement our own router outlet. This router outlet will be used in the `app.component.html` file.
+### Docker
 
-## Development server
+A multi-stage Dockerfile is included. Build with:
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```sh
+docker build --build-arg ANGULAR_ENV=prod -t chalender-frontend .
+```
+
+The container exposes port `8080`.
+
+## Technical Notes
+
+### Back Routing
+
+To restore the events list after navigating back, a custom `RouteReuseStrategy` is defined. Routes that include a `reuseRouteKey` in their route data will be reused — this key must be unique per route.
+
+A custom router outlet is used in `app.component.html` to expose the `onAttach` and `onDetach` lifecycle events.
 
 ## Contributing
 
-We welcome contributions to the chalender.ch API! If you have suggestions for improvement or want to contribute code, please feel free to fork the repository and submit a pull request.
+Contributions are welcome! Feel free to fork the repository and submit a pull request with improvements or bug fixes.
 
 ## License
 
-This project is licensed under the Mozilla Public License 2.0 (MPL 2.0) - see the [LICENSE](LICENSE.md) file for details.
+This project is licensed under the Mozilla Public License 2.0 (MPL 2.0) — see the [LICENSE](LICENSE.md) file for details.
