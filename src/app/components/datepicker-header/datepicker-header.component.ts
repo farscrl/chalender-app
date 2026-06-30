@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbDatepicker, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { DatesUtil } from '../../shared/utils/dates.util';
 import dayjs, { Dayjs } from 'dayjs';
@@ -8,6 +8,7 @@ import { EventsFilterService } from '../../shared/services/events-filter.service
 @Component({
     selector: 'app-datepicker-header',
     templateUrl: './datepicker-header.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./datepicker-header.component.scss']
 })
 export class DatepickerHeaderComponent implements OnInit, OnDestroy {

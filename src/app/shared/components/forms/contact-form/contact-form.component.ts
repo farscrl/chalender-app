@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ContactFormService } from '../../../services/contact-form.service';
 import { Message } from '../../../data/notifications';
@@ -8,6 +8,7 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-contact-form',
     templateUrl: './contact-form.component.html',
     styleUrls: ['./contact-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, NgbAlert]
 })
 export class ContactFormComponent {

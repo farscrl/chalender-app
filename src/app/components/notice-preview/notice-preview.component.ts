@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NoticeBoardItemDto } from '../../shared/data/notices';
 import { NoticeCardComponent } from '../notices/notice-card/notice-card.component';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notice-preview',
     templateUrl: './notice-preview.component.html',
     styleUrls: ['./notice-preview.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NoticeCardComponent, NoticeDetailsComponent, TranslatePipe]
 })
 export class NoticePreviewComponent {

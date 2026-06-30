@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -10,6 +10,7 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-confirm-password',
     templateUrl: './confirm-password.component.html',
     styleUrls: ['./confirm-password.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert, FormsModule, ReactiveFormsModule]
 })
 export class ConfirmPasswordComponent {

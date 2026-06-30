@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NotificationsService } from '../../shared/services/notifications.service';
 import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
 
@@ -6,6 +6,7 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-messages',
     templateUrl: './messages.component.html',
     styleUrls: ['./messages.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert]
 })
 export class MessagesComponent {

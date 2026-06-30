@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgxFileDropEntry, NgxFileDropModule } from "ngx-file-drop";
 import { concatMap, Subject } from "rxjs";
 import { ImagesService } from "../../services/images.service";
@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-file-upload',
     templateUrl: './file-upload.component.html',
     styleUrls: ['./file-upload.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgxFileDropModule, TranslatePipe]
 })
 export class FileUploadComponent {

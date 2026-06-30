@@ -51,6 +51,9 @@
                         "prerender": false,
                         "ssr": {
                             "entry": "src/server.ts"
+                        },
+                        "security": {
+                            "allowedHosts": ["localhost", "staging.chalender.ch", "chalender.ch", "www.chalender.ch"]
                         }
                     },
                     "configurations": {

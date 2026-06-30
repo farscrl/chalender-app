@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 
 @Component({
     selector: 'app-notices',
     templateUrl: './notices.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./notices.component.scss']
 })
 export class NoticesComponent {

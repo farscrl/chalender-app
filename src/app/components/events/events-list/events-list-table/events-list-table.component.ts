@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
@@ -18,6 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-events-list-table',
     templateUrl: './events-list-table.component.html',
     styleUrls: ['./events-list-table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ViewSelectionComponent, EventListItemComponent, NoEventsComponent, TranslatePipe]
 })
 export class EventsListTableComponent {

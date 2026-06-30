@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal, NgbAlert } from "@ng-bootstrap/ng-bootstrap";
 import { UserFormService } from '../../../user-area/services/user-form.service';
 import { AdminService } from '../../../shared/services/admin.service';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-change-user',
     templateUrl: './change-user.component.html',
     styleUrls: ['./change-user.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert, UserComponent, TranslatePipe]
 })
 export class ChangeUserComponent {

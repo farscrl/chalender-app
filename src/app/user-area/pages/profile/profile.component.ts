@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserFormService } from '../../services/user-form.service';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -9,6 +9,7 @@ import { UserComponent } from '../../../shared/components/forms/user/user.compon
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert, UserComponent, RouterLink]
 })
 export class ProfileComponent implements OnInit {

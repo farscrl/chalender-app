@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal, NgbTooltip } from "@ng-bootstrap/ng-bootstrap";
 import { EventPreviewComponent } from "../../../components/event-preview/event-preview.component";
 import { Router } from '@angular/router';
@@ -15,6 +15,7 @@ import { NewEventButtonComponent } from '../../../shared/components/new-event-bu
     selector: 'app-my-events',
     templateUrl: './my-events.component.html',
     styleUrls: ['./my-events.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, StatusBadgeComponent, NgbTooltip, PaginationComponent, NewEventButtonComponent]
 })
 export class MyEventsComponent {

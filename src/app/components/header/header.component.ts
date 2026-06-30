@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { AuthenticationService } from '../../shared/services/authentication.service';
 import { IframeService } from '../../services/iframe.service';
@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterLink, TranslatePipe]
 })
 export class HeaderComponent implements OnInit, OnDestroy {

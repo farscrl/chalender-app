@@ -1,8 +1,9 @@
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges,} from "@angular/core";
+import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy} from "@angular/core";
 
 @Component({
     selector: 'app-pagination',
     templateUrl: './pagination.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./pagination.component.scss']
 })
 export class PaginationComponent implements OnChanges {

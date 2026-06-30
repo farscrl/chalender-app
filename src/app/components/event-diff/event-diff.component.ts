@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Diff, diff_match_patch } from "diff-match-patch";
 import { EventOccurrences, EventVersion } from '../../shared/data/event';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -8,6 +8,7 @@ import { DiffFieldComponent } from './diff-field/diff-field.component';
     selector: 'app-event-diff',
     templateUrl: './event-diff.component.html',
     styleUrls: ['./event-diff.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [DiffFieldComponent, TranslatePipe]
 })
 export class EventDiffComponent implements OnInit {

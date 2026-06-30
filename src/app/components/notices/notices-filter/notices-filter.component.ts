@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Genre, Region } from '../../../shared/data/static-data';
 import { NgbCalendar, NgbDatepicker, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
@@ -19,6 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notices-filter',
     templateUrl: './notices-filter.component.html',
     styleUrls: ['./notices-filter.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, TranslatePipe]
 })
 export class NoticesFilterComponent {

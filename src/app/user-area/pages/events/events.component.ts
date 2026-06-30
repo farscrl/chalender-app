@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from "@angular/router";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 
 @Component({
     selector: 'app-events',
     templateUrl: './events.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./events.component.scss']
 })
 export class EventsComponent implements OnInit {

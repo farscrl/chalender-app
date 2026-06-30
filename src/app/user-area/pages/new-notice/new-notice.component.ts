@@ -1,4 +1,4 @@
-import { Component, ElementRef } from '@angular/core';
+import { Component, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Document, Image, PublicationTypes } from '../../../shared/data/event';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -22,6 +22,7 @@ import { FileUploadComponent } from '../../../shared/components/file-upload/file
     selector: 'app-new-notice',
     templateUrl: './new-notice.component.html',
     styleUrls: ['./new-notice.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, FileListComponent, FileUploadComponent]
 })
 export class NewNoticeComponent {

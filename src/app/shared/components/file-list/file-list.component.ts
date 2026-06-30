@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Document, Image } from '../../data/event';
 import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import { ImagesService } from '../../services/images.service';
@@ -8,6 +8,7 @@ import { DocumentsService } from '../../services/documents.service';
     selector: 'app-file-list',
     templateUrl: './file-list.component.html',
     styleUrls: ['./file-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CdkDropList, CdkDrag, CdkDragHandle]
 })
 export class FileListComponent {

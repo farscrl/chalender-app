@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -11,6 +11,7 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-delete-account',
     templateUrl: './delete-account.component.html',
     styleUrls: ['./delete-account.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert, FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 export class DeleteAccountComponent {

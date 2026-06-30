@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, DOCUMENT, Inject, OnInit, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { IframeService } from './services/iframe.service';
@@ -23,6 +23,7 @@ const LOCALSTORAGE_APP_OPEN_TIMES = 'chalender-app-open-times';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [HeaderComponent, MessagesComponent, AppRouterOutletDirective, FooterComponent, TrackingRtrComponent]
 })
 export class AppComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UserService } from '../../../shared/services/user.service';
 import { NgbModal, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
@@ -17,6 +17,7 @@ import { NewNoticeButtonComponent } from '../../../shared/components/new-notice-
     selector: 'app-my-notices',
     templateUrl: './my-notices.component.html',
     styleUrls: ['./my-notices.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, StatusBadgeComponent, NgbTooltip, PaginationComponent, NewNoticeButtonComponent]
 })
 export class MyNoticesComponent {

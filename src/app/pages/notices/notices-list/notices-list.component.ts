@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { first, Subject, Subscription } from 'rxjs';
 import { NotificationsService } from '../../../shared/services/notifications.service';
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
@@ -8,7 +8,6 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { rmLocale } from '../../../shared/utils/day-js-locale';
 import { NoticesFilterService } from '../../../shared/services/notices-filter.service';
 import { ScrollPositionService } from '../../../services/scroll-position.service';
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { FilterScrollPositionDirective } from '../../../shared/directives/filter-scroll-position.directive';
 import { NoticesFilterComponent } from '../../../components/notices/notices-filter/notices-filter.component';
 import { NoticesListCardsComponent } from '../../../components/notices/notices-list/notices-list-cards/notices-list-cards.component';
@@ -20,22 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notices-list',
     templateUrl: './notices-list.component.html',
     styleUrls: ['./notices-list.component.scss'],
-    animations: [
-        trigger('slideInOut', [
-            state('in', style({
-                transform: 'translate3d(0,0,0)',
-                width: '320px',
-                opacity: 1,
-            })),
-            state('out', style({
-                transform: 'translate3d(-100%, 0, 0)',
-                width: '0px',
-                opacity: 0,
-            })),
-            transition('in => out', animate('400ms ease-in-out')),
-            transition('out => in', animate('400ms ease-in-out'))
-        ]),
-    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FilterScrollPositionDirective, NoticesFilterComponent, NoticesListCardsComponent, NoticesListTableComponent, NewNoticeButtonComponent, TranslatePipe]
 })
 export class NoticesListComponent {

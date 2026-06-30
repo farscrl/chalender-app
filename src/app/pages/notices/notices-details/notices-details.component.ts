@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { NoticesService } from '../../../shared/services/notices.service';
@@ -11,6 +11,7 @@ import { NoticeDetailsComponent } from '../../../components/notices/notice-detai
     selector: 'app-notices-details',
     templateUrl: './notices-details.component.html',
     styleUrls: ['./notices-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [BackButtonComponent, NoticeDetailsComponent]
 })
 export class NoticesDetailsComponent {

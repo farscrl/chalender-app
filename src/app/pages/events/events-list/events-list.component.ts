@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OnAttach, OnDetach } from '../../../routing/app-router-outlet.directive';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -9,7 +9,6 @@ import { rmLocale } from '../../../shared/utils/day-js-locale';
 import { first, Subject, Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { ScrollPositionService } from '../../../services/scroll-position.service';
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { FilterScrollPositionDirective } from '../../../shared/directives/filter-scroll-position.directive';
 import { EventFilterComponent } from '../../../components/events/event-filter/event-filter.component';
 import { EventsListCardsComponent } from '../../../components/events/events-list/events-list-cards/events-list-cards.component';
@@ -21,22 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-events-list',
     templateUrl: './events-list.component.html',
     styleUrls: ['./events-list.component.scss'],
-    animations: [
-        trigger('slideInOut', [
-            state('in', style({
-                transform: 'translate3d(0,0,0)',
-                width: '320px',
-                opacity: 1,
-            })),
-            state('out', style({
-                transform: 'translate3d(-100%, 0, 0)',
-                width: '0px',
-                opacity: 0,
-            })),
-            transition('in => out', animate('400ms ease-in-out')),
-            transition('out => in', animate('400ms ease-in-out')),
-        ]),
-    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FilterScrollPositionDirective, EventFilterComponent, EventsListCardsComponent, EventsListTableComponent, NewEventButtonComponent, TranslatePipe]
 })
 export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestroy {

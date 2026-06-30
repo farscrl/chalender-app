@@ -1,5 +1,5 @@
 @if (iframeService.isShowSearchValue()) {
-  <div class="filter-area d-none d-md-block" [@slideInOut]="noticesFilterService.isFilterCollapsed ? 'out' : 'in'"
+  <div class="filter-area d-none d-md-block" [class.collapsed]="noticesFilterService.isFilterCollapsed"
     filterScrollPosition>
     <div class="filter">
       <app-notices-filter

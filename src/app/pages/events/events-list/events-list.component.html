@@ -1,5 +1,5 @@
 @if (iframeService.isShowSearchValue()) {
-  <div class="filter-area d-none d-md-block" [@slideInOut]="eventsFilterService.isFilterCollapsed ? 'out' : 'in'"
+  <div class="filter-area d-none d-md-block" [class.collapsed]="eventsFilterService.isFilterCollapsed"
     filterScrollPosition>
     <div class="filter">
       <app-event-filter

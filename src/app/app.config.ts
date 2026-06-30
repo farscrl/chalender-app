@@ -2,7 +2,7 @@ import { ApplicationConfig, importProvidersFrom, isDevMode, provideZoneChangeDet
 import { provideRouter, RouteReuseStrategy, withEnabledBlockingInitialNavigation } from '@angular/router';
 
 import { appRoutes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideHttpClient, withFetch, withInterceptorsFromDi } from '@angular/common/http';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { UniversalDeviceDetectorService } from './services/universal-device-detector.service';
@@ -15,8 +15,6 @@ import { NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
 import { DatepickerTranslatorService } from './shared/services/datepicker-translator.service';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { environment } from '../environments/environment';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-
 export function jwtOptionsFactory(authService: AuthenticationService) {
     return {
         allowedDomains: [environment.host],
@@ -46,10 +44,9 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideZoneChangeDetection(),
         provideRouter(appRoutes, withEnabledBlockingInitialNavigation()),
-        provideClientHydration(withEventReplay()),
+        provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
         provideHttpClient(
             withInterceptorsFromDi(),
-            withFetch(),
         ),
         importProvidersFrom(
             JwtModule.forRoot({
@@ -83,6 +80,5 @@ export const appConfig: ApplicationConfig = {
             loader: provideTranslateHttpLoader({prefix: "./assets/i18n/", suffix:".json"}),
             fallbackLang: 'rm',
         }),
-        provideAnimationsAsync(),
     ]
 };

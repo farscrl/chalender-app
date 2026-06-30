@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-new-events-subscription',
     templateUrl: './new-events-subscription.component.html',
     styleUrls: ['./new-events-subscription.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [EventsSubscriptionComponent, TranslatePipe]
 })
 export class NewEventsSubscriptionComponent {

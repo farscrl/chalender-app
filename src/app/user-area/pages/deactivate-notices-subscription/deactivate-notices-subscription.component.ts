@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationsSubscriptionsService } from '../../../shared/services/notifications-subscriptions.service';
 
 @Component({
     selector: 'app-deactivate-notices-subscription',
     templateUrl: './deactivate-notices-subscription.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./deactivate-notices-subscription.component.scss']
 })
 export class DeactivateNoticesSubscriptionComponent {

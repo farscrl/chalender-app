@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NoticesSubscription } from '../../../shared/data/subscription';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationsSubscriptionsService } from '../../../shared/services/notifications-subscriptions.service';
@@ -8,6 +8,7 @@ import { NoticesSubscriptionComponent } from '../../../shared/components/forms/n
     selector: 'app-edit-notices-subscription',
     templateUrl: './edit-notices-subscription.component.html',
     styleUrls: ['./edit-notices-subscription.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NoticesSubscriptionComponent]
 })
 export class EditNoticesSubscriptionComponent {

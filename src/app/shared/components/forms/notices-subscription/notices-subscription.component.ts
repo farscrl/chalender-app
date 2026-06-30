@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { EventsSubscription, NoticesSubscription } from '../../../data/subscription';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NotificationsSubscriptionsService } from '../../../services/notifications-subscriptions.service';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notices-subscription',
     templateUrl: './notices-subscription.component.html',
     styleUrls: ['./notices-subscription.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, TranslatePipe]
 })
 export class NoticesSubscriptionComponent {

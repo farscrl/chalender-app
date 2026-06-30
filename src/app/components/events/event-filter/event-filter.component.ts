@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbCalendar, NgbDate, NgbDatepicker, NgbDateStruct, NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NotLoggedInComponent } from '../../modals/not-logged-in/not-logged-in.component';
 import { Router } from '@angular/router';
@@ -18,6 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-event-filter',
     templateUrl: './event-filter.component.html',
     styleUrls: ['./event-filter.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, DatepickerHeaderComponent, NgbDatepicker, TranslatePipe]
 })
 export class EventFilterComponent implements OnInit, OnDestroy {

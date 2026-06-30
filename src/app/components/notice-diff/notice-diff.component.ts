@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Diff, diff_match_patch } from 'diff-match-patch';
 import { NoticeBoardItemVersion } from '../../shared/data/notices';
 import { DiffFieldComponent } from '../event-diff/diff-field/diff-field.component';
@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notice-diff',
     templateUrl: './notice-diff.component.html',
     styleUrls: ['./notice-diff.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [DiffFieldComponent, TranslatePipe]
 })
 export class NoticeDiffComponent {

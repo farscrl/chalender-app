@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID, Renderer2, DOCUMENT } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID, Renderer2, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { EventDto } from '../../../shared/data/event';
@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-events-details',
     templateUrl: './events-details.component.html',
     styleUrls: ['./events-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [BackButtonComponent, EventDetailsComponent, TranslatePipe]
 })
 export class EventsDetailsComponent implements OnInit {

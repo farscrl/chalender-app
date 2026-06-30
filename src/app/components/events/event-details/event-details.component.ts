@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { EventsService } from '../../../shared/services/events.service';
 import { EventDto } from '../../../shared/data/event';
 import { DeviceDetectorService } from 'ngx-device-detector';
@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-event-details',
     templateUrl: './event-details.component.html',
     styleUrls: ['./event-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbCarousel, NgbSlide, NgbTooltip, LinkyPipe, ShortDomainPipe, TranslatePipe]
 })
 export class EventDetailsComponent {

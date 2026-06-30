@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { EventDto, EventLookup } from '../../shared/data/event';
 import { EventTransformerUtil } from '../../shared/utils/event-transformer.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-event-preview',
     templateUrl: './event-preview.component.html',
     styleUrls: ['./event-preview.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [EventCardComponent, EventDetailsComponent, TranslatePipe]
 })
 export class EventPreviewComponent implements OnInit {

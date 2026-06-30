@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal, NgbTooltip } from "@ng-bootstrap/ng-bootstrap";
 import { AdminService } from '../../../shared/services/admin.service';
 import { ChangeUserComponent } from '../../components/change-user/change-user.component';
@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-users',
     templateUrl: './users.component.html',
     styleUrls: ['./users.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, RoleBadgeComponent, NgbTooltip, PaginationComponent, TranslatePipe]
 })
 export class UsersComponent implements OnInit {

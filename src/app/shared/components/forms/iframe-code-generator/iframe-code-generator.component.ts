@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
 import { StaticDataService } from '../../../services/static-data.service';
@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-iframe-code-generator',
     templateUrl: './iframe-code-generator.component.html',
     styleUrls: ['./iframe-code-generator.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule]
 })
 export class IframeCodeGeneratorComponent implements OnInit {

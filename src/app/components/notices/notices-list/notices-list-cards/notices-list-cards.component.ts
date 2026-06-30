@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IframeService } from '../../../../services/iframe.service';
@@ -17,6 +17,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notices-list-cards',
     templateUrl: './notices-list-cards.component.html',
     styleUrls: ['./notices-list-cards.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ViewSelectionComponent, NoticeCardComponent, NoNoticesComponent, TranslatePipe]
 })
 export class NoticesListCardsComponent {

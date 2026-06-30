@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { FabPositionDirective } from '../../directives/fab-position.directive';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-new-event-button',
     templateUrl: './new-event-button.component.html',
     styleUrls: ['./new-event-button.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FabPositionDirective, RouterLink, TranslatePipe]
 })
 export class NewEventButtonComponent implements OnInit, OnDestroy, AfterViewInit {

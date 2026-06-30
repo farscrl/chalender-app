@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { Router } from '@angular/router';
 import { EventsSubscriptionComponent } from '../../../shared/components/forms/events-subscription/events-subscription.component';
@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-new-events-subscription',
     templateUrl: './new-events-subscription.component.html',
     styleUrls: ['./new-events-subscription.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [EventsSubscriptionComponent, TranslatePipe]
 })
 export class NewEventsSubscriptionComponent {

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { EventVersion } from '../../../shared/data/event';
 import { NoticeBoardItemVersion } from '../../../shared/data/notices';
@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-delete-event',
     templateUrl: './delete-event.component.html',
     styleUrls: ['./delete-event.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe]
 })
 export class DeleteEventComponent {

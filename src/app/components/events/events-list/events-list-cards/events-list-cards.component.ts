@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -19,6 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-events-list-cards',
     templateUrl: './events-list-cards.component.html',
     styleUrls: ['./events-list-cards.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ViewSelectionComponent, ScrollableTitleDirective, EventCardComponent, NoEventsComponent, TranslatePipe]
 })
 export class EventsListCardsComponent implements OnInit, OnDestroy {

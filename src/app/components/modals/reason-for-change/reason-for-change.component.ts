@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { EventVersion } from '../../../shared/data/event';
@@ -51,6 +51,7 @@ const reasonsEdit: Reason[] = [
     selector: 'app-reason-for-change',
     templateUrl: './reason-for-change.component.html',
     styleUrls: ['./reason-for-change.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 export class ReasonForChangeComponent {

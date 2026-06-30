@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { EventsSubscriptionsService } from '../../../shared/services/events-subscriptions.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,6 +8,7 @@ import { EventsSubscriptionComponent } from '../../../shared/components/forms/ev
     selector: 'app-edit-events-subscription',
     templateUrl: './edit-events-subscription.component.html',
     styleUrls: ['./edit-events-subscription.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [EventsSubscriptionComponent]
 })
 export class EditEventsSubscriptionComponent {

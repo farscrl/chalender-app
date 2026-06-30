@@ -1,4 +1,4 @@
-import { Component, QueryList, ViewChildren } from '@angular/core';
+import { Component, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { ModerationNoticeBoardFilter } from '../../../shared/data/filter';
 import { SortableDirective, SortEvent } from '../../../shared/directives/sortable.directive';
 import { ModeratorService } from '../../../shared/services/moderator.service';
@@ -20,6 +20,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
     selector: 'app-moderator-notices',
     templateUrl: './moderator-notices.component.html',
     styleUrls: ['./moderator-notices.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, SortableDirective, StatusBadgeComponent, NgbTooltip, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem, PaginationComponent]
 })
 export class ModeratorNoticesComponent {

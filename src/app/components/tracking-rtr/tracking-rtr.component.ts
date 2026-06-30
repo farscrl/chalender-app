@@ -1,9 +1,10 @@
-import { Component, ElementRef, Inject, PLATFORM_ID, Renderer2 } from '@angular/core';
+import { Component, ElementRef, Inject, PLATFORM_ID, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Component({
     selector: 'app-tracking-rtr',
     templateUrl: './tracking-rtr.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./tracking-rtr.component.scss']
 })
 export class TrackingRtrComponent {

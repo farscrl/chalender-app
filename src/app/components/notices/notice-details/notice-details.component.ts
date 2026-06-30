@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbTooltip, NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
 import { NoticeBoardItemDto } from '../../../shared/data/notices';
 import { LinkyPipe } from '../../../shared/pipes/linky.pipe';
@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-notice-details',
     templateUrl: './notice-details.component.html',
     styleUrls: ['./notice-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbCarousel, NgbSlide, NgbTooltip, LinkyPipe, TranslatePipe]
 })
 export class NoticeDetailsComponent {

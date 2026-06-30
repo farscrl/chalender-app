@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { FabPositionDirective } from '../../directives/fab-position.directive';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-new-notice-button',
     templateUrl: './new-notice-button.component.html',
     styleUrls: ['./new-notice-button.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FabPositionDirective, RouterLink, TranslatePipe]
 })
 export class NewNoticeButtonComponent {
