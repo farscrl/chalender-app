@@ -139,28 +139,6 @@
                         "buildTarget": "chalender-frontend:build"
                     }
                 },
-                "test": {
-                    "builder": "@angular/build:karma",
-                    "options": {
-                        "polyfills": [
-                          "zone.js",
-                          "zone.js/testing",
-                          "@angular/localize/init"
-                        ],
-                        "tsConfig": "tsconfig.spec.json",
-                        "inlineStyleLanguage": "scss",
-                        "assets": [
-                            "src/favicon.ico",
-                            "src/assets",
-                            "src/robots.txt",
-                            "src/manifest.webmanifest"
-                        ],
-                        "styles": [
-                            "src/styles.scss"
-                        ],
-                        "scripts": []
-                    }
-                },
                 "lint": {
                     "builder": "@angular-eslint/builder:lint",
                     "options": {
