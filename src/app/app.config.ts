@@ -1,5 +1,5 @@
 import { ApplicationConfig, importProvidersFrom, isDevMode, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, RouteReuseStrategy, withEnabledBlockingInitialNavigation } from '@angular/router';
+import { provideRouter, RouteReuseStrategy } from '@angular/router';
 
 import { appRoutes } from './app.routes';
 import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
@@ -43,7 +43,7 @@ export function inIframe() {
 export const appConfig: ApplicationConfig = {
     providers: [
         provideZoneChangeDetection(),
-        provideRouter(appRoutes, withEnabledBlockingInitialNavigation()),
+        provideRouter(appRoutes),
         provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
         provideHttpClient(
             withInterceptorsFromDi(),
