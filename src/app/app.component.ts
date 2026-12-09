@@ -10,6 +10,7 @@ import {
     PwaInstallInstructionsComponent
 } from './components/pwa-install-instructions/pwa-install-instructions.component';
 import { NavigationService } from './services/navigation.service';
+import { AppUpdateService } from './services/app-update.service';
 import { HeaderComponent } from './components/header/header.component';
 import { MessagesComponent } from './components/messages/messages.component';
 import { AppRouterOutletDirective } from './routing/app-router-outlet.directive';
@@ -35,12 +36,16 @@ export class AppComponent implements OnInit {
     private detectorService = inject(DeviceDetectorService);
     private modalService = inject(NgbModal);
     private navigationService = inject(NavigationService);
+    private appUpdateService = inject(AppUpdateService);
 
     private promptEvent: any;
 
     constructor() {
         // instantiate navigation service
         this.navigationService.init();
+
+        // apply new app versions (service worker) on the next navigation
+        this.appUpdateService.init();
     }
 
     ngOnInit() {
