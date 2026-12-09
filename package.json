@@ -53,7 +53,7 @@
         "@types/diff-match-patch": "^1.0.36",
         "@types/express": "^5.0.6",
         "@types/iframe-resizer": "^4.0.0",
-        "@types/node": "^22.20.7",
+        "@types/node": "^26.6.11",
         "angular-eslint": "^22.8.0",
         "eslint": "^10.16.0",
         "jiti": "^2.7.0",

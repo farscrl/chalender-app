@@ -1,8 +1,11 @@
 ### Stage: 1 ###
 ARG ANGULAR_ENV=prod
-FROM node:22 AS builder
+FROM node:26 AS builder
 
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Node 25+ no longer bundles corepack. Corepack provides the exact pnpm version
+# from the "packageManager" field in package.json (hash-verified).
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN npm install -g corepack@latest && corepack enable
 
 # https://benkyriakou.com/posts/docker-args-empty
 ARG ANGULAR_ENV
@@ -17,7 +20,7 @@ COPY . .
 RUN pnpm run build:ssr:$ANGULAR_ENV
 
 ### Stage: 2 ###
-FROM node:22
+FROM node:26
 WORKDIR /app
 COPY --from=builder /app/package.json /app
 COPY --from=builder /app/dist /app/dist
