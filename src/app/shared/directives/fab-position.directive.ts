@@ -1,10 +1,12 @@
-import { Directive, ElementRef, HostBinding, Input, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Directive, ElementRef, HostBinding, HostListener, Input, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({ selector: '[fabPosition]' })
 export class FabPositionDirective implements OnInit, OnDestroy {
     private el = inject(ElementRef);
     private platformId = inject(PLATFORM_ID);
+
+    private observer?: MutationObserver;
 
     @HostBinding('style.bottom') setBottom?: string;
     @Input() fabPosition = true;
@@ -14,28 +16,26 @@ export class FabPositionDirective implements OnInit, OnDestroy {
             return;
         }
         if (isPlatformBrowser(this.platformId)) {
-            const that = this;
-            window.addEventListener('scroll', () => this._checkScroll());
-            const observer = new MutationObserver(function (mutationsList, observer) {
-                for (let mutation of mutationsList) {
-                    if (mutation.type === "childList") {
-                        that._checkScroll();
-                        break;
-                    }
+            this.observer = new MutationObserver((mutationsList) => {
+                if (mutationsList.some(mutation => mutation.type === 'childList')) {
+                    this._checkScroll();
                 }
             });
-            observer.observe(document.body, {childList: true, subtree: true});
+            this.observer.observe(document.body, {childList: true, subtree: true});
 
             this._checkScroll();
         }
     }
 
     ngOnDestroy() {
-        if (!this.fabPosition) {
-            return;
-        }
-        if (isPlatformBrowser(this.platformId)) {
-            window.removeEventListener('scroll', () => this._checkScroll());
+        this.observer?.disconnect();
+    }
+
+    // registered and removed by Angular together with the directive
+    @HostListener('window:scroll')
+    protected onWindowScroll() {
+        if (this.fabPosition) {
+            this._checkScroll();
         }
     }
 

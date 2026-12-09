@@ -1,8 +1,8 @@
-import { Directive, ElementRef, HostBinding, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Directive, ElementRef, HostBinding, HostListener, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({ selector: '[filterScrollPosition]' })
-export class FilterScrollPositionDirective implements OnInit, OnDestroy {
+export class FilterScrollPositionDirective implements OnInit {
     private el = inject(ElementRef);
     private platformId = inject(PLATFORM_ID);
 
@@ -10,15 +10,14 @@ export class FilterScrollPositionDirective implements OnInit, OnDestroy {
 
     ngOnInit() {
         if (isPlatformBrowser(this.platformId)) {
-            window.addEventListener('scroll', () => this._checkScroll());
             this._checkScroll();
         }
     }
 
-    ngOnDestroy() {
-        if (isPlatformBrowser(this.platformId)) {
-            window.removeEventListener('scroll', () => this._checkScroll());
-        }
+    // registered and removed by Angular together with the directive
+    @HostListener('window:scroll')
+    protected onWindowScroll() {
+        this._checkScroll();
     }
 
     private _checkScroll() {
