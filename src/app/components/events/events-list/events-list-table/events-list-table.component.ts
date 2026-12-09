@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
@@ -27,7 +27,7 @@ export class EventsListTableComponent {
     private datesUtil = inject(DatesUtil);
     iframeService = inject(IframeService);
 
-    @Output() toggleFilter: EventEmitter<void> = new EventEmitter<void>();
+    readonly toggleFilter = output<void>();
 
     public categorizedEvents: CategorizedEvents[] = [];
     private datesSubscription?: Subscription;

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy} from "@angular/core";
+import {Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, output} from "@angular/core";
 
 @Component({
     selector: 'app-pagination',
@@ -10,7 +10,7 @@ export class PaginationComponent implements OnChanges {
     @Input() current: number = 0;
     @Input() total: number = 1;
 
-    @Output() goTo: EventEmitter<number> = new EventEmitter<number>();
+    readonly goTo = output<number>();
 
     public pages: number[] = [];
 

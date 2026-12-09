@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -28,7 +28,7 @@ export class EventsListCardsComponent implements OnInit, OnDestroy {
     private datesUtil = inject(DatesUtil);
     iframeService = inject(IframeService);
 
-    @Output() toggleFilter: EventEmitter<void> = new EventEmitter<void>();
+    readonly toggleFilter = output<void>();
 
     public categorizedEvents: CategorizedEvents[] = [];
     private datesSubscription?: Subscription;

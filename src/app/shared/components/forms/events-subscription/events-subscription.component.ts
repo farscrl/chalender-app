@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { EventsSubscription } from '../../../data/subscription';
 import { Genre, Region } from '../../../data/static-data';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -19,8 +19,8 @@ export class EventsSubscriptionComponent {
     private subscriptionsService = inject(EventsSubscriptionsService);
 
     @Input() subscription: EventsSubscription | undefined;
-    @Output() success: EventEmitter<void> = new EventEmitter<void>();
-    @Output() cancel: EventEmitter<void> = new EventEmitter<void>();
+    readonly success = output<void>();
+    readonly cancel = output<void>();
 
     // static data
     genres: Genre[] = [];

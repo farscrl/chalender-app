@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IframeService } from '../../../../services/iframe.service';
@@ -25,7 +25,7 @@ export class NoticesListTableComponent {
     noticesFilterService = inject(NoticesFilterService);
     iframeService = inject(IframeService);
 
-    @Output() toggleFilter: EventEmitter<void> = new EventEmitter<void>();
+    readonly toggleFilter = output<void>();
 
     public notices: NoticeBoardItemDto[] = [];
 

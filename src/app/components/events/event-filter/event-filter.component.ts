@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { NgbCalendar, NgbDate, NgbDatepicker, NgbDateStruct, NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NotLoggedInComponent } from '../../modals/not-logged-in/not-logged-in.component';
 import { Router } from '@angular/router';
@@ -43,8 +43,7 @@ export class EventFilterComponent implements OnInit, OnDestroy {
     @Input()
     createSubscriptionCommand?: Observable<void>;
 
-    @Output()
-    hideFilterIfNeeded: EventEmitter<void> = new EventEmitter<void>();
+    readonly hideFilterIfNeeded = output<void>();
 
     @ViewChild('datepicker') datepicker!: NgbDatepicker;
 

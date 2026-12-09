@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { EventsSubscription, NoticesSubscription } from '../../../data/subscription';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NotificationsSubscriptionsService } from '../../../services/notifications-subscriptions.service';
@@ -16,8 +16,8 @@ export class NoticesSubscriptionComponent {
     private subscriptionsService = inject(NotificationsSubscriptionsService);
 
     @Input() subscription: NoticesSubscription | undefined;
-    @Output() success: EventEmitter<void> = new EventEmitter<void>();
-    @Output() cancel: EventEmitter<void> = new EventEmitter<void>();
+    readonly success = output<void>();
+    readonly cancel = output<void>();
 
 
     public f: FormGroup = new FormGroup({});

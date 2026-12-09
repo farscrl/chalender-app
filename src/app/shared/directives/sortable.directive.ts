@@ -1,4 +1,4 @@
-import { Directive, EventEmitter, Input, Output } from '@angular/core';
+import { Directive, Input, output } from '@angular/core';
 
 export type SortColumn = 'MODIFIED_DATE' | 'DATE' | 'USER' | 'TITLE' | 'STATE' | '';
 export type SortDirection = 'ASC' | 'DESC' | '';
@@ -21,7 +21,7 @@ export class SortableDirective {
 
     @Input() sortable: SortColumn = '';
     @Input() direction: SortDirection = '';
-    @Output() sort = new EventEmitter<SortEvent>();
+    readonly sort = output<SortEvent>();
 
     rotate() {
         this.direction = rotate[this.direction];

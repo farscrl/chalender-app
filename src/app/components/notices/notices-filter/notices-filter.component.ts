@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ViewChild, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { Genre, Region } from '../../../shared/data/static-data';
 import { NgbCalendar, NgbDatepicker, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
@@ -44,8 +44,7 @@ export class NoticesFilterComponent {
     @Input()
     createSubscriptionCommand?: Observable<void>;
 
-    @Output()
-    hideFilterIfNeeded: EventEmitter<void> = new EventEmitter<void>();
+    readonly hideFilterIfNeeded = output<void>();
 
     @ViewChild('datepicker') datepicker!: NgbDatepicker;
 

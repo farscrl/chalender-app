@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { NgxFileDropEntry, NgxFileDropModule } from "ngx-file-drop";
 import { concatMap, Subject } from "rxjs";
 import { ImagesService } from "../../services/images.service";
@@ -21,12 +21,10 @@ export class FileUploadComponent {
     @Input()
     isUploading = false;
 
-    @Output()
-    isUploadingChange: EventEmitter<boolean> = new EventEmitter<boolean>();
+    readonly isUploadingChange = output<boolean>();
 
 
-    @Output()
-    fileAdded: EventEmitter<Image | Document> = new EventEmitter<Image | Document>();
+    readonly fileAdded = output<Image | Document>();
 
     @Input()
     type: 'image' | 'document' = 'image';
@@ -53,7 +51,7 @@ export class FileUploadComponent {
         }))
             .subscribe((result) => {
                 this.isUploadingChange.emit(false);
-                this.fileAdded.next(result);
+                this.fileAdded.emit(result);
             });
     }
 
