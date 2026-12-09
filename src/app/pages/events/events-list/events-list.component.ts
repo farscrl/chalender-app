@@ -1,12 +1,9 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { OnAttach, OnDetach } from '../../../routing/app-router-outlet.directive';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { EventsFilterService } from '../../../shared/services/events-filter.service';
 import { NotificationsService } from '../../../shared/services/notifications.service';
-import { rmLocale } from '../../../shared/utils/day-js-locale';
 import { first, Subject, Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { ScrollPositionService } from '../../../services/scroll-position.service';
@@ -50,9 +47,6 @@ export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestro
     }
 
     ngOnInit() {
-        dayjs.extend(customParseFormat);
-        dayjs.locale('rm', rmLocale);
-
         this.eventsFilterService.search();
 
         this.route.queryParams.pipe(first()).subscribe(params => {

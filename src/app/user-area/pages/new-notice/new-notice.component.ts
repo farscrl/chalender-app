@@ -6,9 +6,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
 import { NotificationsService } from '../../../shared/services/notifications.service';
 import { DatesUtil } from '../../../shared/utils/dates.util';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { rmLocale } from '../../../shared/utils/day-js-locale';
 import { TermsComponent } from '../../../shared/components/terms/terms.component';
 import { debounceTime, fromEvent, take } from 'rxjs';
 import { NoticeBoardItemDto } from '../../../shared/data/notices';
@@ -67,9 +64,6 @@ export class NewNoticeComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        dayjs.extend(customParseFormat);
-        dayjs.locale('rm', rmLocale);
-
         this.initForm();
 
         if (this.noticeToChangeId) {

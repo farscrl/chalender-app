@@ -1,13 +1,10 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { EventFilterModalComponent } from '../../event-filter-modal/event-filter-modal.component';
 import { Subscription } from 'rxjs';
 import { CategorizedEvents } from '../../../../shared/data/event';
 import { EventsFilterService } from '../../../../shared/services/events-filter.service';
 import { DatesUtil } from '../../../../shared/utils/dates.util';
-import { rmLocale } from '../../../../shared/utils/day-js-locale';
 import { IframeService } from '../../../../services/iframe.service';
 import { ViewSelectionComponent } from '../../view-selection/view-selection.component';
 import { ScrollableTitleDirective } from '../../../../shared/directives/scrollable-title.directive';
@@ -35,9 +32,6 @@ export class EventsListCardsComponent implements OnInit, OnDestroy {
     private moreDatesSubscription?: Subscription;
 
     ngOnInit() {
-        dayjs.extend(customParseFormat);
-        dayjs.locale('rm', rmLocale);
-
         this.datesSubscription = this.eventsFilterService.getSearchResultsObservable().subscribe(events => {
             this.categorizedEvents = [];
             this.datesUtil.addGroupEvents(this.categorizedEvents, events);

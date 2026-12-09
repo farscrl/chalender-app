@@ -2,9 +2,6 @@ import { Component, ChangeDetectionStrategy, inject, output, OnDestroy, OnInit }
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IframeService } from '../../../../services/iframe.service';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { rmLocale } from '../../../../shared/utils/day-js-locale';
 import { EventFilterModalComponent } from '../../../events/event-filter-modal/event-filter-modal.component';
 import { NoticesFilterService } from '../../../../shared/services/notices-filter.service';
 import { NoticeBoardItemDto } from '../../../../shared/data/notices';
@@ -33,9 +30,6 @@ export class NoticesListTableComponent implements OnInit, OnDestroy {
     private moreDatesSubscription?: Subscription;
 
     ngOnInit() {
-        dayjs.extend(customParseFormat);
-        dayjs.locale('rm', rmLocale);
-
         this.datesSubscription = this.noticesFilterService.getSearchResultsObservable().subscribe(notices => {
             this.notices = [];
             this.notices = notices;

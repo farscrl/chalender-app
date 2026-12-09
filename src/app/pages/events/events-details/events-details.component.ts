@@ -5,7 +5,7 @@ import { EventDto } from '../../../shared/data/event';
 import { EventsService } from '../../../shared/services/events.service';
 import { UrlUtil } from '../../../shared/utils/url.util';
 import { isPlatformServer } from '@angular/common';
-import dayjs from 'dayjs';
+import dayjs from '../../../shared/utils/dayjs';
 import { BackButtonComponent } from '../../../components/back-button/back-button.component';
 import { EventDetailsComponent } from '../../../components/events/event-details/event-details.component';
 import { TranslatePipe } from '@ngx-translate/core';

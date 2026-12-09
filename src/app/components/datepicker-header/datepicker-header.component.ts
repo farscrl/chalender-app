@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { NgbDatepicker, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { DatesUtil } from '../../shared/utils/dates.util';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs, { Dayjs } from '../../shared/utils/dayjs';
 import { Subscription } from 'rxjs';
 import { EventsFilterService } from '../../shared/services/events-filter.service';
 

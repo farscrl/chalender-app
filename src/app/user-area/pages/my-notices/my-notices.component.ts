@@ -6,7 +6,7 @@ import { NoticesService } from '../../../shared/services/notices.service';
 import { NoticeBoardItem, NoticeBoardItemVersion } from '../../../shared/data/notices';
 import { NoticePreviewComponent } from '../../../components/notice-preview/notice-preview.component';
 import { ModerationNoticeBoardFilter } from '../../../shared/data/filter';
-import dayjs from 'dayjs';
+import dayjs from '../../../shared/utils/dayjs';
 import { DeleteEventComponent } from '../../../components/modals/delete-event/delete-event.component';
 import { FormsModule } from '@angular/forms';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';

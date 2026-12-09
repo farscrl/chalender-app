@@ -5,9 +5,6 @@ import { NotificationsService } from '../../../shared/services/notifications.ser
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { OnAttach, OnDetach } from '../../../routing/app-router-outlet.directive';
 import { IframeService } from '../../../services/iframe.service';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { rmLocale } from '../../../shared/utils/day-js-locale';
 import { NoticesFilterService } from '../../../shared/services/notices-filter.service';
 import { ScrollPositionService } from '../../../services/scroll-position.service';
 import { FilterScrollPositionDirective } from '../../../shared/directives/filter-scroll-position.directive';
@@ -50,9 +47,6 @@ export class NoticesListComponent implements OnInit, OnAttach, OnDetach, OnDestr
     }
 
     ngOnInit() {
-        dayjs.extend(customParseFormat);
-        dayjs.locale('rm', rmLocale);
-
         this.noticesFilterService.search();
 
         this.route.queryParams.pipe(first()).subscribe(params => {

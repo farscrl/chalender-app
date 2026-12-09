@@ -2,8 +2,7 @@ import { Component, ElementRef, OnInit, ChangeDetectionStrategy, inject } from '
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EventPreviewComponent } from '../../../components/event-preview/event-preview.component';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
+import dayjs from '../../../shared/utils/dayjs';
 import { Router } from '@angular/router';
 import { EventLanguage, Genre, Region } from '../../../shared/data/static-data';
 import { Document, EventDto, EventOccurrences, Image, PublicationTypes } from '../../../shared/data/event';
@@ -11,7 +10,6 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
 import { StaticDataService } from '../../../shared/services/static-data.service';
 import { EventsService } from '../../../shared/services/events.service';
 import { NotificationsService } from '../../../shared/services/notifications.service';
-import { rmLocale } from '../../../shared/utils/day-js-locale';
 import { minCheckboxValidator } from '../../../shared/validators/mincheckbox.validator';
 import { debounceTime, fromEvent, take } from 'rxjs';
 import { TermsComponent } from '../../../shared/components/terms/terms.component';
@@ -93,9 +91,6 @@ export class NewEventComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        dayjs.extend(customParseFormat);
-        dayjs.locale('rm', rmLocale);
-
         this.initForm();
         this.loadStaticData();
 

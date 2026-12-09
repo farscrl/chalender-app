@@ -11,7 +11,7 @@ import { NoticeBoardItem, NoticeBoardItemVersion } from '../../../shared/data/no
 import { NoticePreviewComponent } from '../../../components/notice-preview/notice-preview.component';
 import { NoticesService } from '../../../shared/services/notices.service';
 import { NoticeDiffComponent } from '../../../components/notice-diff/notice-diff.component';
-import dayjs from 'dayjs';
+import dayjs from '../../../shared/utils/dayjs';
 import { FormsModule } from '@angular/forms';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
