@@ -21,9 +21,9 @@ export function jwtOptionsFactory(authService: AuthenticationService) {
         disallowedRoutes: [
             environment.apiBasePath + 'user/auth/signin',
             environment.apiBasePath + 'user/auth/signup',
-            environment.apiBasePath + 'users/auth/confirm-email',
-            environment.apiBasePath + 'users/auth/reset-password',
-            environment.apiBasePath + 'users/auth/redefine-password',
+            environment.apiBasePath + 'user/auth/confirm-email',
+            environment.apiBasePath + 'user/auth/reset-password',
+            environment.apiBasePath + 'user/auth/redefine-password',
         ],
         tokenGetter: () => {
             return authService.getToken() ?? null;
