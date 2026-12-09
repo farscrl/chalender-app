@@ -18,7 +18,6 @@ const formOptions = {
 };
 
 interface TokenClaims {
-    id?: string;
     email?: string;
     roles?: string[];
     exp?: number;
@@ -173,10 +172,6 @@ export class AuthenticationService {
 
     hasSystemRole(systemRole: SystemRole) {
         return this.isLoggedIn() && this.systemRoles.indexOf(systemRole) !== -1;
-    }
-
-    public getId(): string {
-        return this.getDecodedToken().id ?? '';
     }
 
     public getEmail(): string {
