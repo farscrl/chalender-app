@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, input } from '@angular/core';
 import { NoticeBoardItemDto } from '../../../shared/data/notices';
 import { RouterLink } from '@angular/router';
 
@@ -14,8 +14,7 @@ export class NoticeCardComponent {
     @Input()
     public notice?: NoticeBoardItemDto;
 
-    @Input()
-    public isFirst = false;
+    public readonly isFirst = input(false);
 
     get imgUrl() {
         if (!this.notice?.images || this.notice.images.length < 1) {

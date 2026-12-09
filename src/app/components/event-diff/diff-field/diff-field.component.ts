@@ -1,4 +1,4 @@
-import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
+import {Component, ChangeDetectionStrategy, input} from '@angular/core';
 import {Diff} from "diff-match-patch";
 
 @Component({
@@ -9,9 +9,7 @@ import {Diff} from "diff-match-patch";
 })
 export class DiffFieldComponent {
 
-    @Input()
-    diff: Diff[] = [];
+    readonly diff = input<Diff[]>([]);
 
-    @Input()
-    type: 'added' | 'removed' = 'added';
+    readonly type = input<'added' | 'removed'>('added');
 }

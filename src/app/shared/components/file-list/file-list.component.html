@@ -1,11 +1,11 @@
 <div class="image-previews" cdkDropList cdkDropListOrientation="horizontal"
   (cdkDropListDropped)="reorderImages($event)">
-  @for (file of files; track file) {
+  @for (file of files(); track file) {
     <div class="image-preview" cdkDrag>
-      @if (type === 'image') {
+      @if (type() === 'image') {
         <img [src]="file.url + '?width=160&auto_optimize=medium'" alt="image preview">
       }
-      @if (type === 'document') {
+      @if (type() === 'document') {
         <span class="file-icon">
           <svg xmlns="http://www.w3.org/2000/svg" width="54" height="66" viewBox="0 0 18 22" fill="none">
             <path fill-rule="evenodd" clip-rule="evenodd"
@@ -68,7 +68,7 @@
     </div>
   }
 
-  @if (isUploading) {
+  @if (isUploading()) {
     <div class="image-preview">
       <div class="placeholder">
         <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">

@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
 import { EventsSubscription } from '../../../data/subscription';
 import { Genre, Region } from '../../../data/static-data';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -18,7 +18,7 @@ export class EventsSubscriptionComponent {
     private staticData = inject(StaticDataService);
     private subscriptionsService = inject(EventsSubscriptionsService);
 
-    @Input() subscription: EventsSubscription | undefined;
+    readonly subscription = input<EventsSubscription>();
     readonly success = output<void>();
     readonly cancel = output<void>();
 
@@ -52,11 +52,12 @@ export class EventsSubscriptionComponent {
         }
 
         const subscriptionToSave = this.f.value as EventsSubscription;
-        subscriptionToSave.id = this.subscription?.id;
+        const subscription = this.subscription();
+        subscriptionToSave.id = subscription?.id;
         subscriptionToSave.genres = this.transformFormArrayToDto('genres', this.genres);
         subscriptionToSave.regions = this.transformFormArrayToDto('regions', this.regions);
 
-        if (this.subscription?.id && this.subscription.id !== 'xxx') {
+        if (subscription?.id && subscription.id !== 'xxx') {
             this.subscriptionsService.updateSubscription(subscriptionToSave).subscribe(() => {
                 this.success.emit();
             });
@@ -68,13 +69,17 @@ export class EventsSubscriptionComponent {
     }
 
     private initForm() {
+        const subscription = this.subscription();
+        const subscriptionValue = this.subscription();
+        const subscriptionVal = this.subscription();
+        const subscriptionInput = this.subscription();
         this.f = new FormGroup({
-            name: new FormControl(this.subscription?.name ? this.subscription.name : 'Ocurrenzas da chalender.ch', [Validators.required]),
-            type: new FormControl(this.subscription?.type ? this.subscription.type : 'WEEKLY', [Validators.required]),
+            name: new FormControl(subscription?.name ? subscription.name : 'Ocurrenzas da chalender.ch', [Validators.required]),
+            type: new FormControl(subscriptionValue?.type ? subscriptionValue.type : 'WEEKLY', [Validators.required]),
             genres: new FormArray([]),
             regions: new FormArray([]),
-            searchTerm: new FormControl(this.subscription?.searchTerm ? this.subscription.searchTerm : ''),
-            active: new FormControl(this.subscription ? this.subscription.active : true),
+            searchTerm: new FormControl(subscriptionVal?.searchTerm ? subscriptionVal.searchTerm : ''),
+            active: new FormControl(subscriptionInput ? subscriptionInput.active : true),
         });
 
         this.genres.forEach(genre => {
@@ -112,8 +117,9 @@ export class EventsSubscriptionComponent {
     private reloadSelectedGenres() {
         this.genresFormArray.controls.forEach((control, i) => {
             control.setValue(false);
-            if (this.subscription) {
-                if (this.subscription.genres.find(genre => genre.id === this.genres[i].id)) {
+            const subscription = this.subscription();
+            if (subscription) {
+                if (subscription.genres.find(genre => genre.id === this.genres[i].id)) {
                     control.setValue(true);
                 }
             }
@@ -123,8 +129,9 @@ export class EventsSubscriptionComponent {
     private reloadSelectedRegions() {
         this.regionsFormArray.controls.forEach((control, i) => {
             control.setValue(false);
-            if (this.subscription) {
-                if (this.subscription.regions.find(region => region.id === this.regions[i].id)) {
+            const subscription = this.subscription();
+            if (subscription) {
+                if (subscription.regions.find(region => region.id === this.regions[i].id)) {
                     control.setValue(true);
                 }
             }

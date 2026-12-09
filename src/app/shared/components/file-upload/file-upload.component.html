@@ -22,12 +22,12 @@
       </svg>
     </span>
     <div>
-      @if (type === 'image') {
+      @if (type() === 'image') {
         <a (click)="openFileSelector()">
           {{ 'FORMS.EVENT.ADD_IMAGE_PREFIX' | translate }}
         </a>
       }
-      @if (type === 'document') {
+      @if (type() === 'document') {
         <a (click)="openFileSelector()">
           {{ 'FORMS.EVENT.ADD_DOCUMENT_PREFIX' | translate }}
         </a>

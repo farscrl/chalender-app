@@ -19,7 +19,7 @@
     }
   </div>
 
-  @if (subscription?.id) {
+  @if (subscription()?.id) {
     <div class="mb-3 mt-3">
       <label for="searchTerm" class="form-label title">
         {{ 'FORMS.SUBSCRIPTION.SEARCH_TERM' | translate }}
@@ -64,7 +64,7 @@
     </fieldset>
   </div>
 
-  @if (subscription?.id) {
+  @if (subscription()?.id) {
     <div class="mb-3">
       <label for="active" class="form-label title">
         {{ 'FORMS.SUBSCRIPTION.ACTIVE' | translate }}
@@ -84,10 +84,10 @@
     {{ 'FORMS.SUBSCRIPTION.CANCEL' | translate }}
   </button>
   <button type="button" class="clndr accent" (click)="saveChanges()">
-    @if (!subscription?.id) {
+    @if (!subscription()?.id) {
       {{ 'FORMS.SUBSCRIPTION.CREATE' | translate }}
     }
-    @if (subscription?.id) {
+    @if (subscription()?.id) {
       {{ 'FORMS.SUBSCRIPTION.SAVE' | translate }}
     }
   </button>

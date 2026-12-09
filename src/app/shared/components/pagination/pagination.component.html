@@ -3,8 +3,8 @@
     <li>
       <button
         aria-label="Siglir a la pagina precedenta"
-        [attr.aria-disabled]="current === 0"
-        [disabled]="current === 0"
+        [attr.aria-disabled]="current() === 0"
+        [disabled]="current() === 0"
         (click)="onPrevious()"
         >
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -18,11 +18,11 @@
         @if (page !== -1) {
           <a
             class="internal"
-            [attr.aria-current]="page === current ? 'page' : null"
+            [attr.aria-current]="page === current() ? 'page' : null"
                 [attr.aria-label]="
-          page === current ? 'Current Page, Page ' + page : 'Siglir a la pagina ' + page
+          page === current() ? 'Current Page, Page ' + page : 'Siglir a la pagina ' + page
         "
-            [class.current]="page === current"
+            [class.current]="page === current()"
             tabindex="0"
             (click)="onGoTo(page)"
             (keyup.enter)="onGoTo(page)"
@@ -36,8 +36,8 @@
       <li>
         <button
           aria-label="Siglir a la proxima pagina"
-          [attr.aria-disabled]="current === total - 1"
-          [disabled]="current === total - 1"
+          [attr.aria-disabled]="current() === total() - 1"
+          [disabled]="current() === total() - 1"
           (click)="onNext()"
           >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

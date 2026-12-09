@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
 import { EventsSubscription, NoticesSubscription } from '../../../data/subscription';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NotificationsSubscriptionsService } from '../../../services/notifications-subscriptions.service';
@@ -15,7 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class NoticesSubscriptionComponent {
     private subscriptionsService = inject(NotificationsSubscriptionsService);
 
-    @Input() subscription: NoticesSubscription | undefined;
+    readonly subscription = input<NoticesSubscription>();
     readonly success = output<void>();
     readonly cancel = output<void>();
 
@@ -37,9 +37,10 @@ export class NoticesSubscriptionComponent {
         }
 
         const subscriptionToSave = this.f.value as EventsSubscription;
-        subscriptionToSave.id = this.subscription?.id;
+        const subscription = this.subscription();
+        subscriptionToSave.id = subscription?.id;
 
-        if (this.subscription?.id && this.subscription.id !== 'xxx') {
+        if (subscription?.id && subscription.id !== 'xxx') {
             this.subscriptionsService.updateSubscription(subscriptionToSave).subscribe(() => {
                 this.success.emit();
             });
@@ -51,13 +52,17 @@ export class NoticesSubscriptionComponent {
     }
 
     private initForm() {
+        const subscription = this.subscription();
+        const subscriptionValue = this.subscription();
+        const subscriptionVal = this.subscription();
+        const subscriptionInput = this.subscription();
         this.f = new FormGroup({
-            name: new FormControl(this.subscription?.name ? this.subscription.name : 'Annunzias da chalender.ch', [Validators.required]),
-            type: new FormControl(this.subscription?.type ? this.subscription.type : 'WEEKLY', [Validators.required]),
+            name: new FormControl(subscription?.name ? subscription.name : 'Annunzias da chalender.ch', [Validators.required]),
+            type: new FormControl(subscriptionValue?.type ? subscriptionValue.type : 'WEEKLY', [Validators.required]),
             genres: new FormArray([]),
             regions: new FormArray([]),
-            searchTerm: new FormControl(this.subscription?.searchTerm ? this.subscription.searchTerm : ''),
-            active: new FormControl(this.subscription ? this.subscription.active : true),
+            searchTerm: new FormControl(subscriptionVal?.searchTerm ? subscriptionVal.searchTerm : ''),
+            active: new FormControl(subscriptionInput ? subscriptionInput.active : true),
         });
     }
 }

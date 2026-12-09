@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, Input } from '@angular/core';
 import { NgbActiveModal, NgbAlert } from "@ng-bootstrap/ng-bootstrap";
 import { UserFormService } from '../../../user-area/services/user-form.service';
 import { AdminService } from '../../../shared/services/admin.service';
@@ -17,8 +17,7 @@ export class ChangeUserComponent {
     private adminService = inject(AdminService);
     private modal = inject(NgbActiveModal);
 
-    @Input()
-    userId: string = '';
+    @Input() userId: string = '';
 
     didSubmit = false;
     showError = false;

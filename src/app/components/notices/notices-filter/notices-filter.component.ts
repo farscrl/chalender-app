@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
 import { Genre, Region } from '../../../shared/data/static-data';
 import { NgbCalendar, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
@@ -38,11 +38,9 @@ export class NoticesFilterComponent {
     selectedStartDate: NgbDateStruct;
     searchTerm: string = '';
 
-    @Input()
-    resetFilterCommand?: Observable<void>;
+    readonly resetFilterCommand = input<Observable<void>>();
 
-    @Input()
-    createSubscriptionCommand?: Observable<void>;
+    readonly createSubscriptionCommand = input<Observable<void>>();
 
     readonly hideFilterIfNeeded = output<void>();
 
@@ -62,13 +60,15 @@ export class NoticesFilterComponent {
         this.loadStaticData();
         this.loadCurrentFilters();
 
-        if (this.resetFilterCommand) {
-            this.resetFilterCommandSubscription = this.resetFilterCommand.subscribe(() => {
+        const resetFilterCommand = this.resetFilterCommand();
+        if (resetFilterCommand) {
+            this.resetFilterCommandSubscription = resetFilterCommand.subscribe(() => {
                 this.resetFilters();
             });
         }
-        if (this.createSubscriptionCommand) {
-            this.createSubscriptionCommandSubscription = this.createSubscriptionCommand.subscribe(() => {
+        const createSubscriptionCommand = this.createSubscriptionCommand();
+        if (createSubscriptionCommand) {
+            this.createSubscriptionCommandSubscription = createSubscriptionCommand.subscribe(() => {
                 this.createSubscription();
             });
         }

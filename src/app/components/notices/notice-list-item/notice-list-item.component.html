@@ -1,5 +1,5 @@
 @if (notice) {
-  <a class="evt" [routerLink]="'/notices/' + notice.id" [class.first]="isFirst">
+  <a class="evt" [routerLink]="'/notices/' + notice.id" [class.first]="isFirst()">
     <div class="title">
       {{ notice.title }}
     </div>

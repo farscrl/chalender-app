@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { EventsFilterService } from '../../../shared/services/events-filter.service';
 import { NoticesFilterService } from '../../../shared/services/notices-filter.service';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -15,11 +15,10 @@ export class ViewSelectionComponent {
     eventsFilterService = inject(EventsFilterService);
     noticesFilterService = inject(NoticesFilterService);
 
-    @Input()
-    public type: 'events' | 'notices' = 'events';
+    public readonly type = input<'events' | 'notices'>('events');
 
     selectView(view: 'cards' | 'list') {
-        if (this.type === 'notices') {
+        if (this.type() === 'notices') {
             this.noticesFilterService.setSelectedView(view);
         } else {
             this.eventsFilterService.setSelectedView(view);

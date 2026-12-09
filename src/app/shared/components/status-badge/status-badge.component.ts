@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { PublicationTypes } from "../../data/event";
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -11,6 +11,5 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class StatusBadgeComponent {
 
-    @Input()
-    status: PublicationTypes = 'INVALID';
+    readonly status = input<PublicationTypes>('INVALID');
 }

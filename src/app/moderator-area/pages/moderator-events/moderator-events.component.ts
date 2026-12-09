@@ -155,7 +155,7 @@ export class ModeratorEventsComponent implements OnInit {
 
         // resetting other headers
         headers.forEach((header) => {
-            if (header.sortable !== column) {
+            if (header.sortable() !== column) {
                 header.direction = '';
             }
         });

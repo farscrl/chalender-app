@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, input } from '@angular/core';
 import { EventLookup } from '../../../shared/data/event';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -15,8 +15,7 @@ export class EventCardComponent {
     @Input()
     public event?: EventLookup;
 
-    @Input()
-    public isFirst = false;
+    public readonly isFirst = input(false);
 
     get imgUrl() {
         return this.event!.imageUrl + '?width=400&aspect_ratio=100:101&crop_gravity=center&auto_optimize=medium';

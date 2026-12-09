@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
 import { NgxFileDropEntry, NgxFileDropModule } from "ngx-file-drop";
 import { concatMap, Subject } from "rxjs";
 import { ImagesService } from "../../services/images.service";
@@ -15,19 +15,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class FileUploadComponent {
 
-    @Input()
-    allowedMimeTypes: string[] = [];
+    readonly allowedMimeTypes = input<string[]>([]);
 
-    @Input()
-    isUploading = false;
+    readonly isUploading = input(false);
 
     readonly isUploadingChange = output<boolean>();
 
 
     readonly fileAdded = output<Image | Document>();
 
-    @Input()
-    type: 'image' | 'document' = 'image';
+    readonly type = input<'image' | 'document'>('image');
 
     public dropZoneClassName = 'dropzone';
     public dropZoneContentClassName = 'dropzone-content';
@@ -43,7 +40,7 @@ export class FileUploadComponent {
 
         this.uploadImagesQueue.pipe(concatMap((file) => {
             this.isUploadingChange.emit(true);
-            if (this.type === 'image') {
+            if (this.type() === 'image') {
                 return imagesService.uploadImage(file);
             } else {
                 return documentsService.uploadDocument(file);
@@ -72,7 +69,7 @@ export class FileUploadComponent {
                         return;
                     }
 
-                    if (!this.allowedMimeTypes.includes(file.type)) {
+                    if (!this.allowedMimeTypes().includes(file.type)) {
                         this.showFormatError = true;
                         console.error('File type not allowed: ' + file.type);
                         return;
@@ -90,7 +87,7 @@ export class FileUploadComponent {
     public fileOver(event: DragEvent) {
         if (event.dataTransfer) {
             for (let i = 0; i < event.dataTransfer.items.length; i++) {
-                if (!this.allowedMimeTypes.includes(event.dataTransfer.items[i].type)) {
+                if (!this.allowedMimeTypes().includes(event.dataTransfer.items[i].type)) {
                     this.dropZoneClassName = 'dropzone dropzone-denied';
                     return;
                 }

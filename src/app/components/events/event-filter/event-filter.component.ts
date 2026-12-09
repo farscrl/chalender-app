@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy, inject, output, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject, output, viewChild, input } from '@angular/core';
 import { NgbCalendar, NgbDate, NgbDatepicker, NgbDateStruct, NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NotLoggedInComponent } from '../../modals/not-logged-in/not-logged-in.component';
 import { Router } from '@angular/router';
@@ -37,11 +37,9 @@ export class EventFilterComponent implements OnInit, OnDestroy {
     selectedStartDate: NgbDateStruct;
     searchTerm: string = '';
 
-    @Input()
-    resetFilterCommand?: Observable<void>;
+    readonly resetFilterCommand = input<Observable<void>>();
 
-    @Input()
-    createSubscriptionCommand?: Observable<void>;
+    readonly createSubscriptionCommand = input<Observable<void>>();
 
     readonly hideFilterIfNeeded = output<void>();
 
@@ -63,13 +61,15 @@ export class EventFilterComponent implements OnInit, OnDestroy {
         this.loadStaticData();
         this.loadCurrentFilters();
 
-        if (this.resetFilterCommand) {
-            this.resetFilterCommandSubscription = this.resetFilterCommand.subscribe(() => {
+        const resetFilterCommand = this.resetFilterCommand();
+        if (resetFilterCommand) {
+            this.resetFilterCommandSubscription = resetFilterCommand.subscribe(() => {
                 this.resetFilters();
             });
         }
-        if (this.createSubscriptionCommand) {
-            this.createSubscriptionCommandSubscription = this.createSubscriptionCommand.subscribe(() => {
+        const createSubscriptionCommand = this.createSubscriptionCommand();
+        if (createSubscriptionCommand) {
+            this.createSubscriptionCommandSubscription = createSubscriptionCommand.subscribe(() => {
                 this.createSubscription();
             });
         }

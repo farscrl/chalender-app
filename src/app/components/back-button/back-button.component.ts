@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { NavigationService } from '../../services/navigation.service';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -12,9 +12,9 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class BackButtonComponent {
     private navigationService = inject(NavigationService);
 
-    @Input() backTo = '/';
+    readonly backTo = input('/');
 
     goBack() {
-        this.navigationService.back(this.backTo);
+        this.navigationService.back(this.backTo());
     }
 }

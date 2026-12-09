@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { Diff, diff_match_patch } from 'diff-match-patch';
 import { NoticeBoardItemVersion } from '../../shared/data/notices';
 import { DiffFieldComponent } from '../event-diff/diff-field/diff-field.component';
@@ -12,11 +12,9 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [DiffFieldComponent, TranslatePipe]
 })
 export class NoticeDiffComponent {
-    @Input()
-    oldVersion: NoticeBoardItemVersion = new NoticeBoardItemVersion();
+    @Input() oldVersion: NoticeBoardItemVersion = new NoticeBoardItemVersion();
 
-    @Input()
-    newVersion: NoticeBoardItemVersion = new NoticeBoardItemVersion();
+    @Input() newVersion: NoticeBoardItemVersion = new NoticeBoardItemVersion();
 
     titleDiff: Diff[] = [];
     descriptionDiff: Diff[] = [];

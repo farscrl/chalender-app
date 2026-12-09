@@ -1,5 +1,5 @@
 @if (event) {
-  <a class="evt" [routerLink]="'/' + event.eventId" [class.first]="isFirst">
+  <a class="evt" [routerLink]="'/' + event.eventId" [class.first]="isFirst()">
     <div class="image">
       <div class="img-holder">
         @if (event.isCancelled) {
