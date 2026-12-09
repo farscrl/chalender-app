@@ -55,7 +55,6 @@
         "@types/iframe-resizer": "^4.0.0",
         "@types/node": "^22.20.1",
         "angular-eslint": "^22.8.0",
-        "browser-sync": "^3.0.4",
         "eslint": "^9.39.5",
         "jiti": "^2.7.0",
         "prettier": "^3.9.6",
