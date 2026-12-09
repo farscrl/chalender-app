@@ -1,7 +1,7 @@
 import { Directive, ElementRef, HostBinding, HostListener, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
-@Directive({ selector: '[scrollableTitle]' })
+@Directive({ selector: '[appScrollableTitle]' })
 export class ScrollableTitleDirective {
     private el = inject(ElementRef);
     private platformId = inject(PLATFORM_ID);

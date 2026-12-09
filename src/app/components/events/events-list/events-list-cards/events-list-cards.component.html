@@ -39,7 +39,7 @@
 
 @for (cat of categorizedEvents; track cat; let i = $index) {
   <div>
-    <div class="day-title" [class.first]="i === 0" [class.iframe]="iframeService.isIframeValue()" scrollableTitle>
+    <div class="day-title" [class.first]="i === 0" [class.iframe]="iframeService.isIframeValue()" appScrollableTitle>
       <!--<h2>{{cat.formattedDate}}</h2>-->
       <h2>{{cat.formattedDateShort}} <span class="weekday">{{ cat.formattedWeekday }}</span></h2>
     </div>

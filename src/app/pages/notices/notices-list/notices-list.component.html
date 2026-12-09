@@ -1,6 +1,6 @@
 @if (iframeService.isShowSearchValue()) {
   <div class="filter-area d-none d-md-block" [class.collapsed]="noticesFilterService.isFilterCollapsed"
-    filterScrollPosition>
+    appFilterScrollPosition>
     <div class="filter">
       <app-notices-filter
         [resetFilterCommand]="resetFiltersCommandSubject.asObservable()"

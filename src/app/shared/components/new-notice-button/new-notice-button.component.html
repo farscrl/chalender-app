@@ -1,5 +1,5 @@
 @if (!isInIframe || enforceAddButton) {
-  <div class="fab" #fab [fabPosition]="!isInIframe" [class.on-top]="isInIframe">
+  <div class="fab" #fab [appFabPosition]="!isInIframe" [class.on-top]="isInIframe">
     <div class="fab-inner">
       <div class="fab-menu" [routerLink]="'/user/new-notice'">
         {{ 'COMPONENTS.NEW_NOTICE_BTN.NEW_NOTICE' | translate }}
@@ -12,7 +12,7 @@
       </a>
     </div>
   </div>
-  <div class="desktop-button" [fabPosition]="!isInIframe" [class.on-top]="isInIframe">
+  <div class="desktop-button" [appFabPosition]="!isInIframe" [class.on-top]="isInIframe">
     <a [routerLink]="'/user/new-notice'" class="button">
       <span class="icon">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none">

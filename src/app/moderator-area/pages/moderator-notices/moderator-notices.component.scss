@@ -67,7 +67,7 @@ th {
     font-family: "CadizBlack", sans-serif;
 }
 
-th[sortable] {
+th[appSortable] {
     cursor: pointer;
     margin-left: 20px;
 
@@ -96,7 +96,7 @@ th[sortable] {
 }
 
 
-th[sortable].desc::before {
+th[appSortable].desc::before {
     transform: rotate(180deg);
     -ms-transform: rotate(180deg);
 }

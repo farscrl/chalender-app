@@ -1,7 +1,7 @@
 import { Directive, ElementRef, HostBinding, HostListener, OnDestroy, OnInit, PLATFORM_ID, inject, input } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
-@Directive({ selector: '[fabPosition]' })
+@Directive({ selector: '[appFabPosition]' })
 export class FabPositionDirective implements OnInit, OnDestroy {
     private el = inject(ElementRef);
     private platformId = inject(PLATFORM_ID);
@@ -9,10 +9,10 @@ export class FabPositionDirective implements OnInit, OnDestroy {
     private observer?: MutationObserver;
 
     @HostBinding('style.bottom') setBottom?: string;
-    readonly fabPosition = input(true);
+    readonly enabled = input(true, { alias: 'appFabPosition' });
 
     ngOnInit() {
-        if (!this.fabPosition()) {
+        if (!this.enabled()) {
             return;
         }
         if (isPlatformBrowser(this.platformId)) {
@@ -34,7 +34,7 @@ export class FabPositionDirective implements OnInit, OnDestroy {
     // registered and removed by Angular together with the directive
     @HostListener('window:scroll')
     protected onWindowScroll() {
-        if (this.fabPosition()) {
+        if (this.enabled()) {
             this._checkScroll();
         }
     }

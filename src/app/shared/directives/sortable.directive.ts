@@ -10,7 +10,7 @@ export interface SortEvent {
 }
 
 @Directive({
-    selector: 'th[sortable]',
+    selector: 'th[appSortable]',
     host: {
         '[class.asc]': 'direction() === "ASC"',
         '[class.desc]': 'direction() === "DESC"',
@@ -19,13 +19,13 @@ export interface SortEvent {
 })
 export class SortableDirective {
 
-    readonly sortable = input<SortColumn>('');
+    readonly column = input<SortColumn>('', { alias: 'appSortable' });
     readonly direction = signal<SortDirection>('');
     readonly sort = output<SortEvent>();
 
     rotate() {
         this.direction.update(direction => rotate[direction]);
-        this.sort.emit({column: this.sortable(), direction: this.direction()});
+        this.sort.emit({column: this.column(), direction: this.direction()});
     }
 
 }

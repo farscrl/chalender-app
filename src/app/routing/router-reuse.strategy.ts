@@ -6,7 +6,7 @@ import { ActivatedRouteSnapshot, DetachedRouteHandle, RouteReuseStrategy } from 
  *
  * - Routes opt in with `data: { reuseRouteKey: '<unique key>' }` (currently the events and notices lists).
  * - Leaving such a route detaches and stores its component; returning re-attaches it.
- * - The custom `<app-router-outlet>` (AppRouterOutletDirective) calls `onDetach()` / `onAttach()`
+ * - The custom router outlet (`appRouterOutlet`, AppRouterOutletDirective) calls `onDetach()` / `onAttach()`
  *   on the component, e.g. to save/restore the scroll position.
  *
  * Note: detached components keep running (subscriptions etc.) while another page is shown.

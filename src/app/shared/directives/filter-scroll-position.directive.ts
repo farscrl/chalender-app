@@ -1,7 +1,7 @@
 import { Directive, ElementRef, HostBinding, HostListener, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
-@Directive({ selector: '[filterScrollPosition]' })
+@Directive({ selector: '[appFilterScrollPosition]' })
 export class FilterScrollPositionDirective implements OnInit {
     private el = inject(ElementRef);
     private platformId = inject(PLATFORM_ID);

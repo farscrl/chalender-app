@@ -25,7 +25,7 @@ function hasOnAttach(instance: unknown): instance is OnAttach {
     return typeof (instance as Partial<OnAttach> | null)?.onAttach === 'function';
 }
 
-@Directive({ selector: 'app-router-outlet' })
+@Directive({ selector: '[appRouterOutlet]' })
 export class AppRouterOutletDirective extends RouterOutlet {
 
     override detach(): ComponentRef<unknown> {
