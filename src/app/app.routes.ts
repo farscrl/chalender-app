@@ -15,17 +15,17 @@ export const appRoutes: Routes = [
     {
         path: 'user',
         loadChildren: () =>
-            import('./user-area/user-area.module').then(m => m.UserAreaModule),
+            import('./user-area/user-area.routes').then(m => m.userAreaRoutes),
     },
     {
         path: 'moderator',
         loadChildren: () =>
-            import('./moderator-area/moderator-area.module').then(m => m.ModeratorAreaModule),
+            import('./moderator-area/moderator-area.routes').then(m => m.moderatorAreaRoutes),
     },
     {
         path: 'administrator',
         loadChildren: () =>
-            import('./admin-area/admin-area.module').then(m => m.AdminAreaModule),
+            import('./admin-area/admin-area.routes').then(m => m.adminAreaRoutes),
     },
     { path: 'admin', children: [] },
     {

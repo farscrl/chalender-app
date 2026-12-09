@@ -1,6 +1,5 @@
-import { NgModule } from '@angular/core';
 import { EventsComponent } from './pages/events/events.component';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { notAuthGuard } from '../routing/not-auth.guard';
 import { LoginComponent } from './pages/login/login.component';
@@ -34,7 +33,7 @@ import {
 } from './pages/deactivate-notices-subscription/deactivate-notices-subscription.component';
 
 
-const routes: Routes = [
+export const userAreaRoutes: Routes = [
     {path: 'new-event', component: EventsComponent},
     {path: 'new-notice', component: NoticesComponent},
     {path: 'forgot-password', component: ForgotPasswordComponent, canActivate: [notAuthGuard()]},
@@ -104,10 +103,3 @@ const routes: Routes = [
     {path: 'change-password', component: ChangePasswordComponent, canActivate: [authGuard()]},
     {path: 'delete', component: DeleteAccountComponent, canActivate: [authGuard()]},
 ];
-
-@NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
-})
-export class UserAreaRoutingModule {
-}
