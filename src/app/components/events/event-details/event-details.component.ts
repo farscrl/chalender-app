@@ -7,6 +7,9 @@ import { Platform } from '@angular/cdk/platform';
 import { LinkyPipe } from '../../../shared/pipes/linky.pipe';
 import { ShortDomainPipe } from '../../../shared/pipes/short-domain.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { environment } from '../../../../environments/environment';
+import { absolutePageUrl } from '../../../shared/data/page-title';
 
 @Component({
     selector: 'app-event-details',
@@ -19,6 +22,7 @@ export class EventDetailsComponent {
     private eventsService = inject(EventsService);
     private detectorService = inject(DeviceDetectorService);
     private platform = inject(Platform);
+    private router = inject(Router);
 
     @Input()
     event?: EventDto;
@@ -60,28 +64,32 @@ export class EventDetailsComponent {
         return url;
     }
 
+    /** Canonical URL of this page for sharing: absolute, without query params (e.g. no iframe=true). */
+    private shareUrl(): string {
+        return absolutePageUrl(this.router.url, environment.appUrl);
+    }
+
     shareOnFacebook() {
-        const url = this.completeUrl(window.location.href);
+        const url = this.shareUrl();
         const text = this.event!.title!;
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&t=${encodeURIComponent(text)}`, '_blank');
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&t=${encodeURIComponent(text)}`, '_blank');
     }
 
     shareOnWhatsapp() {
-        const url = this.completeUrl(window.location.href);
+        const url = this.shareUrl();
         const text = this.getEventDescriptionText(url);
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     shareViaEmail() {
-        const url = this.completeUrl(window.location.href);
+        const url = this.shareUrl();
         const subject = `[chalender.ch] ${this.event!.title}`;
         const body = this.getEventDescriptionText(url);
-        console.log(body)
         window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank");
     }
 
     copyLink() {
-        const url = this.completeUrl(window.location.href);
+        const url = this.shareUrl();
         navigator.clipboard.writeText(url);
         if (this.copiedLinkTooltip) {
             this.copiedLinkTooltip.open();
