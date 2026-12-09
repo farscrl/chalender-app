@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { EventLookup } from '../../../shared/data/event';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -11,8 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [RouterLink, TranslatePipe]
 })
 export class EventListItemComponent {
-    @Input()
-    public event?: EventLookup;
+    readonly event = input<EventLookup>();
 
     public readonly isFirst = input(false);
 }

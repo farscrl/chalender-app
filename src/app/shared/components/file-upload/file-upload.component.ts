@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input, model } from '@angular/core';
 import { NgxFileDropEntry, NgxFileDropModule } from "ngx-file-drop";
 import { concatMap, Subject } from "rxjs";
 import { ImagesService } from "../../services/images.service";
@@ -17,10 +17,7 @@ export class FileUploadComponent {
 
     readonly allowedMimeTypes = input<string[]>([]);
 
-    readonly isUploading = input(false);
-
-    readonly isUploadingChange = output<boolean>();
-
+    readonly isUploading = model(false);
 
     readonly fileAdded = output<Image | Document>();
 
@@ -39,7 +36,7 @@ export class FileUploadComponent {
         const documentsService = inject(DocumentsService);
 
         this.uploadImagesQueue.pipe(concatMap((file) => {
-            this.isUploadingChange.emit(true);
+            this.isUploading.set(true);
             if (this.type() === 'image') {
                 return imagesService.uploadImage(file);
             } else {
@@ -47,7 +44,7 @@ export class FileUploadComponent {
             }
         }))
             .subscribe((result) => {
-                this.isUploadingChange.emit(false);
+                this.isUploading.set(false);
                 this.fileAdded.emit(result);
             });
     }

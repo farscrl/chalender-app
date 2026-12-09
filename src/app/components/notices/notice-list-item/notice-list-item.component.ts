@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { NoticeBoardItemDto } from '../../../shared/data/notices';
 import { UrlUtil } from '../../../shared/utils/url.util';
 import { RouterLink } from '@angular/router';
@@ -13,8 +13,7 @@ import { RouterLink } from '@angular/router';
 export class NoticeListItemComponent {
     urlUtil = inject(UrlUtil);
 
-    @Input()
-    public notice?: NoticeBoardItemDto;
+    readonly notice = input<NoticeBoardItemDto>();
 
     public readonly isFirst = input(false);
 }

@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, viewChild, input } from '@angular/core';
 import { NgbTooltip, NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
 import { NoticeBoardItemDto } from '../../../shared/data/notices';
 import { LinkyPipe } from '../../../shared/pipes/linky.pipe';
@@ -17,8 +17,7 @@ import { absolutePageUrl } from '../../../shared/data/page-title';
 export class NoticeDetailsComponent {
     private router = inject(Router);
 
-    @Input()
-    notice?: NoticeBoardItemDto;
+    readonly notice = input<NoticeBoardItemDto>();
 
     readonly copiedLinkTooltip = viewChild<NgbTooltip>('copiedLinkTooltip');
 
@@ -33,7 +32,7 @@ export class NoticeDetailsComponent {
 
     shareOnFacebook() {
         const url = this.shareUrl();
-        const text = this.notice!.title!;
+        const text = this.notice()!.title!;
         window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&t=${encodeURIComponent(text)}`, '_blank');
     }
 
@@ -45,7 +44,7 @@ export class NoticeDetailsComponent {
 
     shareViaEmail() {
         const url = this.shareUrl();
-        const subject = `[chalender.ch] ${this.notice!.title}`;
+        const subject = `[chalender.ch] ${this.notice()!.title}`;
         const body = this.getDescriptionText(url);
         window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank");
     }
@@ -64,7 +63,7 @@ export class NoticeDetailsComponent {
     }
 
     private getDescriptionText(url: string, includeLink = true): string {
-        let returnValue = `${this.notice!.title}`;
+        let returnValue = `${this.notice()!.title}`;
 
         if (includeLink) {
             returnValue += `

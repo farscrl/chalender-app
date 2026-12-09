@@ -1,4 +1,4 @@
-@if (notice) {
+@if (notice(); as notice) {
   <a class="evt" [routerLink]="'/notices/' + notice.id" [class.first]="isFirst()">
     <div class="title">
       {{ notice.title }}

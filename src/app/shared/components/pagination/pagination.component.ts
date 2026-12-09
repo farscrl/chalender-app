@@ -1,4 +1,4 @@
-import {Component, OnChanges, SimpleChanges, ChangeDetectionStrategy, output, input} from "@angular/core";
+import {Component, ChangeDetectionStrategy, computed, output, input} from "@angular/core";
 
 @Component({
     selector: 'app-pagination',
@@ -6,22 +6,13 @@ import {Component, OnChanges, SimpleChanges, ChangeDetectionStrategy, output, in
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./pagination.component.scss']
 })
-export class PaginationComponent implements OnChanges {
+export class PaginationComponent {
     readonly current = input<number>(0);
     readonly total = input<number>(1);
 
     readonly goTo = output<number>();
 
-    public pages: number[] = [];
-
-    ngOnChanges(changes: SimpleChanges): void {
-        if (
-            (changes["current"] && changes["current"].currentValue) ||
-            (changes["total"] && changes["total"].currentValue)
-        ) {
-            this.pages = this.getPages(this.current(), this.total());
-        }
-    }
+    readonly pages = computed(() => this.getPages(this.current(), this.total()));
 
     public onGoTo(page: number): void {
         this.goTo.emit(page);

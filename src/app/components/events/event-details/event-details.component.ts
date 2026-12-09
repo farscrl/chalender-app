@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, viewChild, input } from '@angular/core';
 import { EventsService } from '../../../shared/services/events.service';
 import { EventDto } from '../../../shared/data/event';
 import { DeviceDetectorService } from 'ngx-device-detector';
@@ -24,8 +24,7 @@ export class EventDetailsComponent {
     private platform = inject(Platform);
     private router = inject(Router);
 
-    @Input()
-    event?: EventDto;
+    readonly event = input<EventDto>();
 
     readonly copiedLinkTooltip = viewChild<NgbTooltip>('copiedLinkTooltip');
 
@@ -47,7 +46,7 @@ export class EventDetailsComponent {
     }
 
     downloadIcs(uid: string) {
-        this.eventsService.getEventIcs(this.event?.id!, uid).subscribe((data: string) => {
+        this.eventsService.getEventIcs(this.event()?.id!, uid).subscribe((data: string) => {
             const element = document.createElement('a')
             element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(data))
             element.setAttribute('download', 'termin.ics')
@@ -71,7 +70,7 @@ export class EventDetailsComponent {
 
     shareOnFacebook() {
         const url = this.shareUrl();
-        const text = this.event!.title!;
+        const text = this.event()!.title!;
         window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&t=${encodeURIComponent(text)}`, '_blank');
     }
 
@@ -83,7 +82,7 @@ export class EventDetailsComponent {
 
     shareViaEmail() {
         const url = this.shareUrl();
-        const subject = `[chalender.ch] ${this.event!.title}`;
+        const subject = `[chalender.ch] ${this.event()!.title}`;
         const body = this.getEventDescriptionText(url);
         window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank");
     }
@@ -102,8 +101,8 @@ export class EventDetailsComponent {
     }
 
     private getEventDescriptionText(url: string, includeLink = true): string {
-        let returnValue = `${this.event!.title}
-${this.event!.location}
+        let returnValue = `${this.event()!.title}
+${this.event()!.location}
 ${this.getOccurrencesText()}`;
 
         if (includeLink) {
@@ -116,7 +115,7 @@ Detagls datti qua: ${url}`;
 
     private getOccurrencesText(): string {
         let returnValue = "";
-        this.event?.occurrences.forEach(o => {
+        this.event()?.occurrences.forEach(o => {
             let date = "";
             date += o.date + ", ";
             if (o.isAllDay) {

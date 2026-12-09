@@ -1,4 +1,4 @@
-@if (event) {
+@if (event(); as event) {
   <a class="evt" [routerLink]="'/' + event.eventId" [class.first]="isFirst()">
     <div class="title">
       {{ event.title }}

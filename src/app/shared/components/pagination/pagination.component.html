@@ -13,7 +13,7 @@
         </svg>
       </button>
     </li>
-    @for (page of pages; track page; let i = $index) {
+    @for (page of pages(); track page; let i = $index) {
       <li>
         @if (page !== -1) {
           <a
