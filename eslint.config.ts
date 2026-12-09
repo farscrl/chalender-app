@@ -29,6 +29,10 @@ export default defineConfig(
                     style: 'kebab-case',
                 },
             ],
+            // Components still use eager (default) change detection. Switching to OnPush
+            // changes when views update and needs a deliberate, tested migration, so the
+            // rule stays off until that migration is done.
+            '@angular-eslint/prefer-on-push-component-change-detection': 'off',
         },
     },
     {
