@@ -107,7 +107,7 @@ export class AuthenticationService {
     }
 
     logout(): void {
-        this.token = '';
+        this.reset();
         this.cookieService.delete(this.TOKEN_KEY, '/');
     }
 
@@ -184,8 +184,7 @@ export class AuthenticationService {
     }
 
     public getRoles(): SystemRole[] {
-        // note: these are the role strings from the token, not SystemRole values (see plans/todo.md)
-        return (this.getDecodedToken().roles ?? []) as unknown as SystemRole[];
+        return [...this.systemRoles];
     }
 
     public getDecodedToken(): TokenClaims {
