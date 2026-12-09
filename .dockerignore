@@ -1,0 +1,16 @@
+# Installed and built in the image; local copies would overwrite them
+node_modules
+.angular
+dist
+
+# Not needed for the build
+.git
+.github
+.idea
+.vscode
+plans
+*.md
+
+# Never send local secrets into the build context
+.env
+.env.*

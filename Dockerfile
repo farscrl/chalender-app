@@ -20,11 +20,17 @@ COPY . .
 RUN pnpm run build:ssr:$ANGULAR_ENV
 
 ### Stage: 2 ###
-FROM node:26
+# The server bundle needs no node_modules, so the slim image is enough.
+FROM node:26-slim
+ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=builder /app/package.json /app
 COPY --from=builder /app/dist /app/dist
 
-EXPOSE 8080
+# Run as the unprivileged user of the official Node image
+USER node
+
+# server.mjs listens on $PORT, default 4000
+EXPOSE 4000
 
 CMD ["node", "/app/dist/chalender-frontend/server/server.mjs"]
