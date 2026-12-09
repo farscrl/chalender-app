@@ -11,6 +11,12 @@ const httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 };
 
+// URLSearchParams is used for form bodies because Angular's HttpParams leaves '+' unencoded,
+// which the server would decode as a space.
+const formOptions = {
+    headers: new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' }),
+};
+
 @Injectable({
     providedIn: 'root',
 })
@@ -54,15 +60,18 @@ export class AuthenticationService {
     }
 
     confirmEmail(code: string): Observable<any> {
-        return this.http.post(environment.apiBasePath + 'user/auth/confirm-email?code=' + code, httpOptions);
+        const body = new URLSearchParams({ code }).toString();
+        return this.http.post(environment.apiBasePath + 'user/auth/confirm-email', body, formOptions);
     }
 
     resetPassword(email: string): Observable<any> {
-        return this.http.post(environment.apiBasePath + 'user/auth/reset-password?email=' + email, httpOptions);
+        const body = new URLSearchParams({ email }).toString();
+        return this.http.post(environment.apiBasePath + 'user/auth/reset-password', body, formOptions);
     }
 
     resetRedefinePassword(token: string, password: string): Observable<any> {
-        return this.http.post(environment.apiBasePath + 'user/auth/redefine-password?token=' + token + '&password=' + password, httpOptions);
+        const body = new URLSearchParams({ token, password }).toString();
+        return this.http.post(environment.apiBasePath + 'user/auth/redefine-password', body, formOptions);
     }
 
     loadProfile(): Observable<UserDto> {
