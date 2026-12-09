@@ -18,6 +18,7 @@ jobs:
                 id: package-version
                 uses: martinbeentjes/npm-get-version-action@main
             -   name: docker login
+                if: github.event_name != 'pull_request'
                 env:
                     DOCKER_USER: ${{ secrets.DOCKER_USER }}
                     DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
@@ -27,6 +28,7 @@ jobs:
                 run: |
                     docker build --build-arg ANGULAR_ENV=staging -t farscrl/chalender-frontend:latest-staging .
             -   name: docker push
+                if: github.event_name != 'pull_request'
                 run: |
                     docker push farscrl/chalender-frontend --all-tags
 
@@ -39,6 +41,7 @@ jobs:
                 id: package-version
                 uses: martinbeentjes/npm-get-version-action@main
             -   name: docker login
+                if: github.event_name != 'pull_request'
                 env:
                     DOCKER_USER: ${{ secrets.DOCKER_USER }}
                     DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
@@ -48,5 +51,6 @@ jobs:
                 run: |
                     docker build --build-arg ANGULAR_ENV=prod -t farscrl/chalender-frontend:latest-prod .
             -   name: docker push
+                if: github.event_name != 'pull_request'
                 run: |
                     docker push farscrl/chalender-frontend --all-tags
