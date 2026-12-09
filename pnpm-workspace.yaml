@@ -1,0 +1,10 @@
+# Dependency build scripts (pnpm 11+ requires an explicit decision).
+# All blocked: the native binaries come prebuilt via platform-specific optional
+# packages; the scripts are only build-from-source fallbacks or, for
+# iframe-resizer, an upgrade notice.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  iframe-resizer: false
+  lmdb: false
+  msgpackr-extract: false
