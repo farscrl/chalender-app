@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { EventVersion } from '../../../shared/data/event';
@@ -54,7 +54,7 @@ const reasonsEdit: Reason[] = [
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, TranslatePipe]
 })
-export class ReasonForChangeComponent {
+export class ReasonForChangeComponent implements OnInit {
     activeModal = inject(NgbActiveModal);
 
     @Input() event: EventVersion | undefined;

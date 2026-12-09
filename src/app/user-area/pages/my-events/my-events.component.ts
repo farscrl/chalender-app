@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { NgbModal, NgbTooltip } from "@ng-bootstrap/ng-bootstrap";
 import { EventPreviewComponent } from "../../../components/event-preview/event-preview.component";
 import { Router } from '@angular/router';
@@ -18,7 +18,7 @@ import { NewEventButtonComponent } from '../../../shared/components/new-event-bu
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, StatusBadgeComponent, NgbTooltip, PaginationComponent, NewEventButtonComponent]
 })
-export class MyEventsComponent {
+export class MyEventsComponent implements OnInit {
     private userService = inject(UserService);
     private modalService = inject(NgbModal);
     private router = inject(Router);

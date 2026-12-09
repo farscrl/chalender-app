@@ -94,7 +94,7 @@ export class FileUploadComponent {
         this.dropZoneClassName = 'dropzone dropzone-allowed';
     }
 
-    public fileLeave(event: any) {
+    public fileLeave() {
         this.dropZoneClassName = 'dropzone';
     }
 }

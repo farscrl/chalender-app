@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { EventsSubscriptionsService } from '../../../shared/services/events-subscriptions.service';
 import { NgbModal, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbTooltip]
 })
-export class MyEventsSubscriptionsComponent {
+export class MyEventsSubscriptionsComponent implements OnInit {
     private subscriptionsService = inject(EventsSubscriptionsService);
     private modalService = inject(NgbModal);
     private router = inject(Router);

@@ -3,17 +3,16 @@ import {Pipe, PipeTransform} from '@angular/core';
 @Pipe({ name: 'shortDomain' })
 export class ShortDomainPipe implements PipeTransform {
 
-    transform(url: string, args?: any): any {
+    transform(url: string): any {
         if (url) {
             if (url.length > 3) {
-                let result;
-                let match;
-                if (match = url.match(/^(?:https?:\/\/)?(?:www\.)?([^:\/\n?=]+)/im)) {
-                    result = match[1];
-                    if (match = result.match(/^[^.]+\.(.+\..+)$/))
-                        result = match[1];
+                const host = url.match(/^(?:https?:\/\/)?(?:www\.)?([^:/\n?=]+)/im)?.[1];
+                if (!host) {
+                    return undefined;
                 }
-                return result;
+                // strip the first subdomain level, e.g. "blog.example.com" -> "example.com"
+                const parent = host.match(/^[^.]+\.(.+\..+)$/);
+                return parent ? parent[1] : host;
             }
             return url;
         }

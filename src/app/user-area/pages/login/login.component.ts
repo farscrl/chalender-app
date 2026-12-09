@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -13,7 +13,7 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert, FormsModule, ReactiveFormsModule, RouterLink]
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent implements OnInit {
     private authService = inject(AuthenticationService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
@@ -26,10 +26,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     ngOnInit(): void {
         this.initForm();
-    }
-
-    ngOnDestroy(): void {
-        // this.notificationsService.clearMessages();
     }
 
     login() {

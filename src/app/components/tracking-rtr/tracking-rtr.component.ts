@@ -8,7 +8,7 @@ import { isPlatformBrowser } from '@angular/common';
     styleUrls: ['./tracking-rtr.component.scss']
 })
 export class TrackingRtrComponent {
-    private readonly platformId = inject<Object>(PLATFORM_ID);
+    private readonly platformId = inject(PLATFORM_ID);
     private readonly renderer = inject(Renderer2);
     private readonly el = inject(ElementRef);
 

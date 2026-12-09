@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, Input, OnInit } from '@angular/core';
 import { NgbActiveModal, NgbAlert } from "@ng-bootstrap/ng-bootstrap";
 import { UserFormService } from '../../../user-area/services/user-form.service';
 import { AdminService } from '../../../shared/services/admin.service';
@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbAlert, UserComponent, TranslatePipe]
 })
-export class ChangeUserComponent {
+export class ChangeUserComponent implements OnInit {
     ufs = inject(UserFormService);
     private adminService = inject(AdminService);
     private modal = inject(NgbActiveModal);

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input, OnInit } from '@angular/core';
 import { EventsSubscription, NoticesSubscription } from '../../../data/subscription';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NotificationsSubscriptionsService } from '../../../services/notifications-subscriptions.service';
@@ -12,12 +12,12 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, TranslatePipe]
 })
-export class NoticesSubscriptionComponent {
+export class NoticesSubscriptionComponent implements OnInit {
     private subscriptionsService = inject(NotificationsSubscriptionsService);
 
     readonly subscription = input<NoticesSubscription>();
     readonly success = output<void>();
-    readonly cancel = output<void>();
+    readonly cancelled = output<void>();
 
 
     public f: FormGroup = new FormGroup({});

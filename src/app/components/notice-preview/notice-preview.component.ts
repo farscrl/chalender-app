@@ -26,10 +26,6 @@ export class NoticePreviewComponent {
 
     private _noticeDto?: NoticeBoardItemDto;
 
-    ngOnInit(): void {
-
-    }
-
     close() {
         this.modal.close();
     }

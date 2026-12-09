@@ -31,14 +31,14 @@ export class ContactFormComponent {
 
         this.isSending = true;
 
-        this.contactFormService.sendForm(this.f.value).subscribe(form => {
+        this.contactFormService.sendForm(this.f.value).subscribe(() => {
             this.message.type = 'success';
             this.message.title = 'Success';
             this.message.message = 'Tramess cun success il formular da contact.'
 
             this.initForm();
             this.isSending = false;
-        }, error => {
+        }, () => {
             this.message.type = 'danger';
             this.message.title = 'Errur';
             this.message.message = 'Impussibel da trametter il formular. Emprova pli tard anc ina giada.'

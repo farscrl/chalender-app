@@ -36,7 +36,7 @@ export class AdminService {
     }
 
     public updateUser(id: string, userDto: UserDto): Observable<UserDto> {
-        let header = new HttpHeaders({
+        const header = new HttpHeaders({
             'Content-Type': 'application/json'
         });
         return this.httpClient.post<UserDto>(this.getUrl('users', id), JSON.stringify(userDto), {

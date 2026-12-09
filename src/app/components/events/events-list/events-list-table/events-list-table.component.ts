@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
@@ -21,7 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ViewSelectionComponent, EventListItemComponent, NoEventsComponent, TranslatePipe]
 })
-export class EventsListTableComponent {
+export class EventsListTableComponent implements OnInit, OnDestroy {
     private modalService = inject(NgbModal);
     eventsFilterService = inject(EventsFilterService);
     private datesUtil = inject(DatesUtil);
@@ -57,7 +57,7 @@ export class EventsListTableComponent {
     }
 
     openMobileFilter(): void {
-        const modalRef = this.modalService.open(EventFilterModalComponent, {
+        this.modalService.open(EventFilterModalComponent, {
             fullscreen: true,
         });
     }

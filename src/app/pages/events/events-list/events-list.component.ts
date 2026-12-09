@@ -56,26 +56,26 @@ export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestro
         this.eventsFilterService.search();
 
         this.route.queryParams.pipe(first()).subscribe(params => {
-            if (!!params['regions']) {
+            if (params['regions']) {
                 const regions: number[] = params['regions'].split(',');
                 regions.forEach(regionId => {
                     this.eventsFilterService.toggleRegion(+regionId);
                 });
             }
 
-            if (!!params['genres']) {
+            if (params['genres']) {
                 const genres: number[] = params['genres'].split(',');
                 genres.forEach(genreId => {
                     this.eventsFilterService.toggleGenre(+genreId);
                 });
             }
 
-            if (!!params['startDate']) {
+            if (params['startDate']) {
                 const data = params['startDate'].split('-');
                 this.eventsFilterService.setStartDate({ day: +data[0], month: +data[1], year: +data[2] });
             }
 
-            if (!!params['searchTerm']) {
+            if (params['searchTerm']) {
                 this.eventsFilterService.setSearchterm(params['searchTerm']);
             }
 

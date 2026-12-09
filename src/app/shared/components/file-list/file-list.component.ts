@@ -27,12 +27,12 @@ export class FileListComponent {
 
     deleteFile(file: Document | Image) {
         if (this.type() === 'image') {
-            this.imagesService.unlinkImage(file.id!).subscribe(img => {
+            this.imagesService.unlinkImage(file.id!).subscribe(() => {
                 const idx = this.files().findIndex((obj) => obj.id === file.id);
                 this.files().splice(idx, 1);
             });
         } else {
-            this.documentsService.unlinkImage(file.id!).subscribe(img => {
+            this.documentsService.unlinkImage(file.id!).subscribe(() => {
                 const idx = this.files().findIndex((obj) => obj.id === file.id);
                 this.files().splice(idx, 1);
             });

@@ -35,7 +35,7 @@ export class IframeCodeGeneratorComponent implements OnInit {
     }
 
     public calculateUrl(): void {
-        let url = environment.appUrl;
+        const url = environment.appUrl;
 
         const params: string[] = [];
         params.push('iframe=true');

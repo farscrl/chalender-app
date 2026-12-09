@@ -24,7 +24,7 @@ export class StaticDataService {
         return this.httpClient.get<EventLanguage[]>(this.getUrl().concat('/languages'));
     }
 
-    getUrl(id?: number) {
+    getUrl() {
         return environment.apiBasePath.concat(this.basePath);
     }
 }

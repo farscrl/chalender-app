@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { NoticesSubscription } from '../../../shared/data/subscription';
 import { Router } from '@angular/router';
 import { NotificationsSubscriptionsService } from '../../../shared/services/notifications-subscriptions.service';
@@ -11,7 +11,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgbTooltip]
 })
-export class MyNoticesSubscriptionsComponent {
+export class MyNoticesSubscriptionsComponent implements OnInit {
     private subscriptionsService = inject(NotificationsSubscriptionsService);
     private router = inject(Router);
 

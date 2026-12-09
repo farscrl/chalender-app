@@ -38,7 +38,7 @@ export const rmLocale = {
         y: 'a year',
         yy: '%d years'
     },
-    meridiem: (hour: number, minute: number, isLowercase: boolean) => {
+    meridiem: (hour: number) => {
         // OPTIONAL, AM/PM
         return hour > 12 ? 'PM' : 'AM'
     }

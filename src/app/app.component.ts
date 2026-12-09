@@ -117,14 +117,12 @@ export class AppComponent implements OnInit {
     }
 
     private openPwaWindow(type: 'instructions_ios' | 'instructions_android_firefox' | 'direct') {
-        const that = this;
-
-        window.setTimeout(function () {
-            const modalRef = that.modalService.open(PwaInstallInstructionsComponent, {size: 'xl', centered: true});
+        window.setTimeout(() => {
+            const modalRef = this.modalService.open(PwaInstallInstructionsComponent, {size: 'xl', centered: true});
             modalRef.componentInstance.type = type;
             modalRef.closed.subscribe((value) => {
                 if (value === 'install') {
-                    that.promptEvent.prompt();
+                    this.promptEvent.prompt();
                 }
             });
         }, 10000);
@@ -138,7 +136,8 @@ export class AppComponent implements OnInit {
                 localStorage.setItem(LOCALSTORAGE_APP_OPEN_TIMES, appOpenTimes + '');
                 return appOpenTimes == 3;
             }
-        } catch (e) {
+        } catch {
+            // localStorage can be blocked (e.g. privacy settings): treat as not opened yet
         }
         return false;
     }

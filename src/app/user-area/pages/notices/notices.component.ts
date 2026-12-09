@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 
@@ -8,7 +8,7 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./notices.component.scss']
 })
-export class NoticesComponent {
+export class NoticesComponent implements OnInit {
     private router = inject(Router);
     private authService = inject(AuthenticationService);
 

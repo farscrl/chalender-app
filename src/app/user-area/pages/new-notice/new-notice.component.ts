@@ -1,4 +1,4 @@
-import { Component, ElementRef, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ElementRef, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { Document, Image, PublicationTypes } from '../../../shared/data/event';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -25,7 +25,7 @@ import { FileUploadComponent } from '../../../shared/components/file-upload/file
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, FileListComponent, FileUploadComponent]
 })
-export class NewNoticeComponent {
+export class NewNoticeComponent implements OnInit {
     private authService = inject(AuthenticationService);
     private fb = inject(FormBuilder);
     private noticesService = inject(NoticesService);
@@ -160,10 +160,10 @@ export class NewNoticeComponent {
         const dto = this.transformToNoticeBoardItemDto(true);
         const modalRef = this.modalService.open(NoticePreviewComponent, { size: 'xl', centered: true });
         modalRef.componentInstance.noticeDto = dto;
-        modalRef.closed.subscribe(value => {
+        modalRef.closed.subscribe(() => {
             this.isPreviewOpen = false;
         });
-        modalRef.dismissed.subscribe(value => {
+        modalRef.dismissed.subscribe(() => {
             this.isPreviewOpen = false;
         });
     }
@@ -178,12 +178,7 @@ export class NewNoticeComponent {
     }
 
     private initForm() {
-        let contactEmail = '';
-        this.isLoggedIn = false;
-        if (this.authService.isLoggedIn()) {
-            contactEmail = this.authService.getEmail();
-            this.isLoggedIn = true;
-        }
+        this.isLoggedIn = this.authService.isLoggedIn();
 
         if (this.noticeToChange) {
             this.images = this.noticeToChange.images;

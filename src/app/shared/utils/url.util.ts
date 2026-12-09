@@ -17,7 +17,7 @@ export class UrlUtil {
                 url.regions = eventFilter.regions.join(",");
             }
 
-            if (!!eventFilter.startDate) {
+            if (eventFilter.startDate) {
                 url.startDate = eventFilter.startDate;
             }
         }
@@ -26,7 +26,7 @@ export class UrlUtil {
             url.genres = eventFilter.genres.join(",");
         }
 
-        if (!!eventFilter.searchTerm) {
+        if (eventFilter.searchTerm) {
             url.searchTerm = eventFilter.searchTerm;
         }
 

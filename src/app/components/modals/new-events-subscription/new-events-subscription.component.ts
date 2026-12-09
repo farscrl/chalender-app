@@ -18,9 +18,6 @@ export class NewEventsSubscriptionComponent {
 
     @Input() subscription: EventsSubscription | undefined;
 
-    ngOnInit(): void {
-    }
-
     success() {
         this.activeModal.close();
         this.router.navigateByUrl("/user/subscriptions/events");

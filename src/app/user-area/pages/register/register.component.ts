@@ -4,9 +4,6 @@ import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } 
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { NotificationsService } from '../../../shared/services/notifications.service';
 
-class NotificationService {
-}
-
 @Component({
     selector: 'app-register',
     templateUrl: './register.component.html',
@@ -38,7 +35,7 @@ export class RegisterComponent implements OnInit {
 
         this.didSubmit = true;
         this.notificationsService.clearMessages();
-        this.authService.register(this.f.value.email, this.f.value.password, this.f.value.firstName, this.f.value.lastName, this.f.value.organisation).subscribe(token => {
+        this.authService.register(this.f.value.email, this.f.value.password, this.f.value.firstName, this.f.value.lastName, this.f.value.organisation).subscribe(() => {
             this.notificationsService.successMessage(
                 'Registrà cun success',
                 "Ti retschaivas bainprest in e-mail. Confermar p.pl. tia adressa dad e-mail per cuntinuar."

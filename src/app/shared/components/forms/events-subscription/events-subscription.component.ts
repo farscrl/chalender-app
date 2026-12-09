@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input, OnInit } from '@angular/core';
 import { EventsSubscription } from '../../../data/subscription';
 import { Genre, Region } from '../../../data/static-data';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -14,13 +14,13 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, TranslatePipe]
 })
-export class EventsSubscriptionComponent {
+export class EventsSubscriptionComponent implements OnInit {
     private staticData = inject(StaticDataService);
     private subscriptionsService = inject(EventsSubscriptionsService);
 
     readonly subscription = input<EventsSubscription>();
     readonly success = output<void>();
-    readonly cancel = output<void>();
+    readonly cancelled = output<void>();
 
     // static data
     genres: Genre[] = [];
@@ -82,12 +82,12 @@ export class EventsSubscriptionComponent {
             active: new FormControl(subscriptionInput ? subscriptionInput.active : true),
         });
 
-        this.genres.forEach(genre => {
+        this.genres.forEach(() => {
             this.genresFormArray.push(new FormControl(false));
         });
         this.reloadSelectedGenres();
 
-        this.regions.forEach(region => {
+        this.regions.forEach(() => {
             this.regionsFormArray.push(new FormControl(false));
         });
         this.reloadSelectedRegions();

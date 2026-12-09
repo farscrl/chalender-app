@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, output, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, input, OnDestroy, OnInit } from '@angular/core';
 import { Genre, Region } from '../../../shared/data/static-data';
 import { NgbCalendar, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
@@ -22,7 +22,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, TranslatePipe]
 })
-export class NoticesFilterComponent {
+export class NoticesFilterComponent implements OnInit, OnDestroy {
     private staticData = inject(StaticDataService);
     noticesFilterService = inject(NoticesFilterService);
     private authService = inject(AuthenticationService);

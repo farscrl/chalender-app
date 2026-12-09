@@ -1,4 +1,4 @@
-import { Component, ElementRef, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, ChangeDetectionStrategy, inject, viewChild, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { FabPositionDirective } from '../../directives/fab-position.directive';
@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FabPositionDirective, RouterLink, TranslatePipe]
 })
-export class NewNoticeButtonComponent {
+export class NewNoticeButtonComponent implements OnInit, OnDestroy, AfterViewInit {
     private iframeService = inject(IframeService);
 
     readonly fab = viewChild<ElementRef>('fab');

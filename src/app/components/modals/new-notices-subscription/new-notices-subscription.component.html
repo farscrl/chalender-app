@@ -9,6 +9,6 @@
 @if (subscription) {
   <div class="modal-body">
     <app-notices-subscription [subscription]="subscription" (success)="success()"
-    (cancel)="cancel()"></app-notices-subscription>
+    (cancelled)="cancel()"></app-notices-subscription>
   </div>
 }

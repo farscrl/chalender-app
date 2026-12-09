@@ -1,5 +1,5 @@
 <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)"
-  (onFileLeave)="fileLeave($event)" [dropZoneClassName]="dropZoneClassName"
+  (onFileLeave)="fileLeave()" [dropZoneClassName]="dropZoneClassName"
   [contentClassName]="dropZoneContentClassName">
   <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
     <span class="file-drop-icon">

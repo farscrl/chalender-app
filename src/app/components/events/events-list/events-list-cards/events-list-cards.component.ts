@@ -58,7 +58,7 @@ export class EventsListCardsComponent implements OnInit, OnDestroy {
     }
 
     openMobileFilter(): void {
-        const modalRef = this.modalService.open(EventFilterModalComponent, {
+        this.modalService.open(EventFilterModalComponent, {
             fullscreen: true,
         });
     }

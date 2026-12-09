@@ -18,9 +18,6 @@ export class NewNoticesSubscriptionComponent {
 
     @Input() subscription: NoticesSubscription | undefined;
 
-    ngOnInit(): void {
-    }
-
     success() {
         this.activeModal.close();
         this.router.navigateByUrl("/user/subscriptions/notices");

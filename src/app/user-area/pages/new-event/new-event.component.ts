@@ -173,10 +173,10 @@ export class NewEventComponent implements OnInit {
         const dto = this.transformToEventDto(true);
         const modalRef = this.modalService.open(EventPreviewComponent, { size: 'xl', centered: true });
         modalRef.componentInstance.eventDto = dto;
-        modalRef.closed.subscribe(value => {
+        modalRef.closed.subscribe(() => {
             this.isPreviewOpen = false;
         });
-        modalRef.dismissed.subscribe(value => {
+        modalRef.dismissed.subscribe(() => {
             this.isPreviewOpen = false;
         });
     }
@@ -249,12 +249,7 @@ export class NewEventComponent implements OnInit {
     }
 
     private initForm() {
-        let contactEmail = '';
-        this.isLoggedIn = false;
-        if (this.authService.isLoggedIn()) {
-            contactEmail = this.authService.getEmail();
-            this.isLoggedIn = true;
-        }
+        this.isLoggedIn = this.authService.isLoggedIn();
 
         if (this.eventToChange) {
             this.images = this.eventToChange.images;
@@ -283,17 +278,17 @@ export class NewEventComponent implements OnInit {
         });
         this.addOccurrences();
 
-        this.genres.forEach(genre => {
+        this.genres.forEach(() => {
             this.genresFormArray.push(new FormControl(false));
         });
         this.reloadSelectedGenres();
 
-        this.regions.forEach(region => {
+        this.regions.forEach(() => {
             this.regionsFormArray.push(new FormControl(false));
         });
         this.reloadSelectedRegions();
 
-        this.eventLanguages.forEach(language => {
+        this.eventLanguages.forEach(() => {
             this.eventLanguagesFormArray.push(new FormControl(false));
         });
         this.reloadSelectedEventLanguages();

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, viewChildren } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, viewChildren, OnInit } from '@angular/core';
 import { ModerationNoticeBoardFilter } from '../../../shared/data/filter';
 import { SortableDirective, SortEvent } from '../../../shared/directives/sortable.directive';
 import { ModeratorService } from '../../../shared/services/moderator.service';
@@ -23,7 +23,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, SortableDirective, StatusBadgeComponent, NgbTooltip, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem, PaginationComponent]
 })
-export class ModeratorNoticesComponent {
+export class ModeratorNoticesComponent implements OnInit {
     private moderatorService = inject(ModeratorService);
     private modalService = inject(NgbModal);
     private router = inject(Router);
@@ -100,7 +100,7 @@ export class ModeratorNoticesComponent {
         modalRef.componentInstance.type = 'accept';
 
         modalRef.closed.subscribe(reason => {
-            this.moderatorService.acceptNotice(notice.id!, reason).subscribe(notice => {
+            this.moderatorService.acceptNotice(notice.id!, reason).subscribe(() => {
                 this.search();
             });
         });
@@ -112,7 +112,7 @@ export class ModeratorNoticesComponent {
         modalRef.componentInstance.type = 'refuse';
 
         modalRef.closed.subscribe(reason => {
-            this.moderatorService.refuseNotice(notice.id!, reason).subscribe(notice => {
+            this.moderatorService.refuseNotice(notice.id!, reason).subscribe(() => {
                 this.search();
             });
         });
@@ -134,7 +134,7 @@ export class ModeratorNoticesComponent {
 
         modalRef.closed.subscribe(reason => {
             if (reason === 'delete') {
-                this.moderatorService.deleteNotice(notice.id!).subscribe(event => {
+                this.moderatorService.deleteNotice(notice.id!).subscribe(() => {
                     this.search();
                 });
             }

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IframeService } from '../../../../services/iframe.service';
@@ -20,7 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ViewSelectionComponent, NoticeCardComponent, NoNoticesComponent, TranslatePipe]
 })
-export class NoticesListCardsComponent {
+export class NoticesListCardsComponent implements OnInit, OnDestroy {
     private modalService = inject(NgbModal);
     noticesFilterService = inject(NoticesFilterService);
     iframeService = inject(IframeService);

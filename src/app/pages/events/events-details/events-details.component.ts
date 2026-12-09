@@ -115,10 +115,13 @@ export class EventsDetailsComponent implements OnInit, OnDestroy {
         const cancelled = this.allOccurrencesCancelled ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled';
         const images = this.event?.images.map(i => i.url);
 
-        const firstOccurrence = this.event?.occurrences[0]!;
+        const firstOccurrence = this.event?.occurrences[0];
+        if (!firstOccurrence) {
+            return;
+        }
 
         const date = dayjs(firstOccurrence.date, 'DD-MM-YYYY');
-        let startString = '';
+        let startString: string;
         if (firstOccurrence.isAllDay) {
             startString = date.format('YYYY-MM-DD');
         } else {

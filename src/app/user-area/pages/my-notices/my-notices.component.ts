@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { UserService } from '../../../shared/services/user.service';
 import { NgbModal, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
@@ -20,7 +20,7 @@ import { NewNoticeButtonComponent } from '../../../shared/components/new-notice-
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, StatusBadgeComponent, NgbTooltip, PaginationComponent, NewNoticeButtonComponent]
 })
-export class MyNoticesComponent {
+export class MyNoticesComponent implements OnInit {
     private userService = inject(UserService);
     private modalService = inject(NgbModal);
     private router = inject(Router);
@@ -86,7 +86,7 @@ export class MyNoticesComponent {
 
         modalRef.closed.subscribe(reason => {
             if (reason === 'delete') {
-                this.noticesService.deleteNotice(notice.id!).subscribe(d => {
+                this.noticesService.deleteNotice(notice.id!).subscribe(() => {
                     this.search();
                 });
             }

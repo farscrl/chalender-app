@@ -56,14 +56,14 @@ export class NoticesListComponent implements OnInit, OnAttach, OnDetach, OnDestr
         this.noticesFilterService.search();
 
         this.route.queryParams.pipe(first()).subscribe(params => {
-            if (!!params['genres']) {
+            if (params['genres']) {
                 const genres: number[] = params['genres'].split(",");
                 genres.forEach(genreId => {
                     this.noticesFilterService.toggleGenre(+genreId);
                 });
             }
 
-            if (!!params['searchTerm']) {
+            if (params['searchTerm']) {
                 this.noticesFilterService.setSearchterm(params['searchTerm'])
             }
 
@@ -96,7 +96,7 @@ export class NoticesListComponent implements OnInit, OnAttach, OnDetach, OnDestr
      */
     private startUrlSync() {
         this.stopUrlSync();
-        this.noticesFilterUrlParamSubscription = this.noticesFilterService.getNoticesFilterUrlParamsObservable().subscribe((params) => {
+        this.noticesFilterUrlParamSubscription = this.noticesFilterService.getNoticesFilterUrlParamsObservable().subscribe(() => {
             /*this.router.navigate(
                 [],
                 {

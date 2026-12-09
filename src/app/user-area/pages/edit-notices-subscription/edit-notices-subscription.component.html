@@ -2,7 +2,7 @@
   <h1>Midar l’abunament</h1>
 
   @if (subscription) {
-    <app-notices-subscription [subscription]="subscription" (success)="success()" (cancel)="cancel()"
+    <app-notices-subscription [subscription]="subscription" (success)="success()" (cancelled)="cancel()"
     ></app-notices-subscription>
   }
 </section>

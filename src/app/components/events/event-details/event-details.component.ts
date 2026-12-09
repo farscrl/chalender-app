@@ -46,7 +46,11 @@ export class EventDetailsComponent {
     }
 
     downloadIcs(uid: string) {
-        this.eventsService.getEventIcs(this.event()?.id!, uid).subscribe((data: string) => {
+        const eventId = this.event()?.id;
+        if (!eventId) {
+            return;
+        }
+        this.eventsService.getEventIcs(eventId, uid).subscribe((data: string) => {
             const element = document.createElement('a')
             element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(data))
             element.setAttribute('download', 'termin.ics')
