@@ -39,6 +39,8 @@ export class AuthenticationService {
     private TOKEN_KEY = 'token';
 
     private token = '';
+    // decoded once in setToken(): isLoggedIn() and the role checks run on every change detection
+    private claims: TokenClaims = {};
     private systemRoles: SystemRole[] = [];
 
     constructor() {
@@ -149,12 +151,14 @@ export class AuthenticationService {
             }
 
             this.token = token;
+            this.claims = claims;
             this.resolveFeatures(claims);
         }
     }
 
     private reset() {
         this.token = '';
+        this.claims = {};
         this.systemRoles = [];
     }
 
@@ -189,10 +193,7 @@ export class AuthenticationService {
     }
 
     public getDecodedToken(): TokenClaims {
-        if (this.token) {
-            return this.decodeToken(this.token) ?? {};
-        }
-        return {};
+        return this.claims;
     }
 
     public isTokenExpired(): boolean {
