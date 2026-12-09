@@ -24,6 +24,20 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 const regexUrl = '^(http:\\/\\/www\\.|https:\\/\\/www\\.|http:\\/\\/|https:\\/\\/)?[a-z0-9]+([\\-\\.]{1}[a-z0-9]+)*\\.[a-z]{2,5}(:[0-9]{1,5})?(\\/.*)?$';
 
+/**
+ * Raw value of one occurrence form group. `date` comes from `<input type="date">` (YYYY-MM-DD).
+ * `start`/`end` are missing for all-day occurrences (disabled controls are not part of `.value`),
+ * `occurrenceUid` only exists for occurrences of an event being edited.
+ */
+interface OccurrenceFormValue {
+    date: string;
+    start?: string;
+    end?: string;
+    isAllDay?: boolean;
+    isCancelled?: boolean;
+    occurrenceUid?: string;
+}
+
 @Component({
     selector: 'app-new-event',
     templateUrl: './new-event.component.html',
@@ -401,7 +415,7 @@ export class NewEventComponent implements OnInit {
         return dto;
     }
 
-    private transformOccurrencesToDto(occurrences: any[]): EventOccurrences[] {
+    private transformOccurrencesToDto(occurrences: OccurrenceFormValue[]): EventOccurrences[] {
         const dto: EventOccurrences[] = [];
         occurrences.forEach(occurrence => {
             dto.push({
