@@ -105,7 +105,7 @@ export class EventsDetailsComponent implements OnInit {
     private addStructuredData() {
         const onlineOffline = this.event?.onlineOnly ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode';
         const cancelled = this.allOccurrencesCancelled ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled';
-        const images = this.event?.images.map(i => this.escapeJsonString(i.url));
+        const images = this.event?.images.map(i => i.url);
 
         const firstOccurrence = this.event?.occurrences[0]!;
 
@@ -122,47 +122,36 @@ export class EventsDetailsComponent implements OnInit {
             endString = dayjs(firstOccurrence.date + ' ' + firstOccurrence.end, 'DD-MM-YYYY HH:mm').format('YYYY-MM-DDTHH:mm');
         }
 
-        let script = this.renderer2.createElement('script');
-        script.type = `application/ld+json`;
-        script.text = `
-    {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      "name": "${this.escapeJsonString(this.event?.title)}",
-      "startDate": "${startString}",
-      "endDate": "${endString}",
-      "eventAttendanceMode": "${onlineOffline}",
-      "eventStatus": "${cancelled}",
-      "location": {
-        "@type": "Place",
-        "name": "${this.escapeJsonString(this.event?.location)}",
-        "address": {
-          "@type": "PostalAddress",
-          "name": "${this.escapeJsonString(this.event?.address)}"
-        }
-      },
-      "image": ${JSON.stringify(images)},
-      "description": "${this.escapeJsonString(this.event?.description)}",
-      "organizer": {
-        "@type": "Organization",
-        "name": "${this.escapeJsonString(this.event?.organiser)}",
-        "url": "${this.escapeJsonString(this.event?.link)}"
-      }
-    }
-        `;
+        const data = {
+            '@context': 'https://schema.org',
+            '@type': 'Event',
+            name: this.event?.title ?? '',
+            startDate: startString,
+            endDate: endString,
+            eventAttendanceMode: onlineOffline,
+            eventStatus: cancelled,
+            location: {
+                '@type': 'Place',
+                name: this.event?.location ?? '',
+                address: {
+                    '@type': 'PostalAddress',
+                    name: this.event?.address ?? '',
+                },
+            },
+            image: images,
+            description: this.event?.description ?? '',
+            organizer: {
+                '@type': 'Organization',
+                name: this.event?.organiser ?? '',
+                url: this.event?.link ?? '',
+            },
+        };
+
+        const script = this.renderer2.createElement('script');
+        script.type = 'application/ld+json';
+        // escape '<' so user content can never close the script tag (e.g. "</script>")
+        script.text = JSON.stringify(data).replace(/</g, '\\u003c');
 
         this.renderer2.appendChild(this._document.head, script);
-    }
-
-    private escapeJsonString(value?: string): string {
-        if (!value) {
-            return '';
-        }
-        return value
-            .replace(/\\/g, '\\\\') // Escape backslashes
-            .replace(/"/g, '\\"') // Escape double quotes
-            .replace(/\n/g, ', ') // Escape newlines
-            .replace(/\r/g, '') // Escape carriage returns
-            .replace(/\t/g, ''); // Escape tabs
     }
 }
