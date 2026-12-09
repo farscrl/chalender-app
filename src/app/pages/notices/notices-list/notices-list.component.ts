@@ -1,7 +1,9 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { first, Subject, Subscription } from 'rxjs';
 import { NotificationsService } from '../../../shared/services/notifications.service';
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
+import { OnAttach, OnDetach } from '../../../routing/app-router-outlet.directive';
 import { IframeService } from '../../../services/iframe.service';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -22,7 +24,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FilterScrollPositionDirective, NoticesFilterComponent, NoticesListCardsComponent, NoticesListTableComponent, NewNoticeButtonComponent, TranslatePipe]
 })
-export class NoticesListComponent {
+export class NoticesListComponent implements OnInit, OnAttach, OnDetach, OnDestroy {
     noticesFilterService = inject(NoticesFilterService);
     private notificationsService = inject(NotificationsService);
     private router = inject(Router);
@@ -36,7 +38,7 @@ export class NoticesListComponent {
     private noticesFilterUrlParamSubscription?: Subscription;
 
     constructor() {
-        this.router.events.subscribe(
+        this.router.events.pipe(takeUntilDestroyed()).subscribe(
             (event) => {
                 if (event instanceof NavigationStart) {
                     // hide notifications on page leave
@@ -65,16 +67,7 @@ export class NoticesListComponent {
                 this.noticesFilterService.setSearchterm(params['searchTerm'])
             }
 
-            this.noticesFilterUrlParamSubscription = this.noticesFilterService.getNoticesFilterUrlParamsObservable().subscribe((params) => {
-                /*this.router.navigate(
-                    [],
-                    {
-                        relativeTo: this.route,
-                        queryParams: params,
-                        queryParamsHandling: '',
-                    }
-                );*/
-            });
+            this.startUrlSync();
         });
     }
 
@@ -85,7 +78,25 @@ export class NoticesListComponent {
             behavior: 'instant',
         });
 
-        this.noticesFilterUrlParamSubscription = this.noticesFilterService.getNoticesFilterUrlParamsObservable().pipe(first()).subscribe((params) => {
+        this.startUrlSync();
+    }
+
+    onDetach(): void {
+        this.scrollPositionService.setNoticeBoardScrollPosition(window.scrollY);
+        this.stopUrlSync();
+    }
+
+    ngOnDestroy() {
+        this.stopUrlSync();
+    }
+
+    /**
+     * Keeps the URL query params in sync with the filter. Only runs while the list is attached:
+     * when detached (reuse strategy), navigating relative to this route would leave the current page.
+     */
+    private startUrlSync() {
+        this.stopUrlSync();
+        this.noticesFilterUrlParamSubscription = this.noticesFilterService.getNoticesFilterUrlParamsObservable().subscribe((params) => {
             /*this.router.navigate(
                 [],
                 {
@@ -97,14 +108,9 @@ export class NoticesListComponent {
         });
     }
 
-    onDetach(): void {
-        this.scrollPositionService.setNoticeBoardScrollPosition(window.scrollY);
-    }
-
-    ngOnDestroy() {
-        if (this.noticesFilterUrlParamSubscription) {
-            this.noticesFilterUrlParamSubscription.unsubscribe();
-        }
+    private stopUrlSync() {
+        this.noticesFilterUrlParamSubscription?.unsubscribe();
+        this.noticesFilterUrlParamSubscription = undefined;
     }
 
     toggleFilter() {

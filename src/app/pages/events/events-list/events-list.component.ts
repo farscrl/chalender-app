@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@
 import { OnAttach, OnDetach } from '../../../routing/app-router-outlet.directive';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { EventsFilterService } from '../../../shared/services/events-filter.service';
 import { NotificationsService } from '../../../shared/services/notifications.service';
@@ -37,7 +38,7 @@ export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestro
     private eventFilterUrlParamSubscription?: Subscription;
 
     constructor() {
-        this.router.events.subscribe(
+        this.router.events.pipe(takeUntilDestroyed()).subscribe(
             (event) => {
                 if (event instanceof NavigationStart) {
                     // hide notifications on page leave
@@ -78,16 +79,7 @@ export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestro
                 this.eventsFilterService.setSearchterm(params['searchTerm']);
             }
 
-            this.eventFilterUrlParamSubscription = this.eventsFilterService.getEventFilterUrlParamsObservable().subscribe((params) => {
-                this.router.navigate(
-                    [],
-                    {
-                        relativeTo: this.route,
-                        queryParams: params,
-                        queryParamsHandling: '',
-                    },
-                );
-            });
+            this.startUrlSync();
         });
     }
 
@@ -98,8 +90,26 @@ export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestro
             behavior: 'instant',
         });
 
-        this.eventFilterUrlParamSubscription = this.eventsFilterService.getEventFilterUrlParamsObservable().pipe(first()).subscribe((params) => {
-            console.log(params);
+        this.startUrlSync();
+    }
+
+    onDetach(): void {
+        this.scrollPositionService.setEventsScrollPosition(window.scrollY);
+        this.stopUrlSync();
+    }
+
+    ngOnDestroy() {
+        this.stopUrlSync();
+    }
+
+    /**
+     * Keeps the URL query params in sync with the filter. Only runs while the list is attached:
+     * when detached (reuse strategy), navigating relative to this route would leave the current page.
+     * The filter params are a BehaviorSubject, so (re)starting also restores the URL immediately.
+     */
+    private startUrlSync() {
+        this.stopUrlSync();
+        this.eventFilterUrlParamSubscription = this.eventsFilterService.getEventFilterUrlParamsObservable().subscribe((params) => {
             this.router.navigate(
                 [],
                 {
@@ -111,14 +121,9 @@ export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestro
         });
     }
 
-    onDetach(): void {
-        this.scrollPositionService.setEventsScrollPosition(window.scrollY);
-    }
-
-    ngOnDestroy() {
-        if (this.eventFilterUrlParamSubscription) {
-            this.eventFilterUrlParamSubscription.unsubscribe();
-        }
+    private stopUrlSync() {
+        this.eventFilterUrlParamSubscription?.unsubscribe();
+        this.eventFilterUrlParamSubscription = undefined;
     }
 
     toggleFilter() {
