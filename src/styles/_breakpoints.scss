@@ -1,0 +1,27 @@
+@use 'sass:map';
+
+// Bootstrap's breakpoints ($grid-breakpoints), so component styles don't have to
+// import Bootstrap's functions, variables and mixins just for media queries.
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px,
+);
+
+// Same output as Bootstrap's media-breakpoint-up: no media query for xs.
+@mixin media-breakpoint-up($name) {
+    $min: map.get($grid-breakpoints, $name);
+    @if $min == null {
+        @error 'Unknown breakpoint `#{$name}`.';
+    }
+    @if $min != 0 {
+        @media (min-width: $min) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}

@@ -1,7 +1,11 @@
-@import "styles/normalize";
-@import "styles/fonts";
-@import "styles/menu";
-@import "styles/filter";
+// @use rules must come first; the CSS of the loaded files is emitted in this order
+@use 'src/styles/normalize';
+@use 'src/styles/fonts';
+@use 'src/styles/menu';
+@use 'src/styles/filter';
+@use 'bootstrap/scss/bootstrap';
+@use 'src/styles/bootstrap-overrides';
+@use 'src/styles/breakpoints' as *;
 
 
 :root {
@@ -21,12 +25,6 @@
     background: var(--accent);
 }
 
-/* Importing Bootstrap SCSS file. */
-@import 'bootstrap/scss/bootstrap';
-@import 'node_modules/bootstrap/scss/functions';
-@import 'node_modules/bootstrap/scss/variables';
-@import 'node_modules/bootstrap/scss/mixins';
-@import "styles/bootstrap-overrides";
 
 body {
     background-color: white;
