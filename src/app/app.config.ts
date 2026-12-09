@@ -6,14 +6,14 @@ import { provideClientHydration, withEventReplay, withNoIncrementalHydration } f
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { UniversalDeviceDetectorService } from './services/universal-device-detector.service';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { JWT_OPTIONS, JwtModule } from '@auth0/angular-jwt';
 import { AuthenticationService } from './shared/services/authentication.service';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { RouterReuseStrategy } from './routing/router-reuse.strategy';
 import { NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
 import { DatepickerTranslatorService } from './shared/services/datepicker-translator.service';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { StaticTranslateLoader } from './shared/utils/static-translate.loader';
 import { environment } from '../environments/environment';
 export function jwtOptionsFactory(authService: AuthenticationService) {
     return {
@@ -76,7 +76,7 @@ export const appConfig: ApplicationConfig = {
             useClass: DatepickerTranslatorService,
         },
         provideTranslateService({
-            loader: provideTranslateHttpLoader({prefix: "./assets/i18n/", suffix:".json"}),
+            loader: provideTranslateLoader(StaticTranslateLoader),
             lang: 'rm',
             fallbackLang: 'rm',
         }),

@@ -26,7 +26,6 @@
         "@auth0/angular-jwt": "^5.2.0",
         "@ng-bootstrap/ng-bootstrap": "^21.0.0",
         "@ngx-translate/core": "^18.0.0",
-        "@ngx-translate/http-loader": "^18.0.0",
         "@popperjs/core": "^2.11.8",
         "autolinker": "^4.1.5",
         "bootstrap": "^5.3.8",
