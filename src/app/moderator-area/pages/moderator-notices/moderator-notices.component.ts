@@ -1,4 +1,4 @@
-import { Component, QueryList, ViewChildren, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, viewChildren } from '@angular/core';
 import { ModerationNoticeBoardFilter } from '../../../shared/data/filter';
 import { SortableDirective, SortEvent } from '../../../shared/directives/sortable.directive';
 import { ModeratorService } from '../../../shared/services/moderator.service';
@@ -38,7 +38,7 @@ export class ModeratorNoticesComponent {
 
     private page: number = 0;
 
-    @ViewChildren(SortableDirective) headers: QueryList<SortableDirective> | undefined;
+    readonly headers = viewChildren(SortableDirective);
 
     ngOnInit(): void {
         this.filter.sortBy = 'MODIFIED_DATE';
@@ -148,12 +148,13 @@ export class ModeratorNoticesComponent {
 
 
     onSort({ column, direction }: SortEvent) {
-        if (!this.headers) {
+        const headers = this.headers();
+        if (!headers) {
             return;
         }
 
         // resetting other headers
-        this.headers.forEach((header) => {
+        headers.forEach((header) => {
             if (header.sortable !== column) {
                 header.direction = '';
             }

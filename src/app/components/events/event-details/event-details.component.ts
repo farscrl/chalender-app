@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
 import { EventsService } from '../../../shared/services/events.service';
 import { EventDto } from '../../../shared/data/event';
 import { DeviceDetectorService } from 'ngx-device-detector';
@@ -27,7 +27,7 @@ export class EventDetailsComponent {
     @Input()
     event?: EventDto;
 
-    @ViewChild('copiedLinkTooltip') copiedLinkTooltip?: NgbTooltip;
+    readonly copiedLinkTooltip = viewChild<NgbTooltip>('copiedLinkTooltip');
 
     getImgUrl(imageUrl: string) {
         return imageUrl + '?width=1200&auto_optimize=medium';
@@ -91,11 +91,12 @@ export class EventDetailsComponent {
     copyLink() {
         const url = this.shareUrl();
         navigator.clipboard.writeText(url);
-        if (this.copiedLinkTooltip) {
-            this.copiedLinkTooltip.open();
+        const copiedLinkTooltip = this.copiedLinkTooltip();
+        if (copiedLinkTooltip) {
+            copiedLinkTooltip.open();
 
             setTimeout(() => {
-                this.copiedLinkTooltip?.close();
+                this.copiedLinkTooltip()?.close();
             }, 3000);
         }
     }

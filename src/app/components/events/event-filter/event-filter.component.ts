@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy, inject, output, viewChild } from '@angular/core';
 import { NgbCalendar, NgbDate, NgbDatepicker, NgbDateStruct, NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NotLoggedInComponent } from '../../modals/not-logged-in/not-logged-in.component';
 import { Router } from '@angular/router';
@@ -45,7 +45,7 @@ export class EventFilterComponent implements OnInit, OnDestroy {
 
     readonly hideFilterIfNeeded = output<void>();
 
-    @ViewChild('datepicker') datepicker!: NgbDatepicker;
+    readonly datepicker = viewChild.required<NgbDatepicker>('datepicker');
 
     private selectedGenresSubscription?: RxSubscription;
     private selectedRegionsSubscription?: RxSubscription;
@@ -116,9 +116,7 @@ export class EventFilterComponent implements OnInit, OnDestroy {
         this.eventsFilterService.resetFilters();
         this.hideFilterIfNeeded.emit();
 
-        if (this.datepicker) {
-            this.datepicker.navigateTo(this.calendar.getToday());
-        }
+        this.datepicker().navigateTo(this.calendar.getToday());
     }
 
     createSubscription() {

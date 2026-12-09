@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ElementRef, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { FabPositionDirective } from '../../directives/fab-position.directive';
@@ -15,8 +15,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class NewNoticeButtonComponent {
     private iframeService = inject(IframeService);
 
-    @ViewChild('fab') fab?: ElementRef;
-    @ViewChild('button') button?: ElementRef;
+    readonly fab = viewChild<ElementRef>('fab');
+    readonly button = viewChild<ElementRef>('button');
 
     public isInIframe = false;
     public enforceAddButton = false;
@@ -43,11 +43,13 @@ export class NewNoticeButtonComponent {
     }
 
     ngAfterViewInit(): void {
-        if (this.button) {
-            this.button.nativeElement.addEventListener('click', (e: any) => {
+        const button = this.button();
+        if (button) {
+            button.nativeElement.addEventListener('click', (e: any) => {
                 e.preventDefault();
-                if (this.fab) {
-                    this.fab.nativeElement.classList.toggle('open');
+                const fab = this.fab();
+                if (fab) {
+                    fab.nativeElement.classList.toggle('open');
                 }
             });
         }

@@ -1,4 +1,4 @@
-import { Component, OnInit, QueryList, ViewChildren, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, viewChildren } from '@angular/core';
 import { NgbModal, NgbTooltip, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem } from "@ng-bootstrap/ng-bootstrap";
 import { EventPreviewComponent } from "../../../components/event-preview/event-preview.component";
 import { EventDiffComponent } from "../../../components/event-diff/event-diff.component";
@@ -37,7 +37,7 @@ export class ModeratorEventsComponent implements OnInit {
 
     private page: number = 0;
 
-    @ViewChildren(SortableDirective) headers: QueryList<SortableDirective> | undefined;
+    readonly headers = viewChildren(SortableDirective);
 
     ngOnInit(): void {
         this.filter.sortBy = 'MODIFIED_DATE';
@@ -148,12 +148,13 @@ export class ModeratorEventsComponent implements OnInit {
 
 
     onSort({column, direction}: SortEvent) {
-        if (!this.headers) {
+        const headers = this.headers();
+        if (!headers) {
             return;
         }
 
         // resetting other headers
-        this.headers.forEach((header) => {
+        headers.forEach((header) => {
             if (header.sortable !== column) {
                 header.direction = '';
             }

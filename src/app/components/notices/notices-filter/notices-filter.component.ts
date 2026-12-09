@@ -1,6 +1,6 @@
-import { Component, Input, ViewChild, ChangeDetectionStrategy, inject, output } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { Genre, Region } from '../../../shared/data/static-data';
-import { NgbCalendar, NgbDatepicker, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCalendar, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
 import { Subscription as RxSubscription } from 'rxjs/internal/Subscription';
 import { StaticDataService } from '../../../shared/services/static-data.service';
@@ -45,8 +45,6 @@ export class NoticesFilterComponent {
     createSubscriptionCommand?: Observable<void>;
 
     readonly hideFilterIfNeeded = output<void>();
-
-    @ViewChild('datepicker') datepicker!: NgbDatepicker;
 
     private selectedGenresSubscription?: RxSubscription;
     private selectedRegionsSubscription?: RxSubscription;
@@ -108,10 +106,6 @@ export class NoticesFilterComponent {
     resetFilters() {
         this.noticesFilterService.resetFilters();
         this.hideFilterIfNeeded.emit();
-
-        if (this.datepicker) {
-            this.datepicker.navigateTo(this.calendar.getToday());
-        }
     }
 
     createSubscription() {

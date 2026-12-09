@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
 import { NgbTooltip, NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
 import { NoticeBoardItemDto } from '../../../shared/data/notices';
 import { LinkyPipe } from '../../../shared/pipes/linky.pipe';
@@ -20,7 +20,7 @@ export class NoticeDetailsComponent {
     @Input()
     notice?: NoticeBoardItemDto;
 
-    @ViewChild('copiedLinkTooltip') copiedLinkTooltip?: NgbTooltip;
+    readonly copiedLinkTooltip = viewChild<NgbTooltip>('copiedLinkTooltip');
 
     getImgUrl(imageUrl: string) {
         return imageUrl + '?width=1200&auto_optimize=medium';
@@ -53,11 +53,12 @@ export class NoticeDetailsComponent {
     copyLink() {
         const url = this.shareUrl();
         navigator.clipboard.writeText(url);
-        if (this.copiedLinkTooltip) {
-            this.copiedLinkTooltip.open();
+        const copiedLinkTooltip = this.copiedLinkTooltip();
+        if (copiedLinkTooltip) {
+            copiedLinkTooltip.open();
 
             setTimeout(() => {
-                this.copiedLinkTooltip?.close();
+                this.copiedLinkTooltip()?.close();
             }, 3000);
         }
     }
