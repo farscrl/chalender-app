@@ -3,10 +3,10 @@ import { provideRouter, RouteReuseStrategy } from '@angular/router';
 
 import { appRoutes } from './app.routes';
 import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
-import { provideHttpClient, withFetch, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { UniversalDeviceDetectorService } from './services/universal-device-detector.service';
-import { provideTranslateService, TranslatePipe } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { JWT_OPTIONS, JwtModule } from '@auth0/angular-jwt';
 import { AuthenticationService } from './shared/services/authentication.service';
 import { ServiceWorkerModule } from '@angular/service-worker';
@@ -62,7 +62,6 @@ export const appConfig: ApplicationConfig = {
                 // or after 30 seconds (whichever comes first).
                 registrationStrategy: 'registerWhenStable:30000',
             }),
-            TranslatePipe,
         ),
         {
             provide: DeviceDetectorService,
