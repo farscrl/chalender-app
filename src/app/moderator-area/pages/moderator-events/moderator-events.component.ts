@@ -99,7 +99,6 @@ export class ModeratorEventsComponent implements OnInit {
         modalRef.componentInstance.type = 'accept';
 
         modalRef.closed.subscribe(reason => {
-            console.debug("reason", reason);
             this.moderatorService.acceptEvent(event.id!, reason).subscribe(event => {
                 this.search();
             });
@@ -113,7 +112,6 @@ export class ModeratorEventsComponent implements OnInit {
         modalRef.componentInstance.type = 'refuse';
 
         modalRef.closed.subscribe(reason => {
-            console.debug("reason", reason);
             this.moderatorService.refuseEvent(event.id!, reason).subscribe(event => {
                 this.search();
             });

@@ -100,7 +100,6 @@ export class ModeratorNoticesComponent {
         modalRef.componentInstance.type = 'accept';
 
         modalRef.closed.subscribe(reason => {
-            console.debug('reason', reason);
             this.moderatorService.acceptNotice(notice.id!, reason).subscribe(notice => {
                 this.search();
             });
@@ -113,7 +112,6 @@ export class ModeratorNoticesComponent {
         modalRef.componentInstance.type = 'refuse';
 
         modalRef.closed.subscribe(reason => {
-            console.debug('reason', reason);
             this.moderatorService.refuseNotice(notice.id!, reason).subscribe(notice => {
                 this.search();
             });

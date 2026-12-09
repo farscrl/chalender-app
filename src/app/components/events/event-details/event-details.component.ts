@@ -134,7 +134,6 @@ Detagls datti qua: ${url}`;
             returnValue += date + "\n";
         });
 
-        console.log(returnValue)
         return returnValue;
     }
 }

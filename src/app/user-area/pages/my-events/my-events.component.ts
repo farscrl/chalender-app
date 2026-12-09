@@ -77,10 +77,6 @@ export class MyEventsComponent {
         });
     }
 
-    delete(event: Event) {
-        console.log("delete", event);
-    }
-
     updateSearchTerm(searchTerm: string) {
         this.filter.searchTerm = searchTerm;
         this.search();

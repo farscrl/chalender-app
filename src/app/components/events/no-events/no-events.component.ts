@@ -13,7 +13,6 @@ export class NoEventsComponent {
     private eventsFilterService = inject(EventsFilterService);
 
     resetFilters() {
-        console.log('reset')
         this.eventsFilterService.resetFilters();
     }
 }

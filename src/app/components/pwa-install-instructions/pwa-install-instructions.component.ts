@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -9,14 +9,10 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe]
 })
-export class PwaInstallInstructionsComponent implements OnInit {
+export class PwaInstallInstructionsComponent {
     private modal = inject(NgbActiveModal);
 
     type?: 'instructions_ios' | 'instructions_android_firefox' | 'direct';
-
-    ngOnInit() {
-        console.log('type', this.type)
-    }
 
     close() {
         this.modal.close();

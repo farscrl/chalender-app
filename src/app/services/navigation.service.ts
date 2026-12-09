@@ -32,10 +32,8 @@ export class NavigationService {
         this.history.pop();
 
         if (this.history.length > 0) {
-            console.log('navigating back')
             this.location.back();
         } else {
-            console.log('navigating to /')
             this.router.navigateByUrl(backTo);
         }
     }
