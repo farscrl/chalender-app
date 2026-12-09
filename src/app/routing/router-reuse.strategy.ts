@@ -1,6 +1,16 @@
 import { ActivatedRouteSnapshot, DetachedRouteHandle, RouteReuseStrategy } from '@angular/router';
-import { ComponentRef } from '@angular/core';
 
+/**
+ * Keeps list pages alive when navigating away, so going back restores them exactly
+ * (filters, loaded results, scroll position) without reloading.
+ *
+ * - Routes opt in with `data: { reuseRouteKey: '<unique key>' }` (currently the events and notices lists).
+ * - Leaving such a route detaches and stores its component; returning re-attaches it.
+ * - The custom `<app-router-outlet>` (AppRouterOutletDirective) calls `onDetach()` / `onAttach()`
+ *   on the component, e.g. to save/restore the scroll position.
+ *
+ * Note: detached components keep running (subscriptions etc.) while another page is shown.
+ */
 export class RouterReuseStrategy implements RouteReuseStrategy {
     private handlers: { [key: string]: DetachedRouteHandle } = {};
 
@@ -42,14 +52,8 @@ export class RouterReuseStrategy implements RouteReuseStrategy {
     }
 
     shouldReuseRoute(future: ActivatedRouteSnapshot, current: ActivatedRouteSnapshot): boolean {
-        /** We only want to reuse the route if the data of the route config contains a reuse true boolean */
-        let reUseUrl = false;
-        if (future.routeConfig && future.routeConfig.data && typeof future.routeConfig.data['reuseRoute']) {
-            reUseUrl = !!future.routeConfig.data['reuseRoute'];
-        }
-
-        const defaultReuse = future.routeConfig === current.routeConfig;
-        return reUseUrl || defaultReuse;
+        // Angular's default: keep the component when staying on the same route config
+        return future.routeConfig === current.routeConfig;
     }
 
     /**
@@ -61,28 +65,5 @@ export class RouterReuseStrategy implements RouteReuseStrategy {
             return route.routeConfig.data['reuseRouteKey'];
         }
         return null;
-    }
-
-    /**
-     * Clearing / Destorying all handles
-     */
-    clearHandles() {
-        for (const key in this.handlers) {
-            this.destroyHandle(this.handlers[key]);
-        }
-        this.handlers = {};
-    }
-
-    /**
-     * Destroying a handle
-     * @param handle
-     */
-    private destroyHandle(handle: DetachedRouteHandle): void {
-        // @ts-ignore
-        const componentRef: ComponentRef<any> = handle['componentRef'];
-
-        if (componentRef) {
-            componentRef.destroy();
-        }
     }
 }
