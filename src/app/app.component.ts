@@ -1,5 +1,4 @@
 import { Component, DOCUMENT, OnInit, PLATFORM_ID, ChangeDetectionStrategy, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { IframeService } from './services/iframe.service';
 import { isPlatformBrowser } from '@angular/common';
@@ -27,7 +26,6 @@ const LOCALSTORAGE_APP_OPEN_TIMES = 'chalender-app-open-times';
     imports: [HeaderComponent, MessagesComponent, AppRouterOutletDirective, FooterComponent, TrackingRtrComponent]
 })
 export class AppComponent implements OnInit {
-    private translate = inject(TranslateService);
     private route = inject(ActivatedRoute);
     private iframeService = inject(IframeService);
     private document = inject<Document>(DOCUMENT);
@@ -41,12 +39,6 @@ export class AppComponent implements OnInit {
     private promptEvent: any;
 
     constructor() {
-        // this language will be used as a fallback when a translation isn't found in the current language
-        this.translate.setFallbackLang('rm');
-
-        // the lang to use, if the lang isn't available, it will use the current loader to get them
-        this.translate.use('rm');
-
         // instantiate navigation service
         this.navigationService.init();
     }
