@@ -2,45 +2,40 @@ name: Docker Build versioned package (from main)
 
 on: [ workflow_dispatch ]
 
+permissions:
+    contents: read
+
 jobs:
-    build_staging:
+    build:
         runs-on: ubuntu-latest
 
-        steps:
-            -   uses: actions/checkout@v4
-            -   name: get-npm-version
-                id: package-version
-                uses: martinbeentjes/npm-get-version-action@main
-            -   name: docker login
-                env:
-                    DOCKER_USER: ${{ secrets.DOCKER_USER }}
-                    DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-                run: |
-                    docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
-            -   name: docker build
-                run: |
-                    docker build --build-arg ANGULAR_ENV=staging -t farscrl/chalender-frontend:latest-staging -t farscrl/chalender-frontend:${{ steps.package-version.outputs.current-version}}-staging .
-            -   name: docker push
-                run: |
-                    docker push farscrl/chalender-frontend --all-tags
-
-    build_prod:
-        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                env: [ staging, prod ]
 
         steps:
-            -   uses: actions/checkout@v4
-            -   name: get-npm-version
+            -   uses: actions/checkout@v7
+
+            -   name: get version from package.json
                 id: package-version
-                uses: martinbeentjes/npm-get-version-action@main
+                run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
             -   name: docker login
-                env:
-                    DOCKER_USER: ${{ secrets.DOCKER_USER }}
-                    DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-                run: |
-                    docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
-            -   name: docker build
-                run: |
-                    docker build --build-arg ANGULAR_ENV=prod -t farscrl/chalender-frontend:latest-prod -t farscrl/chalender-frontend:${{ steps.package-version.outputs.current-version}}-prod .
-            -   name: docker push
-                run: |
-                    docker push farscrl/chalender-frontend --all-tags
+                uses: docker/login-action@v4
+                with:
+                    username: ${{ secrets.DOCKER_USER }}
+                    password: ${{ secrets.DOCKER_PASSWORD }}
+
+            -   uses: docker/setup-buildx-action@v4
+
+            -   name: docker build and push
+                uses: docker/build-push-action@v7
+                with:
+                    context: .
+                    build-args: ANGULAR_ENV=${{ matrix.env }}
+                    tags: |
+                        farscrl/chalender-frontend:latest-${{ matrix.env }}
+                        farscrl/chalender-frontend:${{ steps.package-version.outputs.version }}-${{ matrix.env }}
+                    push: true
+                    cache-from: type=gha,scope=${{ matrix.env }}
+                    cache-to: type=gha,mode=max,scope=${{ matrix.env }}
