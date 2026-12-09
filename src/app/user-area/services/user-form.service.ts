@@ -8,7 +8,7 @@ import { UserDto } from '../../shared/data/user';
 export class UserFormService {
     private fb = inject(FormBuilder);
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
     isInitialized = false;
     isAdmin = false;
 

@@ -19,14 +19,15 @@ export class UserComponent {
         {description: "Administrator", value: 'ROLE_ADMIN'}
     ];
 
-    onCheckChange(event: any) {
+    onCheckChange(event: Event) {
         const formArray: FormArray = this.ufs.f.get('roles') as FormArray;
+        const checkbox = event.target as HTMLInputElement;
 
-        if (event?.target?.checked) {
-            formArray.push(new FormControl(event.target.value));
+        if (checkbox.checked) {
+            formArray.push(new FormControl(checkbox.value));
         } else {
             formArray.controls.forEach((ctrl, idx) => {
-                if (ctrl.value == event.target.value) {
+                if (ctrl.value == checkbox.value) {
                     formArray.removeAt(idx);
                     return;
                 }

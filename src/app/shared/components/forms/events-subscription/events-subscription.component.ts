@@ -138,9 +138,9 @@ export class EventsSubscriptionComponent implements OnInit {
         });
     }
 
-    private transformFormArrayToDto(field: string, data: any[]): any[] {
+    private transformFormArrayToDto<T>(field: string, data: T[]): T[] {
         const formArray = this.f.get(field) as FormArray;
-        const dto: any[] = [];
+        const dto: T[] = [];
         formArray.controls.forEach((control, i) => {
             if (control.value) {
                 dto.push(data[i]);

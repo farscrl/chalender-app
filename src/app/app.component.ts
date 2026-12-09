@@ -19,6 +19,11 @@ import { TrackingRtrComponent } from './components/tracking-rtr/tracking-rtr.com
 
 const LOCALSTORAGE_APP_OPEN_TIMES = 'chalender-app-open-times';
 
+/** Chromium-only PWA install event; not part of TypeScript's DOM types. */
+interface BeforeInstallPromptEvent extends Event {
+    prompt(): Promise<void>;
+}
+
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
@@ -38,7 +43,7 @@ export class AppComponent implements OnInit {
     private navigationService = inject(NavigationService);
     private appUpdateService = inject(AppUpdateService);
 
-    private promptEvent: any;
+    private promptEvent?: BeforeInstallPromptEvent;
 
     constructor() {
         // instantiate navigation service
@@ -100,9 +105,9 @@ export class AppComponent implements OnInit {
                     this.openPwaWindow('instructions_android_firefox');
                 }
             } else {
-                window.addEventListener('beforeinstallprompt', (event: any) => {
+                window.addEventListener('beforeinstallprompt', (event) => {
                     event.preventDefault();
-                    this.promptEvent = event;
+                    this.promptEvent = event as BeforeInstallPromptEvent;
                     this.openPwaWindow('direct');
                 });
             }
@@ -122,7 +127,7 @@ export class AppComponent implements OnInit {
             modalRef.componentInstance.type = type;
             modalRef.closed.subscribe((value) => {
                 if (value === 'install') {
-                    this.promptEvent.prompt();
+                    this.promptEvent?.prompt();
                 }
             });
         }, 10000);

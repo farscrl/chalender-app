@@ -51,13 +51,11 @@ export class EventsService {
     }
 
     public createEvent(event: EventDto): Observable<EventDto> {
-        const body: any = Object.assign({}, event);
-        return this.httpClient.post<EventDto>(this.getUrl(), body);
+        return this.httpClient.post<EventDto>(this.getUrl(), event);
     }
 
     public updateEvent(event: EventDto): Observable<EventDto> {
-        const body: any = Object.assign({}, event);
-        return this.httpClient.post<EventDto>(this.getUrl(event.id), body);
+        return this.httpClient.post<EventDto>(this.getUrl(event.id), event);
     }
 
     getUrl(id?: string) {

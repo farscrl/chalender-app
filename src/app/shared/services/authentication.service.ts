@@ -23,6 +23,12 @@ interface TokenClaims {
     exp?: number;
 }
 
+/** Response of `user/auth/signin` (backend: JwtAuthenticationResponse). */
+export interface AuthResponse {
+    accessToken: string;
+    user: UserDto;
+}
+
 @Injectable({
     providedIn: 'root',
 })
@@ -49,14 +55,14 @@ export class AuthenticationService {
         return !!this.token;
     }
 
-    login(email: string, password: string): Observable<any> {
-        return this.http.post(environment.apiBasePath + 'user/auth/signin', {
+    login(email: string, password: string): Observable<AuthResponse> {
+        return this.http.post<AuthResponse>(environment.apiBasePath + 'user/auth/signin', {
             email: email,
             password: password,
         }, httpOptions);
     }
 
-    register(email: string, password: string, firstName: string, lastName: string, organisation: string): Observable<any> {
+    register(email: string, password: string, firstName: string, lastName: string, organisation: string): Observable<unknown> {
         return this.http.post(environment.apiBasePath + 'user/auth/signup', {
             firstName: firstName,
             lastName: lastName,
@@ -67,17 +73,17 @@ export class AuthenticationService {
         }, httpOptions);
     }
 
-    confirmEmail(code: string): Observable<any> {
+    confirmEmail(code: string): Observable<unknown> {
         const body = new URLSearchParams({ code }).toString();
         return this.http.post(environment.apiBasePath + 'user/auth/confirm-email', body, formOptions);
     }
 
-    resetPassword(email: string): Observable<any> {
+    resetPassword(email: string): Observable<unknown> {
         const body = new URLSearchParams({ email }).toString();
         return this.http.post(environment.apiBasePath + 'user/auth/reset-password', body, formOptions);
     }
 
-    resetRedefinePassword(token: string, password: string): Observable<any> {
+    resetRedefinePassword(token: string, password: string): Observable<unknown> {
         const body = new URLSearchParams({ token, password }).toString();
         return this.http.post(environment.apiBasePath + 'user/auth/redefine-password', body, formOptions);
     }
@@ -90,7 +96,7 @@ export class AuthenticationService {
         return this.http.post<UserDto>(environment.apiBasePath + 'user/auth/profile', JSON.stringify(userDto), httpOptions);
     }
 
-    changePassword(currentPassword: string, newPassword: string): Observable<any> {
+    changePassword(currentPassword: string, newPassword: string): Observable<unknown> {
         return this.http.post(environment.apiBasePath + 'user/auth/change-password', {
             currentPassword: currentPassword,
             newPassword: newPassword,

@@ -13,8 +13,7 @@ export class ContactFormService {
     private basePath = 'contact';
 
     public sendForm(contactForm: ContactForm): Observable<ContactForm> {
-        const body: any = Object.assign({}, contactForm);
-        return this.httpClient.post<ContactForm>(this.getUrl('contact-form'), body);
+        return this.httpClient.post<ContactForm>(this.getUrl('contact-form'), contactForm);
     }
 
     getUrl(type: string) {

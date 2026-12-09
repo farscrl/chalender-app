@@ -45,7 +45,7 @@ export class NewNoticeButtonComponent implements OnInit, OnDestroy, AfterViewIni
     ngAfterViewInit(): void {
         const button = this.button();
         if (button) {
-            button.nativeElement.addEventListener('click', (e: any) => {
+            button.nativeElement.addEventListener('click', (e: MouseEvent) => {
                 e.preventDefault();
                 const fab = this.fab();
                 if (fab) {

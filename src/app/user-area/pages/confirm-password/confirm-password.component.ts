@@ -20,7 +20,7 @@ export class ConfirmPasswordComponent implements OnInit {
     private notificationsService = inject(NotificationsService);
     private fb = inject(FormBuilder);
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
     isCodeEmpty = false;
     errorMessage?: Message;
 

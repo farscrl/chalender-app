@@ -25,13 +25,11 @@ export class EventsSubscriptionsService {
     }
 
     public createSubscription(subscription: EventsSubscription): Observable<EventsSubscription> {
-        const body: any = Object.assign({}, subscription);
-        return this.httpClient.post<EventsSubscription>(this.getUrl(), body);
+        return this.httpClient.post<EventsSubscription>(this.getUrl(), subscription);
     }
 
     public updateSubscription(subscription: EventsSubscription): Observable<EventsSubscription> {
-        const body: any = Object.assign({}, subscription);
-        return this.httpClient.post<EventsSubscription>(this.getUrl(subscription.id), body);
+        return this.httpClient.post<EventsSubscription>(this.getUrl(subscription.id), subscription);
     }
 
     public deleteSubscription(id: string): Observable<void> {

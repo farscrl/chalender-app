@@ -17,20 +17,28 @@ export interface OnDetach {
     onDetach(): void;
 }
 
+function hasOnDetach(instance: unknown): instance is OnDetach {
+    return typeof (instance as Partial<OnDetach> | null)?.onDetach === 'function';
+}
+
+function hasOnAttach(instance: unknown): instance is OnAttach {
+    return typeof (instance as Partial<OnAttach> | null)?.onAttach === 'function';
+}
+
 @Directive({ selector: 'app-router-outlet' })
 export class AppRouterOutletDirective extends RouterOutlet {
 
-    override detach(): ComponentRef<any> {
-        const instance: any = this.component;
-        if (instance && typeof instance.onDetach === 'function') {
+    override detach(): ComponentRef<unknown> {
+        const instance = this.component;
+        if (hasOnDetach(instance)) {
             instance.onDetach();
         }
         return super.detach();
     }
 
-    override attach(ref: ComponentRef<any>, activatedRoute: ActivatedRoute): void {
+    override attach(ref: ComponentRef<unknown>, activatedRoute: ActivatedRoute): void {
         super.attach(ref, activatedRoute);
-        if (ref.instance && typeof ref.instance.onAttach === 'function') {
+        if (hasOnAttach(ref.instance)) {
             ref.instance.onAttach(activatedRoute);
         }
     }

@@ -20,7 +20,7 @@ export class LoginComponent implements OnInit {
     private fb = inject(FormBuilder);
     private notificationsService = inject(NotificationsService);
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
 
     errorMessage?: Message;
 

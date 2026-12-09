@@ -44,7 +44,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         }
     }
 
-    toggleMenu(content: TemplateRef<any>): void {
+    toggleMenu(content: TemplateRef<unknown>): void {
         this.isMenuOpen = !this.isMenuOpen;
 
         if (this.isMenuOpen) {

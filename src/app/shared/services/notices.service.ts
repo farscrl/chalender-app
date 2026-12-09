@@ -39,13 +39,11 @@ export class NoticesService {
     }
 
     public createNotice(notice: NoticeBoardItemDto): Observable<NoticeBoardItemDto> {
-        const body: any = Object.assign({}, notice);
-        return this.httpClient.post<NoticeBoardItemDto>(this.getUrl(), body);
+        return this.httpClient.post<NoticeBoardItemDto>(this.getUrl(), notice);
     }
 
     public updateNotice(notice: NoticeBoardItemDto): Observable<NoticeBoardItemDto> {
-        const body: any = Object.assign({}, notice);
-        return this.httpClient.post<NoticeBoardItemDto>(this.getUrl(notice.id), body);
+        return this.httpClient.post<NoticeBoardItemDto>(this.getUrl(notice.id), notice);
     }
 
     public deleteNotice(noticeId: string): Observable<void> {

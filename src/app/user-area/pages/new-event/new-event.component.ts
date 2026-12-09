@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { Router } from '@angular/router';
 import { EventLanguage, Genre, Region } from '../../../shared/data/static-data';
-import { Document, EventDto, Image, PublicationTypes } from '../../../shared/data/event';
+import { Document, EventDto, EventOccurrences, Image, PublicationTypes } from '../../../shared/data/event';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { StaticDataService } from '../../../shared/services/static-data.service';
 import { EventsService } from '../../../shared/services/events.service';
@@ -52,7 +52,7 @@ export class NewEventComponent implements OnInit {
     isUploadingImage = false;
     isUploadingDocument = false;
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
 
     isLoggedIn = false;
     isPreviewOpen = false;
@@ -390,9 +390,9 @@ export class NewEventComponent implements OnInit {
         return eventDto;
     }
 
-    private transformFormArrayToDto(field: string, data: any[]): any[] {
+    private transformFormArrayToDto<T>(field: string, data: T[]): T[] {
         const formArray = this.f.get(field) as FormArray;
-        const dto: any[] = [];
+        const dto: T[] = [];
         formArray.controls.forEach((control, i) => {
             if (control.value) {
                 dto.push(data[i]);
@@ -401,8 +401,8 @@ export class NewEventComponent implements OnInit {
         return dto;
     }
 
-    private transformOccurrencesToDto(occurrences: any[]): any[] {
-        const dto: any[] = [];
+    private transformOccurrencesToDto(occurrences: any[]): EventOccurrences[] {
+        const dto: EventOccurrences[] = [];
         occurrences.forEach(occurrence => {
             dto.push({
                 date: dayjs(occurrence.date).format('DD-MM-YYYY'),
@@ -449,7 +449,7 @@ export class NewEventComponent implements OnInit {
         });
     }
 
-    private setOnlyOnlineFields(value: any): void {
+    private setOnlyOnlineFields(value: boolean): void {
         if (value) {
             this.f.get('location')!.disable();
             this.f.get('address')!.disable();

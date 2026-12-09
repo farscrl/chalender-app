@@ -40,7 +40,7 @@ export class NewNoticeComponent implements OnInit {
     isUploadingImage = false;
     isUploadingDocument = false;
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
 
     isLoggedIn = false;
     isPreviewOpen = false;

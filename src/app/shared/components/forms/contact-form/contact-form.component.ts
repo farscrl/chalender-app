@@ -14,7 +14,7 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
 export class ContactFormComponent {
     private contactFormService = inject(ContactFormService);
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
     message = new Message('danger', '', '');
     isSending = false;
 

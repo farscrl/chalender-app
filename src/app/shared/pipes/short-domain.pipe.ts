@@ -3,7 +3,7 @@ import {Pipe, PipeTransform} from '@angular/core';
 @Pipe({ name: 'shortDomain' })
 export class ShortDomainPipe implements PipeTransform {
 
-    transform(url: string): any {
+    transform(url: string): string | undefined {
         if (url) {
             if (url.length > 3) {
                 const host = url.match(/^(?:https?:\/\/)?(?:www\.)?([^:/\n?=]+)/im)?.[1];

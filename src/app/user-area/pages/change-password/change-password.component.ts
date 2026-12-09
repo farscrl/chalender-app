@@ -18,7 +18,7 @@ export class ChangePasswordComponent {
     private fb = inject(FormBuilder);
     private router = inject(Router);
 
-    f: FormGroup = new FormGroup<any>({});
+    f: FormGroup = new FormGroup({});
     didSubmit = false;
     showMessage = false;
     message = new Message(
