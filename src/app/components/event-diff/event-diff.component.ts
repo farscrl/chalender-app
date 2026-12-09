@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Diff, diff_match_patch } from "diff-match-patch";
 import { EventOccurrences, EventVersion } from '../../shared/data/event';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -12,6 +12,7 @@ import { DiffFieldComponent } from './diff-field/diff-field.component';
     imports: [DiffFieldComponent, TranslatePipe]
 })
 export class EventDiffComponent implements OnInit {
+    private translateService = inject(TranslateService);
 
     @Input()
     oldEventVersion: EventVersion = new EventVersion();
@@ -32,9 +33,6 @@ export class EventDiffComponent implements OnInit {
     linkDiff: Diff[] = [];
     contactDiff: Diff[] = [];
     occurrenceDiff: Diff[][] = [];
-
-    constructor(private translateService: TranslateService) {
-    }
 
     ngOnInit() {
         const diff = new diff_match_patch();

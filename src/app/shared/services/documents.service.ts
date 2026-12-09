@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Document } from '../data/event';
@@ -8,10 +8,9 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 export class DocumentsService {
-    private basePath = 'documents';
+    private httpClient = inject(HttpClient);
 
-    constructor(private httpClient: HttpClient,) {
-    }
+    private basePath = 'documents';
 
     public uploadDocument(image: File): Observable<Document> {
         const formData = new FormData();

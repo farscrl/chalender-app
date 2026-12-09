@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsSubscription, NoticesSubscription } from '../../../data/subscription';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NotificationsSubscriptionsService } from '../../../services/notifications-subscriptions.service';
@@ -13,6 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, TranslatePipe]
 })
 export class NoticesSubscriptionComponent {
+    private subscriptionsService = inject(NotificationsSubscriptionsService);
 
     @Input() subscription: NoticesSubscription | undefined;
     @Output() success: EventEmitter<void> = new EventEmitter<void>();
@@ -20,11 +21,6 @@ export class NoticesSubscriptionComponent {
 
 
     public f: FormGroup = new FormGroup({});
-
-    constructor(
-        private subscriptionsService: NotificationsSubscriptionsService,
-    ) {
-    }
 
     ngOnInit(): void {
         this.initForm();

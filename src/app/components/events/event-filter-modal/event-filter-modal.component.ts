@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EventFilterComponent } from '../event-filter/event-filter.component';
 import { NoticesFilterComponent } from '../../notices/notices-filter/notices-filter.component';
@@ -11,10 +11,8 @@ import { NoticesFilterComponent } from '../../notices/notices-filter/notices-fil
     imports: [EventFilterComponent, NoticesFilterComponent]
 })
 export class EventFilterModalComponent {
+    activeModal = inject(NgbActiveModal);
 
     @Input()
     public type: 'events' | 'notices' = 'events';
-
-    constructor(public activeModal: NgbActiveModal) {
-    }
 }

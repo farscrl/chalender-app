@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NoticeBoardItemDto } from '../../shared/data/notices';
 import { NoticeCardComponent } from '../notices/notice-card/notice-card.component';
@@ -13,6 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [NoticeCardComponent, NoticeDetailsComponent, TranslatePipe]
 })
 export class NoticePreviewComponent {
+    private modal = inject(NgbActiveModal);
 
     @Input()
     set noticeDto(dto: NoticeBoardItemDto) {
@@ -24,9 +25,6 @@ export class NoticePreviewComponent {
     }
 
     private _noticeDto?: NoticeBoardItemDto;
-
-    constructor(private modal: NgbActiveModal) {
-    }
 
     ngOnInit(): void {
 

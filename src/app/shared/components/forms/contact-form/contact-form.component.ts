@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ContactFormService } from '../../../services/contact-form.service';
 import { Message } from '../../../data/notifications';
@@ -12,13 +12,13 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     imports: [FormsModule, ReactiveFormsModule, NgbAlert]
 })
 export class ContactFormComponent {
+    private contactFormService = inject(ContactFormService);
+
     f: FormGroup = new FormGroup<any>({});
     message = new Message('danger', '', '');
     isSending = false;
 
-    constructor(
-        private contactFormService: ContactFormService,
-    ) {
+    constructor() {
         this.initForm();
     }
 

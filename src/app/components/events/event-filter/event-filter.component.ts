@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbCalendar, NgbDate, NgbDatepicker, NgbDateStruct, NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { NotLoggedInComponent } from '../../modals/not-logged-in/not-logged-in.component';
 import { Router } from '@angular/router';
@@ -22,6 +22,12 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FormsModule, DatepickerHeaderComponent, NgbDatepicker, TranslatePipe]
 })
 export class EventFilterComponent implements OnInit, OnDestroy {
+    private staticData = inject(StaticDataService);
+    eventsFilterService = inject(EventsFilterService);
+    private authService = inject(AuthenticationService);
+    private calendar = inject(NgbCalendar);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
 
     genres: Genre[] = [];
     regions: Region[] = [];
@@ -50,14 +56,7 @@ export class EventFilterComponent implements OnInit, OnDestroy {
     private resetFilterCommandSubscription?: RxSubscription;
     private createSubscriptionCommandSubscription?: RxSubscription;
 
-    constructor(
-        private staticData: StaticDataService,
-        public eventsFilterService: EventsFilterService,
-        private authService: AuthenticationService,
-        private calendar: NgbCalendar,
-        private modalService: NgbModal,
-        private router: Router,
-    ) {
+    constructor() {
         this.selectedStartDate = this.calendar.getToday();
     }
 

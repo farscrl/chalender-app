@@ -1,15 +1,12 @@
-import { Directive, ElementRef, HostBinding, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { Directive, ElementRef, HostBinding, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({ selector: '[filterScrollPosition]' })
 export class FilterScrollPositionDirective implements OnInit, OnDestroy {
-    @HostBinding('style.maxHeight') heightStyle?: string;
+    private el = inject(ElementRef);
+    private platformId = inject(PLATFORM_ID);
 
-    constructor(
-        private el: ElementRef,
-        @Inject(PLATFORM_ID) private platformId: any,
-    ) {
-    }
+    @HostBinding('style.maxHeight') heightStyle?: string;
 
     ngOnInit() {
         if (isPlatformBrowser(this.platformId)) {

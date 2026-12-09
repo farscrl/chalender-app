@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Document, Image } from '../../data/event';
 import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import { ImagesService } from '../../services/images.service';
@@ -12,6 +12,8 @@ import { DocumentsService } from '../../services/documents.service';
     imports: [CdkDropList, CdkDrag, CdkDragHandle]
 })
 export class FileListComponent {
+    private imagesService = inject(ImagesService);
+    private documentsService = inject(DocumentsService);
 
     @Input() files!: Document[] | Image[];
 
@@ -19,12 +21,6 @@ export class FileListComponent {
 
     @Input()
     type: 'image' | 'document' = 'image';
-
-    constructor(
-        private imagesService: ImagesService,
-        private documentsService: DocumentsService,
-    ) {
-    }
 
     reorderImages(event: CdkDragDrop<Document[] | Image[]>) {
         moveItemInArray(this.files, event.previousIndex, event.currentIndex);

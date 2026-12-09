@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NoticesSubscription } from '../../../shared/data/subscription';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationsSubscriptionsService } from '../../../shared/services/notifications-subscriptions.service';
@@ -12,14 +12,13 @@ import { NoticesSubscriptionComponent } from '../../../shared/components/forms/n
     imports: [NoticesSubscriptionComponent]
 })
 export class EditNoticesSubscriptionComponent {
+    private subscriptionsService = inject(NotificationsSubscriptionsService);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
 
     subscription?: NoticesSubscription;
 
-    constructor(
-        private subscriptionsService: NotificationsSubscriptionsService,
-        private route: ActivatedRoute,
-        private router: Router,
-    ) {
+    constructor() {
         this.route.params.subscribe(params => {
             this.subscriptionsService.getSubscription(params['id']).subscribe((subscription: NoticesSubscription) => {
                 this.subscription = subscription;

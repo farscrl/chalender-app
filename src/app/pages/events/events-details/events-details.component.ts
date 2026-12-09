@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID, Renderer2, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, Renderer2, DOCUMENT, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { EventDto } from '../../../shared/data/event';
@@ -18,6 +18,14 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [BackButtonComponent, EventDetailsComponent, TranslatePipe]
 })
 export class EventsDetailsComponent implements OnInit {
+    private eventsService = inject(EventsService);
+    private route = inject(ActivatedRoute);
+    private meta = inject(Meta);
+    private router = inject(Router);
+    private urlUtil = inject(UrlUtil);
+    private renderer2 = inject(Renderer2);
+    private _document = inject<Document>(DOCUMENT);
+    private platformId = inject(PLATFORM_ID);
 
     public event?: EventDto;
 
@@ -25,16 +33,7 @@ export class EventsDetailsComponent implements OnInit {
 
     private eventId?: string;
 
-    constructor(
-        private eventsService: EventsService,
-        private route: ActivatedRoute,
-        private meta: Meta,
-        private router: Router,
-        private urlUtil: UrlUtil,
-        private renderer2: Renderer2,
-        @Inject(DOCUMENT) private _document: Document,
-        @Inject(PLATFORM_ID) private platformId: any,
-    ) {
+    constructor() {
         this.route.params.subscribe(params => {
             this.eventId = params['id'];
         });

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,12 +10,10 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe]
 })
 export class NotFoundComponent implements OnInit {
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
 
     type = 'default';
-
-    constructor(private route: ActivatedRoute, private router: Router) {
-
-    }
 
     ngOnInit() {
         this.type = this.route.snapshot.queryParamMap.get('type') ?? 'default';

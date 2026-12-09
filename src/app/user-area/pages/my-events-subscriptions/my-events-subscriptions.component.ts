@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { EventsSubscriptionsService } from '../../../shared/services/events-subscriptions.service';
 import { NgbModal, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -12,16 +12,13 @@ import { Router } from '@angular/router';
     imports: [NgbTooltip]
 })
 export class MyEventsSubscriptionsComponent {
+    private subscriptionsService = inject(EventsSubscriptionsService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+
     subscriptions: EventsSubscription[] = [];
 
     isLoading: boolean = false;
-
-    constructor(
-        private subscriptionsService: EventsSubscriptionsService,
-        private modalService: NgbModal,
-        private router: Router,
-    ) {
-    }
 
     ngOnInit(): void {
         this.loadData();

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { EventFilter, EventFilterUrlParams } from '../data/event';
 import { IframeService } from '../../services/iframe.service';
 import { NoticeBoardFilter } from '../data/notices';
@@ -7,9 +7,7 @@ import { NoticeBoardFilter } from '../data/notices';
     providedIn: 'root'
 })
 export class UrlUtil {
-
-    constructor(private iframeService: IframeService) {
-    }
+    private iframeService = inject(IframeService);
 
     calculateUrl(eventFilter: EventFilter | NoticeBoardFilter, selectedView: 'cards' | 'list'): EventFilterUrlParams {
         const url = new EventFilterUrlParams();

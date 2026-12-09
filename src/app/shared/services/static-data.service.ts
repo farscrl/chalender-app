@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { EventLanguage, Genre, Region } from "../data/static-data";
@@ -8,11 +8,9 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 export class StaticDataService {
+    private httpClient = inject(HttpClient);
+
     private basePath = 'static';
-
-
-    constructor(private httpClient: HttpClient) {
-    }
 
     getGenres(): Observable<Genre[]> {
         return this.httpClient.get<Genre[]>(this.getUrl().concat('/genres'));

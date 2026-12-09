@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Genre, Region } from '../../../shared/data/static-data';
 import { NgbCalendar, NgbDatepicker, NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
@@ -23,6 +23,12 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FormsModule, TranslatePipe]
 })
 export class NoticesFilterComponent {
+    private staticData = inject(StaticDataService);
+    noticesFilterService = inject(NoticesFilterService);
+    private authService = inject(AuthenticationService);
+    private calendar = inject(NgbCalendar);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
 
     genres: Genre[] = [];
     regions: Region[] = [];
@@ -51,14 +57,7 @@ export class NoticesFilterComponent {
     private resetFilterCommandSubscription?: RxSubscription;
     private createSubscriptionCommandSubscription?: RxSubscription;
 
-    constructor(
-        private staticData: StaticDataService,
-        public noticesFilterService: NoticesFilterService,
-        private authService: AuthenticationService,
-        private calendar: NgbCalendar,
-        private modalService: NgbModal,
-        private router: Router,
-    ) {
+    constructor() {
         this.selectedStartDate = this.calendar.getToday();
     }
 

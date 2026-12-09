@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { Image } from '../data/event';
@@ -8,10 +8,9 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 export class ImagesService {
-    private basePath = 'images';
+    private httpClient = inject(HttpClient);
 
-    constructor(private httpClient: HttpClient,) {
-    }
+    private basePath = 'images';
 
     public uploadImage(image: File): Observable<Image> {
         const formData = new FormData();

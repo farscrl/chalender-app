@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { Page } from '../data/page';
@@ -9,10 +9,9 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 export class AdminService {
-    private basePath = 'admin';
+    private httpClient = inject(HttpClient);
 
-    constructor(private httpClient: HttpClient,) {
-    }
+    private basePath = 'admin';
 
     public getUsers(filter: UserFilter, page = 0, pageSize = 20): Observable<Page<UserDto>> {
         let params: HttpParams = new HttpParams();

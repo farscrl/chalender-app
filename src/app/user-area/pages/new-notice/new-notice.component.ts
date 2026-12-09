@@ -1,4 +1,4 @@
-import { Component, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Document, Image, PublicationTypes } from '../../../shared/data/event';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -26,6 +26,15 @@ import { FileUploadComponent } from '../../../shared/components/file-upload/file
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, FileListComponent, FileUploadComponent]
 })
 export class NewNoticeComponent {
+    private authService = inject(AuthenticationService);
+    private fb = inject(FormBuilder);
+    private noticesService = inject(NoticesService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+    private notificationsService = inject(NotificationsService);
+    private el = inject(ElementRef);
+    private datesUtil = inject(DatesUtil);
+
     images: Image[] = [];
     documents: Document[] = [];
     isUploadingImage = false;
@@ -42,16 +51,7 @@ export class NewNoticeComponent {
     private noticeToChange?: NoticeBoardItemDto;
     private returnToModeratorView = false;
 
-    constructor(
-        private authService: AuthenticationService,
-        private fb: FormBuilder,
-        private noticesService: NoticesService,
-        private modalService: NgbModal,
-        private router: Router,
-        private notificationsService: NotificationsService,
-        private el: ElementRef,
-        private datesUtil: DatesUtil,
-    ) {
+    constructor() {
         const navigation = this.router.currentNavigation();
         if (navigation && navigation.extras.state) {
             const notice = navigation.extras.state['notice'];

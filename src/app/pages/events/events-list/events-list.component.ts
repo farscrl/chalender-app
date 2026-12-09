@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { OnAttach, OnDetach } from '../../../routing/app-router-outlet.directive';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -24,21 +24,20 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FilterScrollPositionDirective, EventFilterComponent, EventsListCardsComponent, EventsListTableComponent, NewEventButtonComponent, TranslatePipe]
 })
 export class EventsListComponent implements OnInit, OnAttach, OnDetach, OnDestroy {
+    eventsFilterService = inject(EventsFilterService);
+    private notificationsService = inject(NotificationsService);
+    private router = inject(Router);
+    private route = inject(ActivatedRoute);
+    iframeService = inject(IframeService);
+    private scrollPositionService = inject(ScrollPositionService);
 
     resetFiltersCommandSubject: Subject<void> = new Subject<void>();
     createSubscriptionCommandSubject: Subject<void> = new Subject<void>();
 
     private eventFilterUrlParamSubscription?: Subscription;
 
-    constructor(
-        public eventsFilterService: EventsFilterService,
-        private notificationsService: NotificationsService,
-        private router: Router,
-        private route: ActivatedRoute,
-        public iframeService: IframeService,
-        private scrollPositionService: ScrollPositionService,
-    ) {
-        router.events.subscribe(
+    constructor() {
+        this.router.events.subscribe(
             (event) => {
                 if (event instanceof NavigationStart) {
                     // hide notifications on page leave

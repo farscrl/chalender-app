@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Event } from "../data/event";
 import { Observable } from "rxjs";
@@ -11,10 +11,9 @@ import { NoticeBoardItem } from '../data/notices';
     providedIn: 'root'
 })
 export class UserService {
-    private basePath = 'user';
+    private httpClient = inject(HttpClient);
 
-    constructor(private httpClient: HttpClient,) {
-    }
+    private basePath = 'user';
 
     public getEvents(filter: ModerationEventsFilter, page = 0, pageSize = 20): Observable<Page<Event>> {
         let params: HttpParams = new HttpParams();

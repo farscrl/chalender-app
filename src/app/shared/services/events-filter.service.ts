@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, debounceTime, Observable, Subject } from 'rxjs';
 import { NgbCalendar, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { Page } from '../data/page';
@@ -12,6 +12,11 @@ import { IframeService } from '../../services/iframe.service';
     providedIn: 'root',
 })
 export class EventsFilterService {
+    private eventsService = inject(EventsService);
+    private calendar = inject(NgbCalendar);
+    private urlUtil = inject(UrlUtil);
+    private iframeService = inject(IframeService);
+
     public selectedView: 'cards' | 'list' = 'cards';
     public numberOfFilters = 0;
 
@@ -33,12 +38,7 @@ export class EventsFilterService {
     private eventFilter = new EventFilter();
     private searchSubject = new Subject<void>();
 
-    constructor(
-        private eventsService: EventsService,
-        private calendar: NgbCalendar,
-        private urlUtil: UrlUtil,
-        private iframeService: IframeService,
-    ) {
+    constructor() {
         this.resetFilters();
         this.searchSubject
             .pipe(debounceTime(50))

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsSubscription } from '../../../data/subscription';
 import { Genre, Region } from '../../../data/static-data';
 import { FormArray, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -15,6 +15,8 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, TranslatePipe]
 })
 export class EventsSubscriptionComponent {
+    private staticData = inject(StaticDataService);
+    private subscriptionsService = inject(EventsSubscriptionsService);
 
     @Input() subscription: EventsSubscription | undefined;
     @Output() success: EventEmitter<void> = new EventEmitter<void>();
@@ -25,12 +27,6 @@ export class EventsSubscriptionComponent {
     regions: Region[] = [];
 
     public f: FormGroup = new FormGroup({});
-
-    constructor(
-        private staticData: StaticDataService,
-        private subscriptionsService: EventsSubscriptionsService,
-    ) {
-    }
 
     ngOnInit(): void {
         this.loadStaticData();

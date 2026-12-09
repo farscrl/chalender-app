@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsFilterService } from '../../../shared/services/events-filter.service';
 import { NoticesFilterService } from '../../../shared/services/notices-filter.service';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -12,15 +12,11 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [NgbTooltip, TranslatePipe]
 })
 export class ViewSelectionComponent {
+    eventsFilterService = inject(EventsFilterService);
+    noticesFilterService = inject(NoticesFilterService);
 
     @Input()
     public type: 'events' | 'notices' = 'events';
-
-    constructor(
-        public eventsFilterService: EventsFilterService,
-        public noticesFilterService: NoticesFilterService,
-    ) {
-    }
 
     selectView(view: 'cards' | 'list') {
         if (this.type === 'notices') {

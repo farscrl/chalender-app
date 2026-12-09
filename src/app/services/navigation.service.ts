@@ -1,6 +1,6 @@
 // based on https://stackoverflow.com/a/74339731
 
-import { Injectable } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
 import { Location } from '@angular/common'
 import { NavigationEnd, Router } from '@angular/router'
 
@@ -8,13 +8,12 @@ import { NavigationEnd, Router } from '@angular/router'
     providedIn: 'root'
 })
 export class NavigationService {
+    private router = inject(Router);
+    private location = inject(Location);
 
     private history: string[] = []
 
-    constructor(
-        private router: Router,
-        private location: Location
-    ) {
+    constructor() {
         // Listen to router events of type NavigationEnd to
         // manage an app-specific navigation history.
         this.router.events.subscribe((event) => {

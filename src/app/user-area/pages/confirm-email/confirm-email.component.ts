@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { NotificationsService } from '../../../shared/services/notifications.service';
@@ -12,19 +12,16 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     imports: [NgbAlert]
 })
 export class ConfirmEmailComponent implements OnInit {
+    private authService = inject(AuthenticationService);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+    private notificationsService = inject(NotificationsService);
+
     private code?: string;
 
     isCurrentlyValidating = true;
     showCodeEmptyError = false;
     showInvalidCodeError = false;
-
-    constructor(
-        private authService: AuthenticationService,
-        private route: ActivatedRoute,
-        private router: Router,
-        private notificationsService: NotificationsService,
-    ) {
-    }
 
     ngOnInit() {
         this.route.queryParams

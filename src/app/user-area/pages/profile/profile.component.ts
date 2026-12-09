@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserFormService } from '../../services/user-form.service';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -13,16 +13,13 @@ import { UserComponent } from '../../../shared/components/forms/user/user.compon
     imports: [NgbAlert, UserComponent, RouterLink]
 })
 export class ProfileComponent implements OnInit {
+    ufs = inject(UserFormService);
+    private authService = inject(AuthenticationService);
+    private router = inject(Router);
+
     didSubmit = false;
     showSuccess = false;
     showError = false;
-
-    constructor(
-        public ufs: UserFormService,
-        private authService: AuthenticationService,
-        private router: Router,
-    ) {
-    }
 
     ngOnInit() {
         this.authService.loadProfile().subscribe(userDto => {

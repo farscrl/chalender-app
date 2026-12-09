@@ -23,9 +23,6 @@ export class NoticeDiffComponent {
     genresDiff: Diff[] = [];
     contactDataDiff: Diff[] = [];
 
-    constructor() {
-    }
-
     ngOnInit() {
         const diff = new diff_match_patch();
 
@@ -39,7 +36,6 @@ export class NoticeDiffComponent {
         const newGenres = this.newVersion.genres?.map(g => g.name).join(', ') ?? '';
         this.genresDiff = diff.diff_main(oldGenres, newGenres);
         diff.diff_cleanupSemantic(this.genresDiff);
-
 
         this.contactDataDiff = diff.diff_main(this.oldVersion.contactData ?? '', this.newVersion.contactData ?? '');
         diff.diff_cleanupSemantic(this.contactDataDiff);

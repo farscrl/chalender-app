@@ -8,9 +8,6 @@ export class ScrollPositionService {
     private eventsScrollPosition = 0;
     private noticeBoardScrollPosition = 0;
 
-    constructor() {
-    }
-
     getEventsScrollPosition(): number {
         return this.eventsScrollPosition;
     }

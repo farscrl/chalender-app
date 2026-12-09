@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { EventDto, EventFilter, EventLookup } from '../data/event';
@@ -9,11 +9,9 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 export class EventsService {
+    private httpClient = inject(HttpClient);
 
     private basePath = 'events';
-
-    constructor(private httpClient: HttpClient,) {
-    }
 
     public getEvents(filter: EventFilter, page = 0, pageSize = 20): Observable<Page<EventLookup>> {
         let params: HttpParams = new HttpParams();

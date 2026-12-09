@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -14,18 +14,15 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     imports: [NgbAlert, FormsModule, ReactiveFormsModule, RouterLink]
 })
 export class LoginComponent implements OnInit, OnDestroy {
+    private authService = inject(AuthenticationService);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+    private fb = inject(FormBuilder);
+    private notificationsService = inject(NotificationsService);
+
     f: FormGroup = new FormGroup<any>({});
 
     errorMessage?: Message;
-
-    constructor(
-        private authService: AuthenticationService,
-        private route: ActivatedRoute,
-        private router: Router,
-        private fb: FormBuilder,
-        private notificationsService: NotificationsService,
-    ) {
-    }
 
     ngOnInit(): void {
         this.initForm();

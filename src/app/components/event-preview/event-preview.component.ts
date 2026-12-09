@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventDto, EventLookup } from '../../shared/data/event';
 import { EventTransformerUtil } from '../../shared/utils/event-transformer.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,6 +14,8 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [EventCardComponent, EventDetailsComponent, TranslatePipe]
 })
 export class EventPreviewComponent implements OnInit {
+    private eventTransformerUtil = inject(EventTransformerUtil);
+    private modal = inject(NgbActiveModal);
 
     @Input()
     set eventDto(dto: EventDto) {
@@ -30,9 +32,6 @@ export class EventPreviewComponent implements OnInit {
     private _eventDto?: EventDto;
 
     public eventLookup?: EventLookup;
-
-    constructor(private eventTransformerUtil: EventTransformerUtil, private modal: NgbActiveModal) {
-    }
 
     ngOnInit(): void {
         if (this._eventDto) {

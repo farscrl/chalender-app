@@ -7,9 +7,6 @@ import {Injectable} from "@angular/core";
 export class NotificationsService {
     messages: Message[] = [];
 
-    constructor() {
-    }
-
     clearMessages(): NotificationsService {
         this.messages = [];
         return this;

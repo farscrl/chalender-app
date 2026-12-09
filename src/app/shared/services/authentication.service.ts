@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { SystemRole } from '../data/security';
@@ -21,13 +21,15 @@ const formOptions = {
     providedIn: 'root',
 })
 export class AuthenticationService {
+    private http = inject(HttpClient);
+    private cookieService = inject(SsrCookieService);
 
     private TOKEN_KEY = 'token';
 
     private token = '';
     private systemRoles: SystemRole[] = [];
 
-    constructor(private http: HttpClient, private cookieService: SsrCookieService) {
+    constructor() {
         if (this.cookieService.check(this.TOKEN_KEY)) {
             this.setToken(this.cookieService.get(this.TOKEN_KEY));
         }

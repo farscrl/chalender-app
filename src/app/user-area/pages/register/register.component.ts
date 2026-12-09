@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -15,18 +15,15 @@ class NotificationService {
     imports: [FormsModule, ReactiveFormsModule]
 })
 export class RegisterComponent implements OnInit {
+    private authService = inject(AuthenticationService);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+    private fb = inject(FormBuilder);
+    private notificationsService = inject(NotificationsService);
+
     f: FormGroup = new FormGroup<any>({});
 
     didSubmit = false;
-
-    constructor(
-        private authService: AuthenticationService,
-        private route: ActivatedRoute,
-        private router: Router,
-        private fb: FormBuilder,
-        private notificationsService: NotificationsService,
-    ) {
-    }
 
     ngOnInit(): void {
         this.initForm();

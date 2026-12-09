@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IframeService } from '../../../services/iframe.service';
 import { FabPositionDirective } from '../../directives/fab-position.directive';
@@ -13,6 +13,8 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FabPositionDirective, RouterLink, TranslatePipe]
 })
 export class NewEventButtonComponent implements OnInit, OnDestroy, AfterViewInit {
+    private iframeService = inject(IframeService);
+
     @ViewChild('fab') fab?: ElementRef;
     @ViewChild('button') button?: ElementRef;
 
@@ -21,11 +23,6 @@ export class NewEventButtonComponent implements OnInit, OnDestroy, AfterViewInit
 
     private isIframeSubscription?: Subscription;
     private showAddButtonSubscription?: Subscription;
-
-    constructor(
-        private iframeService: IframeService,
-    ) {
-    }
 
     ngOnInit() {
         this.isIframeSubscription = this.iframeService.getIsIframeObservable().subscribe((value) => {

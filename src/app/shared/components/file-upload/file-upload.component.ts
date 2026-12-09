@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgxFileDropEntry, NgxFileDropModule } from "ngx-file-drop";
 import { concatMap, Subject } from "rxjs";
 import { ImagesService } from "../../services/images.service";
@@ -39,10 +39,10 @@ export class FileUploadComponent {
 
     private uploadImagesQueue = new Subject<File>();
 
-    constructor(
-        imagesService: ImagesService,
-        documentsService: DocumentsService,
-    ) {
+    constructor() {
+        const imagesService = inject(ImagesService);
+        const documentsService = inject(DocumentsService);
+
         this.uploadImagesQueue.pipe(concatMap((file) => {
             this.isUploadingChange.emit(true);
             if (this.type === 'image') {

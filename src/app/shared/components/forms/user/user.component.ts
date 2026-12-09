@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormArray, FormControl, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { UserFormService } from '../../../../user-area/services/user-form.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -11,14 +11,13 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 export class UserComponent {
+    ufs = inject(UserFormService);
+
     public roles = [
         {description: 'Utilisader', value: 'ROLE_USER'},
         {description: "Moderatur", value: 'ROLE_MODERATOR'},
         {description: "Administrator", value: 'ROLE_ADMIN'}
     ];
-
-    constructor(public ufs: UserFormService) {
-    }
 
     onCheckChange(event: any) {
         const formArray: FormArray = this.ufs.f.get('roles') as FormArray;

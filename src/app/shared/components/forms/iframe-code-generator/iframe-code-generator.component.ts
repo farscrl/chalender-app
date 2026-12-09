@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
 import { StaticDataService } from '../../../services/static-data.service';
@@ -13,6 +13,9 @@ import { FormsModule } from '@angular/forms';
     imports: [FormsModule]
 })
 export class IframeCodeGeneratorComponent implements OnInit {
+    sanitizer = inject(DomSanitizer);
+    private staticDataService = inject(StaticDataService);
+
     public url = '';
     public code = '';
 
@@ -25,13 +28,6 @@ export class IframeCodeGeneratorComponent implements OnInit {
 
     public regions: Region[] = [];
     public genres: Genre[] = [];
-
-
-    constructor(
-        public sanitizer: DomSanitizer,
-        private staticDataService: StaticDataService,
-    ) {
-    }
 
     ngOnInit() {
         this.calculateUrl();

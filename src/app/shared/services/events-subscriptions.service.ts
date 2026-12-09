@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { EventsSubscription } from '../data/subscription';
@@ -8,10 +8,9 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 export class EventsSubscriptionsService {
-    private basePath = 'user/subscriptions/events';
+    private httpClient = inject(HttpClient);
 
-    constructor(private httpClient: HttpClient,) {
-    }
+    private basePath = 'user/subscriptions/events';
 
     public getSubscriptions(): Observable<EventsSubscription[]> {
         return this.httpClient.get<EventsSubscription[]>(this.getUrl());

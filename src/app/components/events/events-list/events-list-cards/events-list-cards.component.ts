@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -23,20 +23,16 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [ViewSelectionComponent, ScrollableTitleDirective, EventCardComponent, NoEventsComponent, TranslatePipe]
 })
 export class EventsListCardsComponent implements OnInit, OnDestroy {
+    private modalService = inject(NgbModal);
+    eventsFilterService = inject(EventsFilterService);
+    private datesUtil = inject(DatesUtil);
+    iframeService = inject(IframeService);
 
     @Output() toggleFilter: EventEmitter<void> = new EventEmitter<void>();
 
     public categorizedEvents: CategorizedEvents[] = [];
     private datesSubscription?: Subscription;
     private moreDatesSubscription?: Subscription;
-
-    constructor(
-        private modalService: NgbModal,
-        public eventsFilterService: EventsFilterService,
-        private datesUtil: DatesUtil,
-        public iframeService: IframeService,
-    ) {
-    }
 
     ngOnInit() {
         dayjs.extend(customParseFormat);

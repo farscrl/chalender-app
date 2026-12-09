@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NoticesSubscription } from '../../../shared/data/subscription';
 import { Router } from '@angular/router';
 import { NotificationsSubscriptionsService } from '../../../shared/services/notifications-subscriptions.service';
@@ -12,15 +12,12 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
     imports: [NgbTooltip]
 })
 export class MyNoticesSubscriptionsComponent {
+    private subscriptionsService = inject(NotificationsSubscriptionsService);
+    private router = inject(Router);
+
     subscriptions: NoticesSubscription[] = [];
 
     isLoading: boolean = false;
-
-    constructor(
-        private subscriptionsService: NotificationsSubscriptionsService,
-        private router: Router,
-    ) {
-    }
 
     ngOnInit(): void {
         this.loadData();

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal, NgbTooltip } from "@ng-bootstrap/ng-bootstrap";
 import { AdminService } from '../../../shared/services/admin.service';
 import { ChangeUserComponent } from '../../components/change-user/change-user.component';
@@ -16,15 +16,15 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FormsModule, RoleBadgeComponent, NgbTooltip, PaginationComponent, TranslatePipe]
 })
 export class UsersComponent implements OnInit {
+    private adminService = inject(AdminService);
+    private modalService = inject(NgbModal);
+
     users: UserDto[] = [];
     total: number = 0;
     current: number = 0;
 
     private userFilter: UserFilter = new UserFilter();
     private page: number = 0;
-
-    constructor(private adminService: AdminService, private modalService: NgbModal) {
-    }
 
     ngOnInit() {
         this.search();

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { Router } from '@angular/router';
 import { EventsSubscriptionComponent } from '../../../shared/components/forms/events-subscription/events-subscription.component';
@@ -12,9 +12,11 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [EventsSubscriptionComponent, TranslatePipe]
 })
 export class NewEventsSubscriptionComponent {
+    private router = inject(Router);
+
     subscription: EventsSubscription;
 
-    constructor(private router: Router) {
+    constructor() {
         this.subscription = new EventsSubscription();
         this.subscription.id = 'xxx';
     }

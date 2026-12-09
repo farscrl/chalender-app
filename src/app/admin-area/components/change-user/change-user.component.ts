@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal, NgbAlert } from "@ng-bootstrap/ng-bootstrap";
 import { UserFormService } from '../../../user-area/services/user-form.service';
 import { AdminService } from '../../../shared/services/admin.service';
@@ -13,15 +13,15 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [NgbAlert, UserComponent, TranslatePipe]
 })
 export class ChangeUserComponent {
+    ufs = inject(UserFormService);
+    private adminService = inject(AdminService);
+    private modal = inject(NgbActiveModal);
 
     @Input()
     userId: string = '';
 
     didSubmit = false;
     showError = false;
-
-    constructor(public ufs: UserFormService, private adminService: AdminService, private modal: NgbActiveModal) {
-    }
 
     ngOnInit() {
         this.adminService.getUser(this.userId).subscribe(userDto => {

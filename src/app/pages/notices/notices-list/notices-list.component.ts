@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { first, Subject, Subscription } from 'rxjs';
 import { NotificationsService } from '../../../shared/services/notifications.service';
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
@@ -23,20 +23,20 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [FilterScrollPositionDirective, NoticesFilterComponent, NoticesListCardsComponent, NoticesListTableComponent, NewNoticeButtonComponent, TranslatePipe]
 })
 export class NoticesListComponent {
+    noticesFilterService = inject(NoticesFilterService);
+    private notificationsService = inject(NotificationsService);
+    private router = inject(Router);
+    private route = inject(ActivatedRoute);
+    iframeService = inject(IframeService);
+    private scrollPositionService = inject(ScrollPositionService);
+
     resetFiltersCommandSubject: Subject<void> = new Subject<void>();
     createSubscriptionCommandSubject: Subject<void> = new Subject<void>();
 
     private noticesFilterUrlParamSubscription?: Subscription;
 
-    constructor(
-        public noticesFilterService: NoticesFilterService,
-        private notificationsService: NotificationsService,
-        private router: Router,
-        private route: ActivatedRoute,
-        public iframeService: IframeService,
-        private scrollPositionService: ScrollPositionService,
-    ) {
-        router.events.subscribe(
+    constructor() {
+        this.router.events.subscribe(
             (event) => {
                 if (event instanceof NavigationStart) {
                     // hide notifications on page leave

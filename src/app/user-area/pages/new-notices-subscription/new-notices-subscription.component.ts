@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NoticesSubscription } from '../../../shared/data/subscription';
 import { Router } from '@angular/router';
 import { NoticesSubscriptionComponent } from '../../../shared/components/forms/notices-subscription/notices-subscription.component';
@@ -12,9 +12,11 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [NoticesSubscriptionComponent, TranslatePipe]
 })
 export class NewNoticesSubscriptionComponent {
+    private router = inject(Router);
+
     subscription: NoticesSubscription;
 
-    constructor(private router: Router) {
+    constructor() {
         this.subscription = new NoticesSubscription();
         this.subscription.id = 'xxx';
     }

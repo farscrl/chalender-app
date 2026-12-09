@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { AuthenticationService } from '../../shared/services/authentication.service';
 import { IframeService } from '../../services/iframe.service';
@@ -14,20 +14,17 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [RouterLink, TranslatePipe]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+    private offcanvasService = inject(NgbOffcanvas);
+    authService = inject(AuthenticationService);
+    private iframeService = inject(IframeService);
+    private router = inject(Router);
+
     public isMenuOpen = false;
     public isInIframe = false;
     public isTopNavigationVisible = false;
 
     private isIframeSubscription?: Subscription;
     private isShowTopNavigationSubscription?: Subscription;
-
-    constructor(
-        private offcanvasService: NgbOffcanvas,
-        public authService: AuthenticationService,
-        private iframeService: IframeService,
-        private router: Router
-    ) {
-    }
 
     ngOnInit() {
         this.isIframeSubscription = this.iframeService.getIsIframeObservable().subscribe((value) => {

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NoticesFilterService } from '../../../shared/services/notices-filter.service';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,11 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe]
 })
 export class NoNoticesComponent {
-
-    constructor(
-        private noticesFilterService: NoticesFilterService,
-    ) {
-    }
+    private noticesFilterService = inject(NoticesFilterService);
 
     resetFilters() {
         this.noticesFilterService.resetFilters();

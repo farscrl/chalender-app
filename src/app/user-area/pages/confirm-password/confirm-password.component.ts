@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -14,19 +14,19 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     imports: [NgbAlert, FormsModule, ReactiveFormsModule]
 })
 export class ConfirmPasswordComponent {
+    private authService = inject(AuthenticationService);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+    private notificationsService = inject(NotificationsService);
+    private fb = inject(FormBuilder);
+
     f: FormGroup = new FormGroup<any>({});
     isCodeEmpty = false;
     errorMessage?: Message;
 
     private token?: string;
 
-    constructor(
-        private authService: AuthenticationService,
-        private route: ActivatedRoute,
-        private router: Router,
-        private notificationsService: NotificationsService,
-        private fb: FormBuilder,
-    ) {
+    constructor() {
         this.f = this.fb.group({
             password: ['', [Validators.required, Validators.minLength(8)]],
         });

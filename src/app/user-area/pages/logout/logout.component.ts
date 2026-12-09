@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router } from "@angular/router";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 
@@ -9,8 +9,10 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
     styleUrls: ['./logout.component.scss']
 })
 export class LogoutComponent {
+    private authService = inject(AuthenticationService);
+    private router = inject(Router);
 
-    constructor(private authService: AuthenticationService, private router: Router) {
+    constructor() {
         this.authService.logout();
         this.router.navigate(['/']);
     }

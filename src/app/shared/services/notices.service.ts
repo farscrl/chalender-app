@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Page } from '../data/page';
@@ -9,11 +9,9 @@ import { NoticeBoardFilter, NoticeBoardItemDto } from '../data/notices';
     providedIn: 'root'
 })
 export class NoticesService {
+    private httpClient = inject(HttpClient);
 
     private basePath = 'notices';
-
-    constructor(private httpClient: HttpClient,) {
-    }
 
     public getNotices(filter: NoticeBoardFilter, page = 0, pageSize = 20): Observable<Page<NoticeBoardItemDto>> {
         let params: HttpParams = new HttpParams();

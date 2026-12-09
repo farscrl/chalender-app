@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsSubscription } from '../../../shared/data/subscription';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
@@ -13,10 +13,10 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [EventsSubscriptionComponent, TranslatePipe]
 })
 export class NewEventsSubscriptionComponent {
-    @Input() subscription: EventsSubscription | undefined;
+    activeModal = inject(NgbActiveModal);
+    private router = inject(Router);
 
-    constructor(public activeModal: NgbActiveModal, private router: Router) {
-    }
+    @Input() subscription: EventsSubscription | undefined;
 
     ngOnInit(): void {
     }

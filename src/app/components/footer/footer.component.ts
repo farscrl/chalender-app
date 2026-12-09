@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IframeService } from '../../services/iframe.service';
 import { RouterLink } from '@angular/router';
@@ -12,15 +12,11 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [RouterLink, TranslatePipe]
 })
 export class FooterComponent implements OnInit, OnDestroy {
+    private iframeService = inject(IframeService);
 
     public isInIframe = false;
 
     private isIframeSubscription?: Subscription;
-
-    constructor(
-        private iframeService: IframeService,
-    ) {
-    }
 
     ngOnInit() {
         this.isIframeSubscription = this.iframeService.getIsIframeObservable().subscribe((value) => {

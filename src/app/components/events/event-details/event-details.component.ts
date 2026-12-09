@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsService } from '../../../shared/services/events.service';
 import { EventDto } from '../../../shared/data/event';
 import { DeviceDetectorService } from 'ngx-device-detector';
@@ -16,18 +16,14 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [NgbCarousel, NgbSlide, NgbTooltip, LinkyPipe, ShortDomainPipe, TranslatePipe]
 })
 export class EventDetailsComponent {
+    private eventsService = inject(EventsService);
+    private detectorService = inject(DeviceDetectorService);
+    private platform = inject(Platform);
 
     @Input()
     event?: EventDto;
 
     @ViewChild('copiedLinkTooltip') copiedLinkTooltip?: NgbTooltip;
-
-    constructor(
-        private eventsService: EventsService,
-        private detectorService: DeviceDetectorService,
-        private platform: Platform,
-    ) {
-    }
 
     getImgUrl(imageUrl: string) {
         return imageUrl + '?width=1200&auto_optimize=medium';

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 
@@ -9,9 +9,8 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
     styleUrls: ['./notices.component.scss']
 })
 export class NoticesComponent {
-
-    constructor(private router: Router, private authService: AuthenticationService) {
-    }
+    private router = inject(Router);
+    private authService = inject(AuthenticationService);
 
     ngOnInit() {
         if (this.authService.isLoggedIn()) {

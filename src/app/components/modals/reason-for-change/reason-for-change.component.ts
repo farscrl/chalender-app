@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { EventVersion } from '../../../shared/data/event';
@@ -55,15 +55,14 @@ const reasonsEdit: Reason[] = [
     imports: [FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 export class ReasonForChangeComponent {
+    activeModal = inject(NgbActiveModal);
+
     @Input() event: EventVersion | undefined;
     @Input() type: 'accept' | 'refuse' | 'edit' | undefined;
 
     public f: FormGroup = new FormGroup({});
 
     reasons: Reason[] = [];
-
-    constructor(public activeModal: NgbActiveModal) {
-    }
 
     ngOnInit(): void {
         if (this.type === 'accept') {

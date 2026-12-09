@@ -18,9 +18,6 @@ export class NoticeDetailsComponent {
 
     @ViewChild('copiedLinkTooltip') copiedLinkTooltip?: NgbTooltip;
 
-    constructor() {
-    }
-
     getImgUrl(imageUrl: string) {
         return imageUrl + '?width=1200&auto_optimize=medium';
     }

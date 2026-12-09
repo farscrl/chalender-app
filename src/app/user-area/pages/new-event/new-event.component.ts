@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EventPreviewComponent } from '../../../components/event-preview/event-preview.component';
@@ -32,6 +32,15 @@ const regexUrl = '^(http:\\/\\/www\\.|https:\\/\\/www\\.|http:\\/\\/|https:\\/\\
     imports: [FormsModule, ReactiveFormsModule, InfoButtonComponent, FileListComponent, FileUploadComponent, TranslatePipe]
 })
 export class NewEventComponent implements OnInit {
+    private authService = inject(AuthenticationService);
+    private staticData = inject(StaticDataService);
+    private fb = inject(FormBuilder);
+    private eventsService = inject(EventsService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+    private notificationsService = inject(NotificationsService);
+    private el = inject(ElementRef);
+    private datesUtil = inject(DatesUtil);
 
     // static data
     genres: Genre[] = [];
@@ -54,17 +63,7 @@ export class NewEventComponent implements OnInit {
     private eventToChange?: EventDto;
     private returnToModeratorView = false;
 
-    constructor(
-        private authService: AuthenticationService,
-        private staticData: StaticDataService,
-        private fb: FormBuilder,
-        private eventsService: EventsService,
-        private modalService: NgbModal,
-        private router: Router,
-        private notificationsService: NotificationsService,
-        private el: ElementRef,
-        private datesUtil: DatesUtil,
-    ) {
+    constructor() {
         const navigation = this.router.currentNavigation();
         if (navigation && navigation.extras.state) {
             const event = navigation.extras.state['event'];

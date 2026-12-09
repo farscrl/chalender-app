@@ -1,17 +1,14 @@
-import { Directive, ElementRef, HostBinding, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { Directive, ElementRef, HostBinding, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({ selector: '[scrollableTitle]' })
 export class ScrollableTitleDirective implements OnInit, OnDestroy {
+    private el = inject(ElementRef);
+    private platformId = inject(PLATFORM_ID);
+
     @HostBinding('class.touchesTop') touchesTop: boolean = false;
     @HostBinding('class.isOnTop') isOnTop: boolean = false;
     @HostBinding('class.startsHiding') startsHiding: boolean = false;
-
-    constructor(
-        private el: ElementRef,
-        @Inject(PLATFORM_ID) private platformId: any,
-    ) {
-    }
 
     ngOnInit() {
         if (isPlatformBrowser(this.platformId)) {

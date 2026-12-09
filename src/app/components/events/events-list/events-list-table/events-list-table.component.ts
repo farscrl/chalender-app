@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs';
@@ -22,20 +22,16 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [ViewSelectionComponent, EventListItemComponent, NoEventsComponent, TranslatePipe]
 })
 export class EventsListTableComponent {
+    private modalService = inject(NgbModal);
+    eventsFilterService = inject(EventsFilterService);
+    private datesUtil = inject(DatesUtil);
+    iframeService = inject(IframeService);
 
     @Output() toggleFilter: EventEmitter<void> = new EventEmitter<void>();
 
     public categorizedEvents: CategorizedEvents[] = [];
     private datesSubscription?: Subscription;
     private moreDatesSubscription?: Subscription;
-
-    constructor(
-        private modalService: NgbModal,
-        public eventsFilterService: EventsFilterService,
-        private datesUtil: DatesUtil,
-        public iframeService: IframeService,
-    ) {
-    }
 
     ngOnInit() {
         dayjs.extend(customParseFormat);

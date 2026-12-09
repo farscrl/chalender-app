@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { confirmPasswordsValidator } from '../../../shared/validators/confirm-passwords.validator';
@@ -14,6 +14,10 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     imports: [NgbAlert, FormsModule, ReactiveFormsModule]
 })
 export class ChangePasswordComponent {
+    private authService = inject(AuthenticationService);
+    private fb = inject(FormBuilder);
+    private router = inject(Router);
+
     f: FormGroup = new FormGroup<any>({});
     didSubmit = false;
     showMessage = false;
@@ -23,7 +27,7 @@ export class ChangePasswordComponent {
         ''
     );
 
-    constructor(private authService: AuthenticationService, private fb: FormBuilder, private router: Router) {
+    constructor() {
         this.f = this.fb.group({
             current: ['', [Validators.required]],
             newPassword: ['', [Validators.required, Validators.minLength(8)]],

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -8,8 +8,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
     styleUrls: ['./terms.component.scss']
 })
 export class TermsComponent {
-    constructor(private modal: NgbActiveModal) {
-    }
+    private modal = inject(NgbActiveModal);
 
     close() {
         this.modal.close();

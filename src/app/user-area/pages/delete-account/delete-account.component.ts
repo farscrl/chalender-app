@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -15,19 +15,19 @@ import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
     imports: [NgbAlert, FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 export class DeleteAccountComponent {
+    private authService = inject(AuthenticationService);
+    private router = inject(Router);
+    private notificationsService = inject(NotificationsService);
+    private translateService = inject(TranslateService);
 
     f: FormGroup;
     didSubmit = false;
 
     errorMessage?: Message;
 
-    constructor(
-        fb: FormBuilder,
-        private authService: AuthenticationService,
-        private router: Router,
-        private notificationsService: NotificationsService,
-        private translateService: TranslateService
-    ) {
+    constructor() {
+        const fb = inject(FormBuilder);
+
         this.f = fb.group({
             deleteType: ['', Validators.required],
             password: ['', Validators.required],

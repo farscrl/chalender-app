@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventsSubscriptionsService } from '../../../shared/services/events-subscriptions.service';
 
@@ -9,14 +9,13 @@ import { EventsSubscriptionsService } from '../../../shared/services/events-subs
     styleUrls: ['./deactivate-events-subscription.component.scss']
 })
 export class DeactivateEventsSubscriptionComponent {
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
+    private subscriptionsService = inject(EventsSubscriptionsService);
 
     subscriptionId?: string;
 
-    constructor(
-        private route: ActivatedRoute,
-        private router: Router,
-        private subscriptionsService: EventsSubscriptionsService,
-    ) {
+    constructor() {
         this.route.params.subscribe(params => {
             this.subscriptionId = params['id'];
 

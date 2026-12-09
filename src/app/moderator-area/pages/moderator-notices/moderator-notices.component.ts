@@ -1,4 +1,4 @@
-import { Component, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { Component, QueryList, ViewChildren, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ModerationNoticeBoardFilter } from '../../../shared/data/filter';
 import { SortableDirective, SortEvent } from '../../../shared/directives/sortable.directive';
 import { ModeratorService } from '../../../shared/services/moderator.service';
@@ -24,6 +24,11 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
     imports: [FormsModule, SortableDirective, StatusBadgeComponent, NgbTooltip, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem, PaginationComponent]
 })
 export class ModeratorNoticesComponent {
+    private moderatorService = inject(ModeratorService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+    private noticesService = inject(NoticesService);
+    datesUtil = inject(DatesUtil);
 
     notices: NoticeBoardItem[] = [];
     total: number = 0;
@@ -34,15 +39,6 @@ export class ModeratorNoticesComponent {
     private page: number = 0;
 
     @ViewChildren(SortableDirective) headers: QueryList<SortableDirective> | undefined;
-
-    constructor(
-        private moderatorService: ModeratorService,
-        private modalService: NgbModal,
-        private router: Router,
-        private noticesService: NoticesService,
-        public datesUtil: DatesUtil,
-    ) {
-    }
 
     ngOnInit(): void {
         this.filter.sortBy = 'MODIFIED_DATE';

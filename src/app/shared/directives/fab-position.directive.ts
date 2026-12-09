@@ -1,16 +1,13 @@
-import { Directive, ElementRef, HostBinding, Inject, Input, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { Directive, ElementRef, HostBinding, Input, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({ selector: '[fabPosition]' })
 export class FabPositionDirective implements OnInit, OnDestroy {
+    private el = inject(ElementRef);
+    private platformId = inject(PLATFORM_ID);
+
     @HostBinding('style.bottom') setBottom?: string;
     @Input() fabPosition = true;
-
-    constructor(
-        private el: ElementRef,
-        @Inject(PLATFORM_ID) private platformId: any,
-    ) {
-    }
 
     ngOnInit() {
         if (!this.fabPosition) {

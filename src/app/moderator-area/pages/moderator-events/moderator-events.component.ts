@@ -1,4 +1,4 @@
-import { Component, OnInit, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChildren, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal, NgbTooltip, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem } from "@ng-bootstrap/ng-bootstrap";
 import { EventPreviewComponent } from "../../../components/event-preview/event-preview.component";
 import { EventDiffComponent } from "../../../components/event-diff/event-diff.component";
@@ -23,6 +23,11 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
     imports: [FormsModule, SortableDirective, StatusBadgeComponent, NgbTooltip, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem, PaginationComponent]
 })
 export class ModeratorEventsComponent implements OnInit {
+    private moderatorService = inject(ModeratorService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+    private eventService = inject(EventsService);
+    datesUtil = inject(DatesUtil);
 
     events: Event[] = [];
     total: number = 0;
@@ -33,15 +38,6 @@ export class ModeratorEventsComponent implements OnInit {
     private page: number = 0;
 
     @ViewChildren(SortableDirective) headers: QueryList<SortableDirective> | undefined;
-
-    constructor(
-        private moderatorService: ModeratorService,
-        private modalService: NgbModal,
-        private router: Router,
-        private eventService: EventsService,
-        public datesUtil: DatesUtil,
-    ) {
-    }
 
     ngOnInit(): void {
         this.filter.sortBy = 'MODIFIED_DATE';

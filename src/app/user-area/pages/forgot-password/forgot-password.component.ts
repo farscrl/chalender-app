@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 
@@ -10,13 +10,16 @@ import { AuthenticationService } from '../../../shared/services/authentication.s
     imports: [FormsModule, ReactiveFormsModule]
 })
 export class ForgotPasswordComponent {
+    private fb = inject(FormBuilder);
+    private authService = inject(AuthenticationService);
+
     f: FormGroup;
 
     didSendRequest = false;
 
     isSendingRequest = false;
 
-    constructor(private fb: FormBuilder, private authService: AuthenticationService) {
+    constructor() {
         this.f = this.fb.group({
             email: ['', [Validators.required, Validators.email]],
         });

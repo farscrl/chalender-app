@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { EventsFilterService } from '../../../shared/services/events-filter.service';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,11 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe]
 })
 export class NoEventsComponent {
-
-    constructor(
-        private eventsFilterService: EventsFilterService
-    ) {
-    }
+    private eventsFilterService = inject(EventsFilterService);
 
     resetFilters() {
         console.log('reset')

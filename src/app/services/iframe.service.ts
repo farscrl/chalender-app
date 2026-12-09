@@ -12,9 +12,6 @@ export class IframeService {
     private showAddButton = new BehaviorSubject<boolean>(false);
     private showTopNavigation = new BehaviorSubject<boolean>(false);
 
-    constructor() {
-    }
-
     setIsIframe() {
         this.isIframe.next(true);
     }

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { UserService } from '../../../shared/services/user.service';
 import { NgbModal, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
@@ -21,6 +21,11 @@ import { NewNoticeButtonComponent } from '../../../shared/components/new-notice-
     imports: [FormsModule, StatusBadgeComponent, NgbTooltip, PaginationComponent, NewNoticeButtonComponent]
 })
 export class MyNoticesComponent {
+    private userService = inject(UserService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+    private noticesService = inject(NoticesService);
+
     notices: NoticeBoardItem[] = [];
     total: number = 0;
     current: number = 0;
@@ -30,14 +35,6 @@ export class MyNoticesComponent {
     private page: number = 0;
 
     filter = new ModerationNoticeBoardFilter();
-
-    constructor(
-        private userService: UserService,
-        private modalService: NgbModal,
-        private router: Router,
-        private noticesService: NoticesService,
-    ) {
-    }
 
     ngOnInit(): void {
         this.search();

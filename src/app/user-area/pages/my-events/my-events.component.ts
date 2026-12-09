@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal, NgbTooltip } from "@ng-bootstrap/ng-bootstrap";
 import { EventPreviewComponent } from "../../../components/event-preview/event-preview.component";
 import { Router } from '@angular/router';
@@ -19,6 +19,11 @@ import { NewEventButtonComponent } from '../../../shared/components/new-event-bu
     imports: [FormsModule, StatusBadgeComponent, NgbTooltip, PaginationComponent, NewEventButtonComponent]
 })
 export class MyEventsComponent {
+    private userService = inject(UserService);
+    private modalService = inject(NgbModal);
+    private router = inject(Router);
+    private eventService = inject(EventsService);
+
     events: Event[] = [];
     total: number = 0;
     current: number = 0;
@@ -28,14 +33,6 @@ export class MyEventsComponent {
     private page: number = 0;
 
     filter = new ModerationEventsFilter();
-
-    constructor(
-        private userService: UserService,
-        private modalService: NgbModal,
-        private router: Router,
-        private eventService: EventsService,
-    ) {
-    }
 
     ngOnInit(): void {
         this.search();

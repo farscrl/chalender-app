@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IframeService } from '../../../../services/iframe.service';
@@ -21,19 +21,16 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [ViewSelectionComponent, NoticeCardComponent, NoNoticesComponent, TranslatePipe]
 })
 export class NoticesListCardsComponent {
+    private modalService = inject(NgbModal);
+    noticesFilterService = inject(NoticesFilterService);
+    iframeService = inject(IframeService);
+
     @Output() toggleFilter: EventEmitter<void> = new EventEmitter<void>();
 
     notices: NoticeBoardItemDto[] = [];
 
     private datesSubscription?: Subscription;
     private moreDatesSubscription?: Subscription;
-
-    constructor(
-        private modalService: NgbModal,
-        public noticesFilterService: NoticesFilterService,
-        public iframeService: IframeService,
-    ) {
-    }
 
     ngOnInit() {
         dayjs.extend(customParseFormat);

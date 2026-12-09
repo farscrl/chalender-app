@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { NoticesService } from '../../../shared/services/notices.service';
@@ -15,16 +15,16 @@ import { NoticeDetailsComponent } from '../../../components/notices/notice-detai
     imports: [BackButtonComponent, NoticeDetailsComponent]
 })
 export class NoticesDetailsComponent {
+    private noticesService = inject(NoticesService);
+    private route = inject(ActivatedRoute);
+    private meta = inject(Meta);
+    private router = inject(Router);
+    private urlUtil = inject(UrlUtil);
+
     public notice?: NoticeBoardItemDto;
     private noticeId?: string;
 
-    constructor(
-        private noticesService: NoticesService,
-        private route: ActivatedRoute,
-        private meta: Meta,
-        private router: Router,
-        private urlUtil: UrlUtil
-    ) {
+    constructor() {
         this.route.params.subscribe(params => {
             this.noticeId = params['id'];
         });

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { NgbDatepickerI18n, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -6,16 +6,13 @@ import { TranslateService } from '@ngx-translate/core';
     providedIn: 'root'
 })
 export class DatepickerTranslatorService extends NgbDatepickerI18n {
+    private translateService = inject(TranslateService);
 
     private v = {
         weekdays: ['gl', 'ma', 'me', 'gie', 've', 'so', 'du'],
         months: ['scha', 'fev', 'mar', 'avr', 'matg', 'zercl', 'fen', 'uost', 'sett', 'oct', 'nov', 'dec'],
         weekLabel: 'emna'
     };
-
-    constructor(private translateService: TranslateService) {
-        super();
-    }
 
     getWeekdayLabel(weekday: number): string {
         return this.v.weekdays[weekday - 1];

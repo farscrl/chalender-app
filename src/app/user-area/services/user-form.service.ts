@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { UserDto } from '../../shared/data/user';
 
@@ -6,14 +6,13 @@ import { UserDto } from '../../shared/data/user';
     providedIn: 'root'
 })
 export class UserFormService {
+    private fb = inject(FormBuilder);
+
     f: FormGroup = new FormGroup<any>({});
     isInitialized = false;
     isAdmin = false;
 
     private userDto: UserDto = new UserDto();
-
-    constructor(private fb: FormBuilder) {
-    }
 
     setDto(userDto: UserDto) {
         this.userDto = userDto;

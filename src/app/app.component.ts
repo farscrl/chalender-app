@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, Inject, OnInit, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DOCUMENT, OnInit, PLATFORM_ID, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { IframeService } from './services/iframe.service';
@@ -27,29 +27,28 @@ const LOCALSTORAGE_APP_OPEN_TIMES = 'chalender-app-open-times';
     imports: [HeaderComponent, MessagesComponent, AppRouterOutletDirective, FooterComponent, TrackingRtrComponent]
 })
 export class AppComponent implements OnInit {
+    private translate = inject(TranslateService);
+    private route = inject(ActivatedRoute);
+    private iframeService = inject(IframeService);
+    private document = inject<Document>(DOCUMENT);
+    private platformId = inject(PLATFORM_ID);
+    private eventsFilterService = inject(EventsFilterService);
+    private platform = inject(Platform);
+    private detectorService = inject(DeviceDetectorService);
+    private modalService = inject(NgbModal);
+    private navigationService = inject(NavigationService);
 
     private promptEvent: any;
 
-    constructor(
-        private translate: TranslateService,
-        private route: ActivatedRoute,
-        private iframeService: IframeService,
-        @Inject(DOCUMENT) private document: Document,
-        @Inject(PLATFORM_ID) private platformId: any,
-        private eventsFilterService: EventsFilterService,
-        private platform: Platform,
-        private detectorService: DeviceDetectorService,
-        private modalService: NgbModal,
-        private navigationService: NavigationService,
-    ) {
+    constructor() {
         // this language will be used as a fallback when a translation isn't found in the current language
-        translate.setFallbackLang('rm');
+        this.translate.setFallbackLang('rm');
 
         // the lang to use, if the lang isn't available, it will use the current loader to get them
-        translate.use('rm');
+        this.translate.use('rm');
 
         // instantiate navigation service
-        navigationService.init();
+        this.navigationService.init();
     }
 
     ngOnInit() {
