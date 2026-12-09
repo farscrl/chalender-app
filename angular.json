@@ -48,7 +48,6 @@
                                 "."
                             ]
                         },
-                        "prerender": false,
                         "ssr": {
                             "entry": "src/server.ts"
                         },
