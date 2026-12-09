@@ -17,6 +17,13 @@ const formOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' }),
 };
 
+interface TokenClaims {
+    id?: string;
+    email?: string;
+    roles?: string[];
+    exp?: number;
+}
+
 @Injectable({
     providedIn: 'root',
 })
@@ -128,8 +135,16 @@ export class AuthenticationService {
     private setToken(token: string) {
         if (token) {
             this.reset();
+
+            const claims = this.decodeToken(token);
+            if (!claims) {
+                // invalid token (e.g. corrupted cookie): drop it, so the user is simply logged out
+                this.logout();
+                return;
+            }
+
             this.token = token;
-            this.resolveFeatures(token);
+            this.resolveFeatures(claims);
         }
     }
 
@@ -138,17 +153,22 @@ export class AuthenticationService {
         this.systemRoles = [];
     }
 
-    private resolveFeatures(token: string) {
-        const jwtToken = this.getDecodedToken();
-        const authorities: Array<string> = jwtToken.roles;
-        authorities.forEach(authority => {
-            try {
-                // @ts-ignore
-                this.systemRoles.push(SystemRole[authority]);
-            } catch (error) {
-                console.error(error);
+    private resolveFeatures(claims: TokenClaims) {
+        (claims.roles ?? []).forEach(authority => {
+            const role = SystemRole[authority as keyof typeof SystemRole];
+            // numeric enum: also has reverse mappings ("0" → "ROLE_USER"), so check for a number
+            if (typeof role === 'number') {
+                this.systemRoles.push(role);
             }
         });
+    }
+
+    private decodeToken(token: string): TokenClaims | null {
+        try {
+            return jwtDecode<TokenClaims>(token);
+        } catch {
+            return null;
+        }
     }
 
     hasSystemRole(systemRole: SystemRole) {
@@ -156,33 +176,21 @@ export class AuthenticationService {
     }
 
     public getId(): string {
-        if (this.token) {
-            const jwtToken = this.getDecodedToken();
-            return jwtToken.id;
-        }
-        return '';
+        return this.getDecodedToken().id ?? '';
     }
 
     public getEmail(): string {
-        if (this.token) {
-            const jwtToken = this.getDecodedToken();
-            return jwtToken.email;
-        }
-        return '';
+        return this.getDecodedToken().email ?? '';
     }
 
     public getRoles(): SystemRole[] {
-        if (this.token) {
-            const jwtToken = this.getDecodedToken();
-            return jwtToken.roles;
-        } else {
-            return [];
-        }
+        // note: these are the role strings from the token, not SystemRole values (see plans/todo.md)
+        return (this.getDecodedToken().roles ?? []) as unknown as SystemRole[];
     }
 
-    public getDecodedToken(): any {
+    public getDecodedToken(): TokenClaims {
         if (this.token) {
-            return jwtDecode(this.token);
+            return this.decodeToken(this.token) ?? {};
         }
         return {};
     }
