@@ -1,6 +1,6 @@
-import { Component, OnInit, PLATFORM_ID, Renderer2, DOCUMENT, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, Renderer2, DOCUMENT, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Meta } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { EventDto } from '../../../shared/data/event';
 import { EventsService } from '../../../shared/services/events.service';
 import { UrlUtil } from '../../../shared/utils/url.util';
@@ -9,6 +9,8 @@ import dayjs from 'dayjs';
 import { BackButtonComponent } from '../../../components/back-button/back-button.component';
 import { EventDetailsComponent } from '../../../components/events/event-details/event-details.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { environment } from '../../../../environments/environment';
+import { absolutePageUrl, DEFAULT_PAGE_TITLE, itemPageTitle } from '../../../shared/data/page-title';
 
 @Component({
     selector: 'app-events-details',
@@ -17,10 +19,11 @@ import { TranslatePipe } from '@ngx-translate/core';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [BackButtonComponent, EventDetailsComponent, TranslatePipe]
 })
-export class EventsDetailsComponent implements OnInit {
+export class EventsDetailsComponent implements OnInit, OnDestroy {
     private eventsService = inject(EventsService);
     private route = inject(ActivatedRoute);
     private meta = inject(Meta);
+    private titleService = inject(Title);
     private router = inject(Router);
     private urlUtil = inject(UrlUtil);
     private renderer2 = inject(Renderer2);
@@ -49,6 +52,9 @@ export class EventsDetailsComponent implements OnInit {
 
             this.allOccurrencesCancelled = event.occurrences.filter(o => o.isCancelled).length === event.occurrences.length;
             if (this.event) {
+                if (this.event.title) {
+                    this.titleService.setTitle(itemPageTitle(this.event.title));
+                }
                 if (isPlatformServer(this.platformId)) {
                     this.setMetaTags();
                 }
@@ -65,6 +71,10 @@ export class EventsDetailsComponent implements OnInit {
 
     }
 
+    ngOnDestroy() {
+        this.titleService.setTitle(DEFAULT_PAGE_TITLE);
+    }
+
     private setMetaTags() {
         this.meta.addTag({ name: 'title', content: this.urlUtil.truncateString(this.event!.title!, 90) });
         this.meta.updateTag({
@@ -72,14 +82,13 @@ export class EventsDetailsComponent implements OnInit {
             content: this.urlUtil.truncateString(this.event!.description!, 300),
         });
 
-        const t = this.meta.addTag({ name: 'og:title', content: this.urlUtil.truncateString(this.event!.title!, 90) });
-        //console.log(t);
+        this.meta.addTag({ property: 'og:title', content: this.urlUtil.truncateString(this.event!.title!, 90) });
         this.meta.addTag({
-            name: 'og:description',
+            property: 'og:description',
             content: this.urlUtil.truncateString(this.event!.description!, 300),
         });
-        this.meta.addTag({ name: 'og:type', content: 'website' });
-        this.meta.addTag({ name: 'og:url', content: this.router.url });
+        this.meta.addTag({ property: 'og:type', content: 'website' });
+        this.meta.addTag({ property: 'og:url', content: absolutePageUrl(this.router.url, environment.appUrl) });
         this.meta.addTag({ name: 'twitter:card', content: 'summary_large_image' });
         this.meta.addTag({ name: 'twitter:title', content: this.urlUtil.truncateString(this.event!.title!, 70) });
         this.meta.addTag({
@@ -89,7 +98,7 @@ export class EventsDetailsComponent implements OnInit {
 
         if (this.event!.images?.length > 0) {
             this.meta.addTag({
-                name: 'og:image',
+                property: 'og:image',
                 content: this.event!.images[0]!.url + '?width=1200&height=630&crop_gravity=center&auto_optimize=medium',
             });
             this.meta.addTag({
@@ -126,7 +135,8 @@ export class EventsDetailsComponent implements OnInit {
             '@type': 'Event',
             name: this.event?.title ?? '',
             startDate: startString,
-            endDate: endString,
+            // an empty endDate is invalid, so only add it if there is one
+            ...(endString ? { endDate: endString } : {}),
             eventAttendanceMode: onlineOffline,
             eventStatus: cancelled,
             location: {
