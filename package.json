@@ -7,6 +7,7 @@
         "build": "ng build",
         "watch": "ng build --watch --configuration development",
         "lint": "ng lint",
+        "test": "ng test",
         "build:ssr:staging": "ng build -c=staging",
         "build:ssr:prod": "ng build -c=prod",
         "serve:ssr:chalender-frontend": "node dist/chalender-frontend/server/server.mjs"
@@ -57,8 +58,10 @@
         "angular-eslint": "^22.8.0",
         "eslint": "^10.16.0",
         "jiti": "^2.7.0",
+        "jsdom": "^31.0.1",
         "typescript": "6.0.3",
-        "typescript-eslint": "^8.75.0"
+        "typescript-eslint": "^8.75.0",
+        "vitest": "^5.1.2"
     },
     "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369"
 }
