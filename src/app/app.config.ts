@@ -9,7 +9,7 @@ import { UniversalDeviceDetectorService } from './services/universal-device-dete
 import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { JWT_OPTIONS, JwtModule } from '@auth0/angular-jwt';
 import { AuthenticationService } from './shared/services/authentication.service';
-import { ServiceWorkerModule } from '@angular/service-worker';
+import { provideServiceWorker } from '@angular/service-worker';
 import { RouterReuseStrategy } from './routing/router-reuse.strategy';
 import { NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
 import { DatepickerTranslatorService } from './shared/services/datepicker-translator.service';
@@ -56,13 +56,13 @@ export const appConfig: ApplicationConfig = {
                     deps: [AuthenticationService],
                 },
             }),
-            ServiceWorkerModule.register('ngsw-worker.js', {
-                enabled: !isDevMode() && !inIframe(),
-                // Register the ServiceWorker as soon as the application is stable
-                // or after 30 seconds (whichever comes first).
-                registrationStrategy: 'registerWhenStable:30000',
-            }),
         ),
+        provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode() && !inIframe(),
+            // Register the ServiceWorker as soon as the application is stable
+            // or after 30 seconds (whichever comes first).
+            registrationStrategy: 'registerWhenStable:30000',
+        }),
         {
             provide: DeviceDetectorService,
             useClass: UniversalDeviceDetectorService,
