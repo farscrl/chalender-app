@@ -1,6 +1,9 @@
 ### Stage: 1 ###
 ARG ANGULAR_ENV=prod
-FROM node:26 AS builder
+# Pinned to Debian 12 (bookworm): the Node 25+ default images are based on Debian 13,
+# which Virtuozzo doesn't support as an OS for custom containers. Builder and runtime
+# use the same Debian release.
+FROM node:26-bookworm AS builder
 
 # Node 25+ no longer bundles corepack. Corepack provides the exact pnpm version
 # from the "packageManager" field in package.json (hash-verified).
@@ -21,7 +24,7 @@ RUN pnpm run build:ssr:$ANGULAR_ENV
 
 ### Stage: 2 ###
 # The server bundle needs no node_modules, so the slim image is enough.
-FROM node:26-slim
+FROM node:26-bookworm-slim
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=builder /app/package.json /app

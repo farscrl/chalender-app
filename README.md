@@ -80,7 +80,7 @@ A multi-stage Dockerfile is included. Build with:
 docker build --build-arg ANGULAR_ENV=prod -t chalender-frontend .
 ```
 
-`ANGULAR_ENV` is either `prod` or `staging`. The runtime image is based on `node:26-slim`, runs as the unprivileged `node` user, and serves on port `4000` (configurable via `PORT`):
+`ANGULAR_ENV` is either `prod` or `staging`. The runtime image is based on `node:26-bookworm-slim` (Debian 12, the newest Debian release Virtuozzo supports for custom containers), runs as the unprivileged `node` user, and serves on port `4000` (configurable via `PORT`):
 
 ```sh
 docker run -p 4000:4000 chalender-frontend
