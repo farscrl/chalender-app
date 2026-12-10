@@ -29,6 +29,23 @@ const angularApp = new AngularNodeAppEngine({
  */
 
 /**
+ * Collapse repeated slashes in the path (e.g. "//", "/imprint//") with a permanent redirect.
+ * Angular's server rendering rejects paths starting with "//" (they look like links to another
+ * host) and the router doesn't match the others. Backslashes count as slashes, as in browsers,
+ * so the redirect target always starts with a single "/" and stays on this site.
+ */
+app.use((req, res, next) => {
+    const queryStart = req.originalUrl.indexOf('?');
+    const path = queryStart === -1 ? req.originalUrl : req.originalUrl.slice(0, queryStart);
+    if (!/[\\/]{2,}/.test(path)) {
+        next();
+        return;
+    }
+    const query = queryStart === -1 ? '' : req.originalUrl.slice(queryStart);
+    res.redirect(301, path.replace(/[\\/]{2,}/g, '/') + query);
+});
+
+/**
  * Serve static files from /browser
  */
 app.use(
