@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from "@angular/router";
 import { AuthenticationService } from '../../../shared/services/authentication.service';
 import { NotificationsService } from '../../../shared/services/notifications.service';
@@ -16,6 +17,7 @@ export class ConfirmEmailComponent implements OnInit {
     private route = inject(ActivatedRoute);
     private router = inject(Router);
     private notificationsService = inject(NotificationsService);
+    private platformId = inject(PLATFORM_ID);
 
     private code?: string;
 
@@ -24,6 +26,13 @@ export class ConfirmEmailComponent implements OnInit {
     showInvalidCodeError = false;
 
     ngOnInit() {
+        // Confirm in the browser only: on the server, the redirect to the login page would drop the
+        // success message, and link previews/mail scanners fetching the link would confirm accounts.
+        // The server renders the "validating" state.
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
         this.route.queryParams
             .subscribe(params => {
                     this.code = params['code'];
