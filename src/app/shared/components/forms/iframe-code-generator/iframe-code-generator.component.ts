@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { StaticDataService } from '../../../services/static-data.service';
 import { Genre, Region } from '../../../data/static-data';
 import { FormsModule } from '@angular/forms';
@@ -13,10 +13,12 @@ import { FormsModule } from '@angular/forms';
     imports: [FormsModule]
 })
 export class IframeCodeGeneratorComponent implements OnInit {
-    sanitizer = inject(DomSanitizer);
+    private sanitizer = inject(DomSanitizer);
     private staticDataService = inject(StaticDataService);
 
     public url = '';
+    /** Created once per URL change: a new object on every change detection would reload the preview iframe each time. */
+    public previewUrl?: SafeResourceUrl;
     public code = '';
 
     public selectedRegions: number[] = [];
@@ -57,7 +59,11 @@ export class IframeCodeGeneratorComponent implements OnInit {
             params.push('showViewSelection=false');
         }
 
-        this.url = url + '?' + params.join('&');
+        const newUrl = url + '?' + params.join('&');
+        if (newUrl !== this.url) {
+            this.url = newUrl;
+            this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(newUrl);
+        }
         this.code = `<script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.9/iframeResizer.min.js"></script>
 <iframe id="chalender-iframe" src="${this.url}" style="border: 1px solid #BBBFC2; width: 100%;"></iframe>
 <script>
