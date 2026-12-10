@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { UrlUtil } from './url.util';
+import { UrlUtil, websiteUrl } from './url.util';
 import { IframeService } from '../../services/iframe.service';
 import { EventFilter } from '../data/event';
 import { NoticeBoardFilter } from '../data/notices';
@@ -79,5 +79,25 @@ describe('UrlUtil', () => {
             expect(result).toBe('Chalender…');
             expect(result.length).toBe(10);
         });
+    });
+});
+
+describe('websiteUrl()', () => {
+    it('keeps absolute http and https URLs', () => {
+        expect(websiteUrl('https://www.rtr.ch/news')).toBe('https://www.rtr.ch/news');
+        expect(websiteUrl('HTTP://rtr.ch')).toBe('HTTP://rtr.ch');
+    });
+
+    it('adds a scheme to links entered without one', () => {
+        expect(websiteUrl('www.crasg.ch')).toBe('http://www.crasg.ch');
+        expect(websiteUrl('  rtr.ch/path  ')).toBe('http://rtr.ch/path');
+    });
+
+    it('returns undefined for missing, empty or unparseable links', () => {
+        expect(websiteUrl(undefined)).toBeUndefined();
+        expect(websiteUrl(null)).toBeUndefined();
+        expect(websiteUrl('')).toBeUndefined();
+        expect(websiteUrl('   ')).toBeUndefined();
+        expect(websiteUrl('not a url')).toBeUndefined();
     });
 });

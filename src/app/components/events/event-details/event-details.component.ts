@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { absolutePageUrl } from '../../../shared/data/page-title';
+import { websiteUrl } from '../../../shared/utils/url.util';
 
 @Component({
     selector: 'app-event-details',
@@ -61,10 +62,7 @@ export class EventDetailsComponent {
     }
 
     completeUrl(url: string) {
-        if (!/^https?:\/\//i.test(url)) {
-            url = 'http://' + url;
-        }
-        return url;
+        return websiteUrl(url) ?? url;
     }
 
     /** Canonical URL of this page for sharing: absolute, without query params (e.g. no iframe=true). */

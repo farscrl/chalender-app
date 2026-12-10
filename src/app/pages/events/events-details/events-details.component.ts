@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { EventDto } from '../../../shared/data/event';
 import { EventsService } from '../../../shared/services/events.service';
-import { UrlUtil } from '../../../shared/utils/url.util';
+import { UrlUtil, websiteUrl } from '../../../shared/utils/url.util';
 import { isPlatformServer } from '@angular/common';
 import dayjs from '../../../shared/utils/dayjs';
 import { BackButtonComponent } from '../../../components/back-button/back-button.component';
@@ -133,6 +133,8 @@ export class EventsDetailsComponent implements OnInit, OnDestroy {
             endString = dayjs(firstOccurrence.date + ' ' + firstOccurrence.end, 'DD-MM-YYYY HH:mm').format('YYYY-MM-DDTHH:mm');
         }
 
+        const organizerUrl = websiteUrl(this.event?.link);
+
         const data = {
             '@context': 'https://schema.org',
             '@type': 'Event',
@@ -155,7 +157,8 @@ export class EventsDetailsComponent implements OnInit, OnDestroy {
             organizer: {
                 '@type': 'Organization',
                 name: this.event?.organiser ?? '',
-                url: this.event?.link ?? '',
+                // schema.org expects an absolute URL; leave it out instead of sending an empty/invalid one
+                ...(organizerUrl ? { url: organizerUrl } : {}),
             },
         };
 

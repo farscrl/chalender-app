@@ -3,6 +3,19 @@ import { EventFilter, EventFilterUrlParams } from '../data/event';
 import { IframeService } from '../../services/iframe.service';
 import { NoticeBoardFilter } from '../data/notices';
 
+/**
+ * Turn a website link as entered by organisers (often without scheme, e.g. "www.rtr.ch") into an
+ * absolute URL. Returns undefined for empty or unparseable links.
+ */
+export function websiteUrl(link: string | null | undefined): string | undefined {
+    const trimmed = link?.trim();
+    if (!trimmed) {
+        return undefined;
+    }
+    const url = /^https?:\/\//i.test(trimmed) ? trimmed : 'http://' + trimmed;
+    return URL.canParse(url) ? url : undefined;
+}
+
 @Injectable({
     providedIn: 'root'
 })
